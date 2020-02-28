@@ -1,0 +1,16 @@
+
+PO类（也就是数据库表对应的实体类）的统一接口，所有的PO类都应该实现该接口。
+
+我们的实体类目录会分的相对详细些：
+    po（persistant object 持久对象、
+    qo（query object 查询对象、
+    vo（view object 值对象、
+    bo（business object 业务对象）。
+
+从该类中可以看出如果你是PO类需要至少三个参数，
+    id：主键、
+    createTime：创建人、
+    createUser：创建时间、
+    updateUser：更新人，
+    updateTime：更新时间，
+之所以将它们5个都抽离因为这在绝大多数的po下都是公用的，如果你想说我的表就是一个日志记录表都没有更新的情况，所以也没有updateTime，这里，多加个字段无伤大雅
