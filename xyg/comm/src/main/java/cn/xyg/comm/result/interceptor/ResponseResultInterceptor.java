@@ -39,6 +39,8 @@ public class ResponseResultInterceptor implements HandlerInterceptor {
             final HandlerMethod handlerMethod = (HandlerMethod) handler;
             final Class<?> clazz = handlerMethod.getBeanType();
             final Method method = handlerMethod.getMethod();
+//            java.lang.Package.isAnnotationPresent(Class<? extends Annotation> annotationClass) 方法返回true，如果指定类型的注释存在于此元素上,
+//                    否则返回false。这种方法的设计主要是为了方便访问标记注释.
             if (clazz.isAnnotationPresent(ResponseResult.class)) {
                 request.setAttribute(RESPONSE_RESULT, clazz.getAnnotation(ResponseResult.class));
             } else if (method.isAnnotationPresent(ResponseResult.class)) {

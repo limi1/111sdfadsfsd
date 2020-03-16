@@ -2,6 +2,7 @@ package cn.xyg.comm.base.service;
 
 import cn.xyg.comm.model.qo.PageQO;
 import cn.xyg.comm.model.vo.PageVO;
+import tk.mybatis.mapper.entity.Condition;
 
 import java.util.List;
 
@@ -40,7 +41,7 @@ public interface SelectService<E, PK> {
      *
      * @return 所有结果, 如果无结果则返回空集合
      */
-    List<E> selectByCondition(E condition);
+    List<E> selectByCondition(Condition condition);
 
     /**
      * 查询所有结果

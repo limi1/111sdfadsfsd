@@ -73,7 +73,7 @@ public class GlobalExceptionHandler extends BaseGlobalExceptionHandler {
      */
     @Override
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    @ExceptionHandler(Throwable.class)
+    @ExceptionHandler(Exception.class)
     public DefaultErrorResult handleThrowable(Throwable e, HttpServletRequest request) {
         //TODO 可通过邮件、微信公众号等方式发送信息至开发人员、记录存档等操作
         log.info("向谁发送邮件通知，出现异常了...");

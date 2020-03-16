@@ -43,7 +43,8 @@ public class TestController {
         testa.setName("asdfad");
         testa.setId("1232");
         Page<Object> objects = PageHelper.startPage(1, 5);
-        testService.selectByCondition(testa);
+//        testService.selectByCondition(testa);
+        testService.selectAll();
         log.info("objects.toString():{}",objects.toString());
         log.info("objects.toPageInfo():{}",objects.toPageInfo());
         log.info("objects.getResult():{}",objects.getResult());
@@ -57,7 +58,7 @@ public class TestController {
     }
 
     @RequestMapping("/insert")
-    public void insert(){
+    public void insert() throws Exception {
         Testa testa = new Testa();
         testa.setName("asdfad");
         String insert = testService.insert(testa);

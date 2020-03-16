@@ -13,5 +13,5 @@ public interface InsertService<E, PK> {
      * @param record 要添加的数据
      * @return 添加后生成的主键
      */
-    PK insert(E record);
+    PK insert(E record) throws Exception;
 }
