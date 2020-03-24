@@ -2,19 +2,26 @@ package cn.xyg.admin.test.controller;
 
 import cn.xyg.comm.model.qo.PageQO;
 import cn.xyg.comm.model.vo.PageVO;
-import cn.xyg.mybaits.test.po.Testa;
-import cn.xyg.mybaits.test.service.TestService;
+import cn.xyg.mbg.test.po.Testa;
+import cn.xyg.mbg.test.service.TestService;
 import cn.xyg.comm.result.annotation.ResponseResult;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.ky.gb.client.Client;
+import com.ky.gb.domain.Result;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
+/**
+  *@Author: Limi
+  *@Contact : qq(2393839633),Email(13924223985@163.com)
+  *@Description: TODO: 例子
+  *@Date: 2020/3/23 9:40
+  *@Version: 1.0
+  **/
 
 @Log4j2
 @Transactional
@@ -25,6 +32,14 @@ public class TestController {
 
     @Autowired
     private TestService testService;
+
+    @RequestMapping("/asdf")
+    public void asdf(){
+        Client client = new Client();
+        Result upload = client.upload("C:\\Users\\13924\\Desktop\\user\\UmsUser.java");
+        log.info("上传成功：{}",upload.toString());
+
+    }
 
     @RequestMapping("/plug")
     public PageVO<Testa> pagePlug() throws Exception {
