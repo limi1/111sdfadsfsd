@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 
 /**
  * @ClassName:AttributeCategory
- * @Description: TODO:
+ * @Description: TODO: 商品属性分类
  * @Author: Limi
  * @Contact : qq(2393839633),Email(13924223985@163.com)
  * @Date: 2020/3/23 15:14
@@ -27,8 +27,8 @@ import java.util.stream.Stream;
 @Log4j2
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
-@RequestMapping("/rest/attribute")
-@Api(tags = "attributeController", description = "属性分类管理")
+@RequestMapping("/rest/attribute/category")
+@Api(tags = "AttributeController", description = "属性分类管理")
 public class AttributeCategoryController {
 
     @Autowired

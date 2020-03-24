@@ -56,7 +56,7 @@
         </javaClientGenerator>
 
         <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
-        <table tableName="pms_product_attribute_category" domainObjectName="ProductAttributeCategory"
+        <table tableName="pms_product_attribute_value" domainObjectName="ProductAttributeValue"
                enableCountByExample="false"
                enableUpdateByExample="false"
                enableDeleteByExample="false"

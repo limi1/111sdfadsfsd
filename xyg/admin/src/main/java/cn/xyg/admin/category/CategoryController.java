@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * @ClassName:CategoryController
- * @Description: TODO:
+ * @Description: TODO: 商品分类
  * @Author: Limi
  * @Contact : qq(2393839633),Email(13924223985@163.com)
  * @Date: 2020/3/23 11:52
