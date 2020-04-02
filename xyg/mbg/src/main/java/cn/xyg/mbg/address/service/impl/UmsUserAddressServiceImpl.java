@@ -11,5 +11,4 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class UmsUserAddressServiceImpl extends MySqlCrudServiceImpl<UmsUserAddress, Long> implements UmsUserAddressService {
-
 }

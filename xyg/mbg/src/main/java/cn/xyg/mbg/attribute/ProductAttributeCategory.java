@@ -15,16 +15,28 @@ import javax.persistence.Table;
   **/
 @Table(name = "pms_product_attribute_category")
 public class ProductAttributeCategory extends BasePO<Long> {
+    /**
+     * id
+     */
     @Id
     @GeneratedValue(generator = "JDBC")
     private Long id;
 
+    /**
+     * 名称
+     */
     @ApiModelProperty(value = "名称")
     private String name;
 
+    /**
+     * 属性数量
+     */
     @ApiModelProperty(value = "属性数量")
     private Integer attributeCount;
 
+    /**
+     * 参数数量
+     */
     @ApiModelProperty(value = "参数数量")
     private Integer paramCount;
 

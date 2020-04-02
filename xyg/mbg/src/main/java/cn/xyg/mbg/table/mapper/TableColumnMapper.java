@@ -1,0 +1,35 @@
+package cn.xyg.mbg.table.mapper;
+
+import cn.xyg.mbg.table.TableColumn;
+import org.apache.ibatis.annotations.Param;
+import tk.mybatis.mapper.common.Mapper;
+
+import java.util.List;
+
+@org.apache.ibatis.annotations.Mapper
+public interface TableColumnMapper extends Mapper<TableColumn> {
+
+	
+	/**
+	* 查询指定数据库和表的表结构
+	* @author liusonglin
+	* @date 2018年7月25日
+	* @param dataSourceName
+	* @param tableName
+	* @return
+	*/
+		
+	List<TableColumn> getTableColumn(@Param("dataSourceName") String dataSourceName,
+                                     @Param("tableName") String tableName);
+
+	
+	/**
+	* 查询数据所有表的表结构
+	* @author liusonglin
+	* @date 2018年7月25日
+	* @param dataSourceName
+	* @return
+	*/
+		
+	List<TableColumn> getAllTableColumn(@Param("dataSourceName") String dataSourceName);
+}

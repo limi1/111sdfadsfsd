@@ -22,10 +22,11 @@ public enum ResultCode {
     SUCCESS(200, "成功"),
 
     /** 参数错误：10001-19999 */
-    PARAM_IS_INVALID(10001, "参数无效"),
+    PARAM_IS_INVALID(10001, "参数无效 >> {0}"),
     PARAM_IS_BLANK(10002, "参数为空"),
     PARAM_TYPE_BIND_ERROR(10003, "参数类型错误"),
     PARAM_NOT_COMPLETE(10004, "参数缺失"),
+    PARAM_SIGN_INVALID(10005, "签名无效"),
 
     /** 用户错误：20001-29999*/
     USER_NOT_LOGGED_IN(20001, "用户未登录"),

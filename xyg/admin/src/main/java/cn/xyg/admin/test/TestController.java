@@ -1,4 +1,4 @@
-package cn.xyg.admin.test.controller;
+package cn.xyg.admin.test;
 
 import cn.xyg.comm.model.qo.PageQO;
 import cn.xyg.comm.model.vo.PageVO;
@@ -33,6 +33,28 @@ public class TestController {
     @Autowired
     private TestService testService;
 
+
+    /**
+     * @api  /rest/test/asdf  测试接口一号
+     * @apiName 测试接口一号
+     * @apiGroup 测试组
+     * @apiDescription 测试接口一号描述
+     *
+     * @apiParam {String} [firstname]  Optional Firstname of the User.
+     * @apiParam {String} country="DE" Mandatory with default value "DE".
+     * @apiParam (Login 列表) {String} [userName] 用户名
+     * @apiParam (Login 列表) {String} password 用户名
+     * @apiParam (test 列表) {String} userName 用户名
+     * @apiParam (test 列表) {String} password 用户名
+     * @apiParamExample {json} request-example
+     *{
+     *  "userName": "Eve"
+     *}
+     *
+     * @apiSuccess {String} userName 用户名
+     * @apiSuccessExample [{type}] [title]
+     *                    example
+     */
     @RequestMapping("/asdf")
     public void asdf(){
         Client client = new Client();

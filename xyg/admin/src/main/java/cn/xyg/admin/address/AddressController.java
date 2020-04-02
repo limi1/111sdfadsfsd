@@ -33,6 +33,8 @@ public class AddressController {
     @Autowired
     private UmsUserAddressService umsUserAddressServiceImpl;
 
+
+
     @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<UmsUserAddress> list(@RequestBody UmsUserAddress userAddress,
@@ -45,6 +47,7 @@ public class AddressController {
         Stream<UmsUserAddress> stream = list.stream();
         return umsUserAddressServiceImpl.selectPage(pageQO);
     }
+
 
     @ApiOperation("地址管理：新增")
     @PostMapping("/add")

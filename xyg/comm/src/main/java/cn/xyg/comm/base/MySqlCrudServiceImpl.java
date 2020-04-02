@@ -26,7 +26,7 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * @author zhuamer
+ * @author Limi
  * @desc MYSQL通用CRUD服务类
  * 备注：使用该类时，注入泛型 E，一定要有对应的 EMapper，
  * 例如：使用User的基础服务实现类需要继承MySqlCrudServiceImpl<User, String>，

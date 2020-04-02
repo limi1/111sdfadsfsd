@@ -36,7 +36,7 @@
         也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下
         -->
         <!--<javaModelGenerator targetPackage="com.joey.mybaties.test.pojo" targetProject="MAVEN">-->
-        <javaModelGenerator targetPackage="cn.xyg.mbg.attribute"
+        <javaModelGenerator targetPackage="cn.xyg.mbg.sku"
                             targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <!-- 从数据库返回的值被清理前后的空格  -->
@@ -45,18 +45,18 @@
         </javaModelGenerator>
 
         <!--对应的mapper.xml文件  -->
-        <sqlMapGenerator targetPackage="cn.xyg.mbg.attribute.mapper" targetProject="mbg/src/main/java">
+        <sqlMapGenerator targetPackage="cn.xyg.mbg.sku.mapper" targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
         </sqlMapGenerator>
 
         <!-- 对应的Mapper接口类文件 -->
-        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.attribute.mapper" targetProject="mbg/src/main/java">
+        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.sku.mapper" targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <property name="rootClass" value="${root.mapper}"/>
         </javaClientGenerator>
 
         <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
-        <table tableName="pms_product_attribute_value" domainObjectName="ProductAttributeValue"
+        <table tableName="pms_sku_stock" domainObjectName="PmsSkuStock"
                enableCountByExample="false"
                enableUpdateByExample="false"
                enableDeleteByExample="false"
@@ -65,5 +65,19 @@
             <generatedKey column="id" sqlStatement="MySql" identity="true"/>
 <!--            <property name="useActualColumnNames" value="false"/>-->
         </table>
+
+        <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
+<!--        <table tableName="pms_product" domainObjectName="PmsProduct"-->
+<!--               enableCountByExample="false"-->
+<!--               enableUpdateByExample="false"-->
+<!--               enableDeleteByExample="false"-->
+<!--               enableSelectByExample="false"-->
+<!--               selectByExampleQueryId="false" >-->
+<!--            <columnOverride column="description" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+<!--            <columnOverride column="detail_desc" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+<!--            <columnOverride column="detail_html" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+<!--            <columnOverride column="detail_mobile_html" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+<!--        </table>-->
+
     </context>
 </generatorConfiguration>

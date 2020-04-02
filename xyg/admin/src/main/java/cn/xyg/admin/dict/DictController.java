@@ -39,6 +39,21 @@ public class DictController {
         return sysDictServiceImpl.selectPage(pageQO);
     }
 
+    /**
+     * @api {get} /index/:userName
+     * @apiDescription  这只是一个测试的接口描述
+     * @apiName index
+     * @apiParam {String} userName 用户的姓名
+     * @apiParam {Number} userAge 用户的年龄
+     * @apiParamExample {json} Request-Example:
+     * {
+     *     "userName":"caojing",
+     *     "userAge":12
+     * }
+     * @apiGroup index
+     * @apiError userNotFound  The <code>id</code>
+     * @apiSampleRequest /index
+     */
     @ApiOperation("字典表数据：新增")
     @PostMapping("/add")
     public Long add(@RequestBody SysDict sysDict) throws Exception {

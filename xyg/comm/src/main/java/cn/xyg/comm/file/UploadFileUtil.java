@@ -17,6 +17,12 @@ import java.util.UUID;
 
 public abstract class UploadFileUtil {
 
+    /**
+     *
+     * @param multiRequest
+     * @param filePath 文件路径
+     * @throws Exception
+     */
     public final void uploadFile(MultipartHttpServletRequest multiRequest, String filePath) throws Exception {
         Assert.notNull(filePath, "filePath is not null；[文件路径不能为空]");
         long startTime = System.currentTimeMillis();
@@ -32,6 +38,11 @@ public abstract class UploadFileUtil {
         System.out.println("运行时间：" + String.valueOf(endTime - startTime) + "ms");
     }
 
+    /**
+     * 保存文件信息到数据库
+     * @param file
+     * @return
+     */
     public abstract Object saveMassage(File file);
 
     protected final File createFile(MultipartFile file, String filePath) throws IOException {
