@@ -3,24 +3,25 @@ package cn.xyg.admin.user;
 import cn.xyg.comm.model.qo.PageQO;
 import cn.xyg.comm.model.vo.PageVO;
 import cn.xyg.comm.result.annotation.ResponseResult;
+import cn.xyg.comm.result.exceptions.DataNotFoundException;
 import cn.xyg.mbg.user.UmsUser;
 import cn.xyg.mbg.user.service.UmsUserService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
-import org.apache.xmlbeans.impl.jam.JMethod;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 /**
-  *@Author: Limi
-  *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: TODO: 用户管理
-  *@Date: 2020/3/23 9:40
-  *@Version: 1.0
-  **/
+ * @Author: Limi
+ * @Contact : qq(2393839633),Email(13924223985@163.com)
+ * @Description: TODO: 用户管理
+ * @Date: 2020/3/23 9:40
+ * @Version: 1.0
+ **/
 
 @Log4j2
 @RestController
@@ -28,26 +29,27 @@ import java.util.List;
 @RequestMapping("/rest/user")
 @Api(tags = "UserController", description = "会员管理")
 public class UserController {
+
     @Autowired
     private UmsUserService umsUserServiceImpl;
 
     @ApiOperation("会员信息查询:(分页查询，前端查询某个会员时也可以使用这个接口查询)")
     @PostMapping("/login")
     public UmsUser login(@RequestBody UmsUser umsUser) throws Exception {
+        Assert.notNull(umsUser.getPhone(), "phone is not null [ 手机号不能为空 ]");
+        Assert.notNull(umsUser.getPassword(), "password is not null [ 密码不能为空 ]");
         PageQO pageQO = new PageQO(1, 5);
         UmsUser user = new UmsUser();
         user.setPhone(umsUser.getPhone());
         user.setPassword(umsUser.getPassword());
-
         pageQO.setCondition(user);
         PageVO<UmsUser> page = umsUserServiceImpl.selectPage(pageQO);
-        log.info("page:{}",page);
         List<UmsUser> list = page.getList();
-        log.info("list:{}",list);
-        if(null != list && list.size() != 0){
+        if (null != list && list.size() != 0) {
             return list.get(0);
+        } else {
+            throw new DataNotFoundException();
         }
-        return null;
     }
 
     @ApiOperation("会员信息查询:(分页查询，前端查询某个会员时也可以使用这个接口查询)")
@@ -64,14 +66,22 @@ public class UserController {
     @PostMapping("/register")
     public UmsUser add(@RequestBody UmsUser umsUser) throws Exception {
         Assert.notNull(umsUser.getPhone(), "phone is not null [ 手机号不能为空 ]");
-        log.info(umsUser.toString());
+        Assert.notNull(umsUser.getNickname(), "Nickname is not null [ 真实名称不能为空 ]");
+        Assert.notNull(umsUser.getPassword(), "Password is not null [ 密码不能为空 ]");
         return umsUserServiceImpl.register(umsUser);
     }
 
     @ApiOperation("会员信息修改：（会员信息修改，所有信息都可以修改）")
     @PostMapping("/update")
-    public UmsUser update(@RequestBody UmsUser umsUser) throws Exception {
+    public int update(@RequestBody UmsUser umsUser) {
+        Assert.notNull(umsUser.getId(), "id is not null [ 主键不能为空 ]");
+        return umsUserServiceImpl.updateByPk(umsUser.getId(), umsUser);
+    }
+
+    @ApiOperation("会员信息修改：根据手机号修改信息（手机号是唯一的）")
+    @PostMapping("/updateByPhone")
+    public UmsUser updateByPhone(@RequestBody UmsUser umsUser) throws Exception {
         Assert.notNull(umsUser.getPhone(), "phone is not null [ 手机号不能为空 ]");
-        return umsUserServiceImpl.update(umsUser);
+        return umsUserServiceImpl.updateByPhone(umsUser);
     }
 }

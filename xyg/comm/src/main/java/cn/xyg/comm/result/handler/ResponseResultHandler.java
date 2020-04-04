@@ -37,7 +37,6 @@ public class ResponseResultHandler implements ResponseBodyAdvice<Object> {
         log.info("统一管理返回报文:ResponseResultHandler");
         HttpServletRequest request = RequestContextHolderUtil.getRequest();
         Object attribute = request.getAttribute(ResponseResultInterceptor.RESPONSE_RESULT);
-        log.info("attribute:{}", attribute);
         ResponseResult responseResultAnn = (ResponseResult) request
                 .getAttribute(ResponseResultInterceptor.RESPONSE_RESULT);
         return responseResultAnn != null && !"NONE".equalsIgnoreCase(request.getHeader("Api-Style"));
@@ -55,10 +54,8 @@ public class ResponseResultHandler implements ResponseBodyAdvice<Object> {
                 .getAttribute(ResponseResultInterceptor.RESPONSE_RESULT);
         Class<? extends Result> resultClazz = responseResultAnn.value();
         if (resultClazz.isAssignableFrom(PlatformResult.class)) {
-            log.info("body::::::{}",body);
             if (body instanceof DefaultErrorResult) {
                 DefaultErrorResult defaultErrorResult = (DefaultErrorResult) body;
-                log.info("defaultErrorResult::::::{}",defaultErrorResult);
                 PlatformResult platformResult = new PlatformResult();
                 platformResult.setCode(Integer.valueOf(defaultErrorResult.getCode()));
                 platformResult.setMessage(defaultErrorResult.getMessage());

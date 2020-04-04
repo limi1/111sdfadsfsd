@@ -1,7 +1,6 @@
 package cn.xyg.mbg.user.service.Impl;
 
 import cn.xyg.comm.base.MySqlCrudServiceImpl;
-import cn.xyg.comm.enums.ENUM_IS_DELETE;
 import cn.xyg.mbg.user.UmsUser;
 import cn.xyg.mbg.user.service.UmsUserService;
 import lombok.extern.log4j.Log4j2;
@@ -31,8 +30,7 @@ public class UmsUserServiceImpl extends MySqlCrudServiceImpl<UmsUser, Long> impl
         return umsUser;
     }
 
-    @Override
-    public UmsUser update(UmsUser umsUser) throws Exception {
+    public UmsUser updateByPhone(UmsUser umsUser) throws Exception {
         Condition condition = new Condition(UmsUser.class);
         condition.createCriteria().andEqualTo("phone", umsUser.getPhone());
         UmsUser user = new UmsUser();

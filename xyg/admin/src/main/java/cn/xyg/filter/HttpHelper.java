@@ -1,14 +1,17 @@
 package cn.xyg.filter;//package net.iyutong.common.filter;
 
 import javax.servlet.ServletRequest;
+import javax.servlet.http.HttpServletRequest;
 import java.io.*;
 import java.nio.charset.Charset;
 
 /**
- * User: wujian
- * Date: 17/03/07
- * Time: 10:39 AM
- */
+  *@Author: Limi
+  *@Contact : qq(2393839633),Email(13924223985@163.com)
+  *@Description: TODO: 处理请求体工具类
+  *@Date: 2020/4/3 14:41
+  *@Version: 1.0
+  **/
 public class HttpHelper {
 
     /**
@@ -17,7 +20,7 @@ public class HttpHelper {
      * @param request
      * @return
      */
-    public static String getBodyString(ServletRequest request) {
+    public static String getBodyString(HttpServletRequest request) throws IOException {
         StringBuilder sb = new StringBuilder();
         InputStream inputStream = null;
         BufferedReader reader = null;

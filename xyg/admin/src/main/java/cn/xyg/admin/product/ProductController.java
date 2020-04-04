@@ -29,7 +29,7 @@ public class ProductController {
     @Autowired
     private PmsProductService productService;
 
-    @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("查询商品表数据，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<PmsProduct> list(@RequestBody PmsProduct product,
                                 @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
@@ -39,14 +39,14 @@ public class ProductController {
         return productService.selectPage(pageQO);
     }
 
-    @ApiOperation("字典表数据：新增")
+    @ApiOperation("商品表数据：新增")
     @PostMapping("/add")
     public Long add(@RequestBody PmsProduct product) throws Exception {
-        Assert.notNull(product.getName(), "name is not null [ 字典编码不能为空 ]");
+        Assert.notNull(product.getName(), "name is not null [ 商品编码不能为空 ]");
         return productService.insert(product);
     }
 
-    @ApiOperation("字典表数据：修改")
+    @ApiOperation("商品表数据：修改")
     @PostMapping("/update")
     public int update(@RequestBody PmsProduct product) throws Exception {
         Assert.notNull(product.getId(), "id is not null [ 主键不能为空 ]");

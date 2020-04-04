@@ -10,7 +10,6 @@
 <!--        <plugin type="org.mybatis.generator.plugins.SerializablePlugin"></plugin>-->
         <commentGenerator type="cn.xyg.mbg.CommentGenerator">
             <!-- 是否去除自动生成的注释 true：是 ： false:否 -->
-            <!-- 是否去除自动生成的注释 true：是 ： false:否 -->
             <property name="suppressAllComments" value="true"/>
             <property name="suppressDate" value="true"/>
             <property name="addRemarkComments" value="true"/>
@@ -36,7 +35,7 @@
         也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下
         -->
         <!--<javaModelGenerator targetPackage="com.joey.mybaties.test.pojo" targetProject="MAVEN">-->
-        <javaModelGenerator targetPackage="cn.xyg.mbg.sku"
+        <javaModelGenerator targetPackage="cn.xyg.mbg.ladder"
                             targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <!-- 从数据库返回的值被清理前后的空格  -->
@@ -45,18 +44,18 @@
         </javaModelGenerator>
 
         <!--对应的mapper.xml文件  -->
-        <sqlMapGenerator targetPackage="cn.xyg.mbg.sku.mapper" targetProject="mbg/src/main/java">
+        <sqlMapGenerator targetPackage="cn.xyg.mbg.ladder.mapper" targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
         </sqlMapGenerator>
 
         <!-- 对应的Mapper接口类文件 -->
-        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.sku.mapper" targetProject="mbg/src/main/java">
+        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.ladder.mapper" targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <property name="rootClass" value="${root.mapper}"/>
         </javaClientGenerator>
 
         <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
-        <table tableName="pms_sku_stock" domainObjectName="PmsSkuStock"
+        <table tableName="pms_product_ladder" domainObjectName="PmsProductLadder"
                enableCountByExample="false"
                enableUpdateByExample="false"
                enableDeleteByExample="false"

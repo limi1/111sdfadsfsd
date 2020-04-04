@@ -5,5 +5,5 @@ import cn.xyg.mbg.user.UmsUser;
 
 public interface UmsUserService extends MyBaseService<UmsUser,Long> {
     UmsUser register(UmsUser umsUser) throws Exception;
-    UmsUser update(UmsUser umsUser) throws Exception;
+    UmsUser updateByPhone(UmsUser umsUser) throws Exception;
 }

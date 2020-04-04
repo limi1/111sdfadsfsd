@@ -4,6 +4,7 @@ import lombok.extern.log4j.Log4j2;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.dom.java.*;
+import org.mybatis.generator.config.MergeConstants;
 import org.mybatis.generator.internal.DefaultCommentGenerator;
 import org.mybatis.generator.internal.util.StringUtility;
 
@@ -37,6 +38,9 @@ public class CommentGenerator extends DefaultCommentGenerator {
     public void addFieldComment(Field field, IntrospectedTable introspectedTable,
                                 IntrospectedColumn introspectedColumn) {
         String remarks = introspectedColumn.getRemarks();
+
+        addFieldJavaDoc(field,remarks);
+
         log.info("remarks:{}",remarks);
         log.info("introspectedTable.:{}",introspectedTable.getColumn("id").getActualColumnName());
         log.info("introspectedColumn.getRemarks:{}",introspectedColumn.getRemarks());
@@ -60,6 +64,9 @@ public class CommentGenerator extends DefaultCommentGenerator {
         }
         log.info("field:",field.toString());
         log.info("field:",field.getName());
+
+
+
         if(introspectedTable.getColumn("id").getActualColumnName() == "id"){
             field.addJavaDocLine("@Id");
             field.addJavaDocLine("@GeneratedValue(generator = \"JDBC\")");
@@ -77,8 +84,24 @@ public class CommentGenerator extends DefaultCommentGenerator {
         for(String remarkLine:remarkLines){
             field.addJavaDocLine(" * "+remarkLine);
         }
-        addJavadocTag(field, false);
         field.addJavaDocLine(" */");
+    }
+
+    @Override
+    protected void addJavadocTag(JavaElement javaElement, boolean markAsDoNotDelete) {
+        javaElement.addJavaDocLine(" *");
+        StringBuilder sb = new StringBuilder();
+        sb.append(" * ");
+        sb.append(MergeConstants.NEW_ELEMENT_TAG);
+        if (markAsDoNotDelete) {
+            sb.append(" do_not_delete_during_merge");
+        }
+        String s = getDateString();
+        if (s != null) {
+            sb.append(' ');
+            sb.append(s);
+        }
+        javaElement.addJavaDocLine(sb.toString());
     }
 
     @Override

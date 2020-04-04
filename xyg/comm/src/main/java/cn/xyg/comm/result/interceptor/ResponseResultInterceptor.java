@@ -3,6 +3,7 @@ package cn.xyg.comm.result.interceptor;
 
 import cn.xyg.comm.result.annotation.ResponseResult;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -16,9 +17,10 @@ import java.lang.reflect.Method;
 /**
  * @Author Limi
  * @Description
- * //TODO 所有请求都将通过这里。接口响应体控制拦截器 ,拦截器中添加这个类就可以实现返回统一格式,
+ * //TODO： 接口响应体控制拦截器    所有请求都将通过这里,给请求里面加入一个属性标记需要返回统一报文格式。 拦截器中添加这个类就可以实现返回统一格式,
  * @Date 17:42 2019/7/11
  **/
+@Order(0)
 @Log4j2
 @Component
 public class ResponseResultInterceptor implements HandlerInterceptor {
@@ -39,8 +41,6 @@ public class ResponseResultInterceptor implements HandlerInterceptor {
             final HandlerMethod handlerMethod = (HandlerMethod) handler;
             final Class<?> clazz = handlerMethod.getBeanType();
             final Method method = handlerMethod.getMethod();
-//            java.lang.Package.isAnnotationPresent(Class<? extends Annotation> annotationClass) 方法返回true，如果指定类型的注释存在于此元素上,
-//                    否则返回false。这种方法的设计主要是为了方便访问标记注释.
             if (clazz.isAnnotationPresent(ResponseResult.class)) {
                 request.setAttribute(RESPONSE_RESULT, clazz.getAnnotation(ResponseResult.class));
             } else if (method.isAnnotationPresent(ResponseResult.class)) {
