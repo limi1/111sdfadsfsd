@@ -1,6 +1,8 @@
 package cn.xyg.comm.file;
 
 import cn.xyg.comm.util.DateUtil;
+import lombok.extern.java.Log;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.util.Assert;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
@@ -15,6 +17,7 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.UUID;
 
+@Log4j2
 public abstract class UploadFileUtil {
 
     /**
@@ -53,7 +56,7 @@ public abstract class UploadFileUtil {
             throw new RuntimeException("请上传图片!!!!!");
         }
         if (file != null) {
-            String timeNow = DateUtil.getDateTimeStr(new Date());
+            String timeNow = DateUtil.formatDateTime(new Date(),"yyyyMMdd");
             String filename = file.getOriginalFilename();
             String ext = null;
             if (filename.contains(".")) {
@@ -63,6 +66,7 @@ public abstract class UploadFileUtil {
             }
             String uuid = UUID.randomUUID().toString().replaceAll("-", "");
             String path = filePath + File.separator + timeNow + File.separator + uuid + ext;
+            log.info("path:{}",path);
             File targetFile = new File(path);
             targetFile.getParentFile().mkdirs();
             targetFile.createNewFile();

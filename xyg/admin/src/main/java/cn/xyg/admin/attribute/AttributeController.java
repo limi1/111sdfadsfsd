@@ -40,7 +40,7 @@ public class AttributeController {
      * @apiGroup 商品属性管理
      * @apiName list
      * @apiParam (请求参数) {Number} pageSize
-     * @apiParam (请求参数) {Number} pageNum
+     * @apiParam (请求参数) {Number} pageNum;
      * @apiParamExample 请求参数示例
      * pageSize=4990&pageNum=4296
      * @apiParam (请求体) {Number} id id
@@ -48,8 +48,8 @@ public class AttributeController {
      * @apiParam (请求体) {String} name 名称
      * @apiParam (请求体) {Number} selectType 属性选择类型：0->唯一；1->单选；2->多选；对应属性和参数意义不同；
      * @apiParam (请求体) {Number} inputType 属性录入方式：0->手工录入；1->从列表中选取
-     * @apiParam (请求体) {String} inputList 可选值列表，以逗号隔开
-     * @apiParam (请求体) {Number} sort 排序字段：最高的可以单独上传图片
+     * @apiParam (请求体) {String} inputList 可选值列表，以逗号隔开；
+     * @apiParam (请求体) {Number} sort 排序字段：最高的可以单独上传图片;
      * @apiParam (请求体) {Number} filterType 分类筛选样式：1->普通；1->颜色
      * @apiParam (请求体) {Number} searchType 检索类型；0->不需要进行检索；1->关键字检索；2->范围检索
      * @apiParam (请求体) {Number} relatedStatus 相同属性产品是否关联；0->不关联；1->关联

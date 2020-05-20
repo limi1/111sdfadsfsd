@@ -4,8 +4,6 @@ import cn.xyg.comm.result.DefaultErrorResult;
 import cn.xyg.comm.result.enums.ResultCode;
 import cn.xyg.comm.result.exceptions.BusinessException;
 import lombok.extern.log4j.Log4j2;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +22,6 @@ import javax.servlet.http.HttpServletRequest;
 @Configuration
 public abstract class BaseGlobalExceptionHandler {
 
-    private static final Logger log = LoggerFactory.getLogger(BaseGlobalExceptionHandler.class);
     /**
      * 违反约束异常
      */

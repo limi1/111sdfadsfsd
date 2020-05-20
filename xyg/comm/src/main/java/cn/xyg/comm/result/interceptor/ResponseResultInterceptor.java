@@ -16,8 +16,7 @@ import java.lang.reflect.Method;
 
 /**
  * @Author Limi
- * @Description
- * //TODO： 接口响应体控制拦截器    所有请求都将通过这里,给请求里面加入一个属性标记需要返回统一报文格式。 拦截器中添加这个类就可以实现返回统一格式,
+ * @Description //TODO： 接口响应体控制拦截器    所有请求都将通过这里,给请求里面加入一个属性标记需要返回统一报文格式。 拦截器中添加这个类就可以实现返回统一格式,
  * @Date 17:42 2019/7/11
  **/
 @Order(0)
@@ -29,14 +28,7 @@ public class ResponseResultInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        log.info("统一管理返回报文:ResponseResultInterceptor.preHandle");
 
-        response.setHeader("Access-Control-Allow-Origin", "*");
-        response.setHeader("Access-Control-Allow-Methods", "*");
-        response.setHeader("Access-Control-Max-Age", "3600");
-        response.addHeader("x-frame-options", "SAMEORIGIN");
-        response.setHeader("Access-Control-Allow-Headers",
-                "Origin, X-Requested-With, Content-Type, Accept,token");
         if (handler instanceof HandlerMethod) {
             final HandlerMethod handlerMethod = (HandlerMethod) handler;
             final Class<?> clazz = handlerMethod.getBeanType();

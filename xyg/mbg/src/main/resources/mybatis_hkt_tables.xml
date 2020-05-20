@@ -35,27 +35,27 @@
         也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下
         -->
         <!--<javaModelGenerator targetPackage="com.joey.mybaties.test.pojo" targetProject="MAVEN">-->
-        <javaModelGenerator targetPackage="cn.xyg.mbg.ladder"
+        <javaModelGenerator targetPackage="cn.xyg.mbg.root"
                             targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <!-- 从数据库返回的值被清理前后的空格  -->
-            <property name="rootClass" value="${root.class}"/>
+<!--            <property name="rootClass" value="${root.class}"/>-->
             <property name="trimStrings" value="true" />
         </javaModelGenerator>
 
         <!--对应的mapper.xml文件  -->
-        <sqlMapGenerator targetPackage="cn.xyg.mbg.ladder.mapper" targetProject="mbg/src/main/java">
+        <sqlMapGenerator targetPackage="cn.xyg.mbg.root.mapper" targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
         </sqlMapGenerator>
 
         <!-- 对应的Mapper接口类文件 -->
-        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.ladder.mapper" targetProject="mbg/src/main/java">
+        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.root.mapper" targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
-            <property name="rootClass" value="${root.mapper}"/>
+<!--            <property name="rootClass" value="${root.mapper}"/>-->
         </javaClientGenerator>
 
         <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
-        <table tableName="pms_product_ladder" domainObjectName="PmsProductLadder"
+        <table tableName="icsp_ins_order" domainObjectName="InsOrder"
                enableCountByExample="false"
                enableUpdateByExample="false"
                enableDeleteByExample="false"
@@ -63,6 +63,70 @@
                selectByExampleQueryId="false" >
             <generatedKey column="id" sqlStatement="MySql" identity="true"/>
 <!--            <property name="useActualColumnNames" value="false"/>-->
+        </table>
+        <table tableName="icsp_customer" domainObjectName="Customer"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_order" domainObjectName="Order"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_order_his" domainObjectName="OrderHis"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_order_payment" domainObjectName="OrderPayment"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_ins_order_applicant" domainObjectName="InsOrderApplicant"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_ins_order_bnf" domainObjectName="InsOrderBnf"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_ins_order_insured" domainObjectName="InsOrderInsured"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
+        </table>
+        <table tableName="icsp_ins_order_plan" domainObjectName="InsOrderPlan"
+               enableCountByExample="false"
+               enableUpdateByExample="false"
+               enableDeleteByExample="false"
+               enableSelectByExample="false"
+               selectByExampleQueryId="false" >
+            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
         </table>
 
         <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->

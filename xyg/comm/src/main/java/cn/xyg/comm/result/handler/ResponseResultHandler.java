@@ -29,14 +29,10 @@ import javax.servlet.http.HttpServletRequest;
 @ControllerAdvice
 public class ResponseResultHandler implements ResponseBodyAdvice<Object> {
 
-    private static final Logger log = LoggerFactory.getLogger(ResponseResultHandler.class);
-
     @Override
     public boolean supports(MethodParameter returnType,
                             Class<? extends HttpMessageConverter<?>> converterType) {
-        log.info("统一管理返回报文:ResponseResultHandler");
         HttpServletRequest request = RequestContextHolderUtil.getRequest();
-        Object attribute = request.getAttribute(ResponseResultInterceptor.RESPONSE_RESULT);
         ResponseResult responseResultAnn = (ResponseResult) request
                 .getAttribute(ResponseResultInterceptor.RESPONSE_RESULT);
         return responseResultAnn != null && !"NONE".equalsIgnoreCase(request.getHeader("Api-Style"));
@@ -49,7 +45,6 @@ public class ResponseResultHandler implements ResponseBodyAdvice<Object> {
                                   Class<? extends HttpMessageConverter<?>> selectedConverterType,
                                   ServerHttpRequest request,
                                   ServerHttpResponse response) {
-        log.info("统一管理返回报文:beforeBodyWrite");
         ResponseResult responseResultAnn = (ResponseResult) RequestContextHolderUtil.getRequest()
                 .getAttribute(ResponseResultInterceptor.RESPONSE_RESULT);
         Class<? extends Result> resultClazz = responseResultAnn.value();

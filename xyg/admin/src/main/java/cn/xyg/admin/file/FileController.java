@@ -40,7 +40,7 @@ import java.util.UUID;
 @Log4j2
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
-@RequestMapping("/rest/file")
+@RequestMapping("/file")
 @Api(tags = "FileController", description = "文件上传")
 public class FileController extends UploadFileUtil{
 
@@ -51,15 +51,10 @@ public class FileController extends UploadFileUtil{
                             HttpServletResponse response,
                             @RequestParam(value = "type", required = false) String type) throws Exception {
         MultipartHttpServletRequest multiRequest = (MultipartHttpServletRequest) request;
-        super.uploadFile(multiRequest,"");
-
-        //将当前上下文初始化给  CommonsMutipartResolver （多部分解析器）
-//        CommonsMultipartResolver multipartResolver = new CommonsMultipartResolver(
-//                request.getSession().getServletContext());
-        //检查form中是否有enctype="multipart/form-data",判断file是否存在
-//        if (multipartResolver.isMultipart(request)) {
-//
-//        }
+        multiRequest.getFileMap();
+        MultipartFile file = multiRequest.getFile("file");
+        log.info(file.getSize());
+        super.uploadFile(multiRequest,"E:");
     }
 
     @Override

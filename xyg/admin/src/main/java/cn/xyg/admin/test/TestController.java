@@ -56,11 +56,8 @@ public class TestController {
      *                    example
      */
     @RequestMapping("/asdf")
-    public void asdf(){
-        Client client = new Client();
-        Result upload = client.upload("C:\\Users\\13924\\Desktop\\user\\UmsUser.java");
-        log.info("上传成功：{}",upload.toString());
-
+    public void asdf() throws Exception {
+        throw new Exception("报错了");
     }
 
     @RequestMapping("/plug")

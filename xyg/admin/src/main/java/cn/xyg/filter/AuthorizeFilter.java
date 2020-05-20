@@ -37,11 +37,11 @@ public class AuthorizeFilter implements Filter {
         while (em.hasMoreElements()) {
             String key = em.nextElement();
             String value = req.getHeader(key);
-            log.debug("请求头：key:{},value:{}", key, value);
+            log.info("请求头：key:{},value:{}", key, value);
         }
         Map<String, String[]> map = request.getParameterMap();
         for (String parameter : map.keySet()) {
-            log.debug("请求参数为：{}:{}", parameter, map.get(parameter).toString());
+            log.info("请求参数为：{}:{}", parameter, map.get(parameter).toString());
         }
         // 防止流读取一次后就没有了, 所以需要将流继续写出去
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;

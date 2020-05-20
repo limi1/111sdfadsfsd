@@ -17,7 +17,7 @@ import javax.servlet.http.HttpServletRequest;
 
 /**
  * @Author Limi
- * @Description //TODO 统一异常处理器
+ * @Description //TODO 全局异常处理器
  * @Date 16:51 2019/7/11
  **/
 @Log4j2

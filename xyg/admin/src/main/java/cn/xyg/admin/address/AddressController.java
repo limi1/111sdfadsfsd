@@ -12,8 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.stream.Stream;
+import javax.servlet.http.HttpServletRequest;
 
 /**
   *@Author: Limi
@@ -38,12 +37,9 @@ public class AddressController {
     @PostMapping("/list")
     public PageVO<UmsUserAddress> list(@RequestBody UmsUserAddress userAddress,
                                 @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
-                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
+                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(userAddress);
-        PageVO<UmsUserAddress> umsUserAddressPageVO = umsUserAddressServiceImpl.selectPage(pageQO);
-        List<UmsUserAddress> list = umsUserAddressPageVO.getList();
-        Stream<UmsUserAddress> stream = list.stream();
         return umsUserAddressServiceImpl.selectPage(pageQO);
     }
 
@@ -59,8 +55,18 @@ public class AddressController {
     }
 
     @ApiOperation("地址管理：修改")
+    @GetMapping("/asdfasdf")
+    public int asdfasdf(HttpServletRequest request){
+        String id = request.getParameter("id");
+        log.info("id:{}",id);
+//        log.info(userAddress.toString());
+//        Assert.notNull(userAddress.getId(), "id is not null [ 主键不能为空 ]");
+        return 1;
+    }
+
+    @ApiOperation("地址管理：修改")
     @PostMapping("/update")
-    public int update(@RequestBody UmsUserAddress userAddress) throws Exception {
+    public int update(@RequestBody UmsUserAddress userAddress){
         Assert.notNull(userAddress.getId(), "id is not null [ 主键不能为空 ]");
         Assert.notNull(userAddress.getPhoneNumber(), "phoneNumber is not null [ 手机号不能为空 ]");
         Assert.notNull(userAddress.getName(), "name is not null [ 收货人名称不能为空 ]");
@@ -71,7 +77,7 @@ public class AddressController {
 
     @ApiOperation("地址管理：删除")
     @GetMapping("/delete/{id}")
-    public int delete(@PathVariable("id") Long id) throws Exception {
+    public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         return umsUserAddressServiceImpl.deleteByPk(id);
     }

@@ -13,7 +13,11 @@ File Encoding         : 65001
 Date: 2019-10-31 15:29:57
 */
 
-SET FOREIGN_KEY_CHECKS=0;
+CREATE database if NOT EXISTS `xyg` default character set utf8mb4 collate utf8mb4_unicode_ci;
+use `xyg`;
+
+SET NAMES utf8mb4;
+-- SET FOREIGN_KEY_CHECKS=0;
 
 -- ----------------------------
 -- Table structure for sys_config
@@ -27,4 +31,5 @@ CREATE TABLE `sys_config` (
   PRIMARY KEY (`variable`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-SET FOREIGN_KEY_CHECKS=1;
+-- SET FOREIGN_KEY_CHECKS=1;
+commit;
