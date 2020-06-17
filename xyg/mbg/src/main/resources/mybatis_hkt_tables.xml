@@ -4,10 +4,12 @@
         "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
 
 <generatorConfiguration>
-    <properties resource="jdbc.properties" />
+
+    <properties resource="jdbc.properties"/>
+
     <context id="sqlserverTables" targetRuntime="MyBatis3">
         <!-- 生成的pojo，将implements Serializable-->
-<!--        <plugin type="org.mybatis.generator.plugins.SerializablePlugin"></plugin>-->
+        <!--        <plugin type="org.mybatis.generator.plugins.SerializablePlugin"></plugin>-->
         <commentGenerator type="cn.xyg.mbg.CommentGenerator">
             <!-- 是否去除自动生成的注释 true：是 ： false:否 -->
             <property name="suppressAllComments" value="true"/>
@@ -27,7 +29,7 @@
             true，把JDBC DECIMAL 和 NUMERIC 类型解析为java.math.BigDecimal
         -->
         <javaTypeResolver>
-            <property name="forceBigDecimals" value="false" />
+            <property name="forceBigDecimals" value="false"/>
         </javaTypeResolver>
 
         <!--
@@ -35,112 +37,40 @@
         也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下
         -->
         <!--<javaModelGenerator targetPackage="com.joey.mybaties.test.pojo" targetProject="MAVEN">-->
-        <javaModelGenerator targetPackage="cn.xyg.mbg.root"
+        <javaModelGenerator targetPackage="cn.xyg.mbg.sku"
                             targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <!-- 从数据库返回的值被清理前后的空格  -->
-<!--            <property name="rootClass" value="${root.class}"/>-->
-            <property name="trimStrings" value="true" />
+            <property name="rootClass" value="${root.class}"/>
+            <property name="trimStrings" value="true"/>
         </javaModelGenerator>
 
         <!--对应的mapper.xml文件  -->
-        <sqlMapGenerator targetPackage="cn.xyg.mbg.root.mapper" targetProject="mbg/src/main/java">
+        <sqlMapGenerator targetPackage="cn.xyg.mbg.sku.mapper"
+                         targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
         </sqlMapGenerator>
 
         <!-- 对应的Mapper接口类文件 -->
-        <javaClientGenerator type="XMLMAPPER" targetPackage="cn.xyg.mbg.root.mapper" targetProject="mbg/src/main/java">
+        <javaClientGenerator type="XMLMAPPER"
+                             targetPackage="cn.xyg.mbg.sku.mapper"
+                             targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
-<!--            <property name="rootClass" value="${root.mapper}"/>-->
+            <property name="rootClass" value="${root.mapper}"/>
         </javaClientGenerator>
 
         <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
-        <table tableName="icsp_ins_order" domainObjectName="InsOrder"
+        <table tableName="pms_sku_stock_1" domainObjectName="PmsSkuStock1"
                enableCountByExample="false"
                enableUpdateByExample="false"
                enableDeleteByExample="false"
                enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-<!--            <property name="useActualColumnNames" value="false"/>-->
+               selectByExampleQueryId="false">
+            <!--            <columnOverride column="description" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+            <!--            <columnOverride column="detail_desc" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+            <!--            <columnOverride column="detail_html" javaType="java.lang.String" jdbcType="VARCHAR" />-->
+            <!--            <columnOverride column="detail_mobile_html" javaType="java.lang.String" jdbcType="VARCHAR" />-->
         </table>
-        <table tableName="icsp_customer" domainObjectName="Customer"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_order" domainObjectName="Order"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_order_his" domainObjectName="OrderHis"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_order_payment" domainObjectName="OrderPayment"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_ins_order_applicant" domainObjectName="InsOrderApplicant"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_ins_order_bnf" domainObjectName="InsOrderBnf"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_ins_order_insured" domainObjectName="InsOrderInsured"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-        <table tableName="icsp_ins_order_plan" domainObjectName="InsOrderPlan"
-               enableCountByExample="false"
-               enableUpdateByExample="false"
-               enableDeleteByExample="false"
-               enableSelectByExample="false"
-               selectByExampleQueryId="false" >
-            <generatedKey column="id" sqlStatement="MySql" identity="true"/>
-        </table>
-
-        <!-- 列出要生成代码的所有表，这里配置的是不生成Example文件 -->
-<!--        <table tableName="pms_product" domainObjectName="PmsProduct"-->
-<!--               enableCountByExample="false"-->
-<!--               enableUpdateByExample="false"-->
-<!--               enableDeleteByExample="false"-->
-<!--               enableSelectByExample="false"-->
-<!--               selectByExampleQueryId="false" >-->
-<!--            <columnOverride column="description" javaType="java.lang.String" jdbcType="VARCHAR" />-->
-<!--            <columnOverride column="detail_desc" javaType="java.lang.String" jdbcType="VARCHAR" />-->
-<!--            <columnOverride column="detail_html" javaType="java.lang.String" jdbcType="VARCHAR" />-->
-<!--            <columnOverride column="detail_mobile_html" javaType="java.lang.String" jdbcType="VARCHAR" />-->
-<!--        </table>-->
 
     </context>
 </generatorConfiguration>

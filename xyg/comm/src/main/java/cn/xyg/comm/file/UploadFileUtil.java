@@ -21,9 +21,8 @@ import java.util.UUID;
 public abstract class UploadFileUtil {
 
     /**
-     *
      * @param multiRequest
-     * @param filePath 文件路径
+     * @param filePath     文件路径
      * @throws Exception
      */
     public final void uploadFile(MultipartHttpServletRequest multiRequest, String filePath) throws Exception {
@@ -43,6 +42,7 @@ public abstract class UploadFileUtil {
 
     /**
      * 保存文件信息到数据库
+     *
      * @param file
      * @return
      */
@@ -56,7 +56,7 @@ public abstract class UploadFileUtil {
             throw new RuntimeException("请上传图片!!!!!");
         }
         if (file != null) {
-            String timeNow = DateUtil.formatDateTime(new Date(),"yyyyMMdd");
+            String timeNow = DateUtil.formatDateTime(new Date(), "yyyyMMdd");
             String filename = file.getOriginalFilename();
             String ext = null;
             if (filename.contains(".")) {
@@ -66,7 +66,7 @@ public abstract class UploadFileUtil {
             }
             String uuid = UUID.randomUUID().toString().replaceAll("-", "");
             String path = filePath + File.separator + timeNow + File.separator + uuid + ext;
-            log.info("path:{}",path);
+            log.info("path:{}", path);
             File targetFile = new File(path);
             targetFile.getParentFile().mkdirs();
             targetFile.createNewFile();

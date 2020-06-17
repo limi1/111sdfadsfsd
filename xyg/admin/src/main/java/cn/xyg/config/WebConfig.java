@@ -30,6 +30,4 @@ public class WebConfig implements WebMvcConfigurer {
         source.registerCorsConfiguration("/**", conf); // 4 对接口配置跨域设置
         return new CorsFilter(source);
     }
-
-
 }

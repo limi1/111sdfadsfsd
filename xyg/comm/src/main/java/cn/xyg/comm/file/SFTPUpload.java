@@ -9,7 +9,7 @@ import java.util.Vector;
 
 /**
  * @ClasssName: SFTPUpload
- * @description: TODO sftp操作文件，进行文件的上传下载
+ * @description: TODO sftp 操作文件，进行文件的上传下载
  * @Auctior: limi
  * @Date: 2019/7/2415:15
  **/

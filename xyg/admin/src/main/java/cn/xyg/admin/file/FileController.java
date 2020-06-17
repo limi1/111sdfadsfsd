@@ -44,11 +44,24 @@ import java.util.UUID;
 @Api(tags = "FileController", description = "文件上传")
 public class FileController extends UploadFileUtil{
 
+    /**
+     * @api {POST} /file/uploads 上传文件
+     * @apiVersion 1.0.0
+     * @apiGroup 文件上传
+     * @apiName uploadFile
+     * @apiDescription 可批量上传文件
+     * @apiParam (请求参数) {String} type
+     * @apiParamExample 请求参数示例
+     * type=qMISoeg
+     * @apiSuccess (响应结果) {Object} response
+     * @apiSuccessExample 响应结果示例
+     * null
+     */
     @ApiOperation("商品图片批量上传")
     @RequestMapping(value = "/uploads", method = RequestMethod.POST)
     @ApiImplicitParam(name = "type", value = "待定", required = false, paramType = "query", dataType = "String")
     private void uploadFile(HttpServletRequest request,
-                            HttpServletResponse response,
+//                            HttpServletResponse response,
                             @RequestParam(value = "type", required = false) String type) throws Exception {
         MultipartHttpServletRequest multiRequest = (MultipartHttpServletRequest) request;
         multiRequest.getFileMap();

@@ -8,16 +8,15 @@ import javax.persistence.Id;
 
 public class PmsSkuStock extends BasePO<Long> {
     /**
-     * id
+     *
      */
     @Id
     @GeneratedValue(generator = "JDBC")
     private Long id;
 
     /**
-     * 商品id
+     *
      */
-    @ApiModelProperty(value = "商品id")
     private Long productId;
 
     /**
@@ -27,9 +26,8 @@ public class PmsSkuStock extends BasePO<Long> {
     private String skuCode;
 
     /**
-     * 价格
+     *
      */
-    @ApiModelProperty(value = "价格")
     private BigDecimal price;
 
     /**
@@ -43,24 +41,6 @@ public class PmsSkuStock extends BasePO<Long> {
      */
     @ApiModelProperty(value = "预警库存")
     private Integer lowStock;
-
-    /**
-     * 规格属性1
-     */
-    @ApiModelProperty(value = "规格属性1")
-    private String sp1;
-
-    /**
-     * 规格属性2
-     */
-    @ApiModelProperty(value = "规格属性2")
-    private String sp2;
-
-    /**
-     * 规格属性3
-     */
-    @ApiModelProperty(value = "规格属性3")
-    private String sp3;
 
     /**
      * 展示图片
@@ -85,6 +65,12 @@ public class PmsSkuStock extends BasePO<Long> {
      */
     @ApiModelProperty(value = "锁定库存")
     private Integer lockStock;
+
+    /**
+     * 商品销售属性，json格式
+     */
+    @ApiModelProperty(value = "商品销售属性，json格式")
+    private String spData;
 
     public Long getId() {
         return id;
@@ -134,30 +120,6 @@ public class PmsSkuStock extends BasePO<Long> {
         this.lowStock = lowStock;
     }
 
-    public String getSp1() {
-        return sp1;
-    }
-
-    public void setSp1(String sp1) {
-        this.sp1 = sp1 == null ? null : sp1.trim();
-    }
-
-    public String getSp2() {
-        return sp2;
-    }
-
-    public void setSp2(String sp2) {
-        this.sp2 = sp2 == null ? null : sp2.trim();
-    }
-
-    public String getSp3() {
-        return sp3;
-    }
-
-    public void setSp3(String sp3) {
-        this.sp3 = sp3 == null ? null : sp3.trim();
-    }
-
     public String getPic() {
         return pic;
     }
@@ -188,5 +150,13 @@ public class PmsSkuStock extends BasePO<Long> {
 
     public void setLockStock(Integer lockStock) {
         this.lockStock = lockStock;
+    }
+
+    public String getSpData() {
+        return spData;
+    }
+
+    public void setSpData(String spData) {
+        this.spData = spData == null ? null : spData.trim();
     }
 }

@@ -37,8 +37,6 @@ import java.util.List;
 @Transactional
 public abstract class MySqlCrudServiceImpl<E extends PojoPO<PK>, PK> implements MyBaseService<E, PK> {
 
-    private static final Logger log = LoggerFactory.getLogger(MySqlCrudServiceImpl.class);
-
     @Autowired
     protected MyBaseMapper<E> myBaseMapper;
 
@@ -58,7 +56,7 @@ public abstract class MySqlCrudServiceImpl<E extends PojoPO<PK>, PK> implements 
             record.setVersion("1");
         }
         myBaseMapper.insertSelective(record);
-        log.info("record:",record.toString());
+        log.info("record:", record.toString());
         return record.getId();
     }
 

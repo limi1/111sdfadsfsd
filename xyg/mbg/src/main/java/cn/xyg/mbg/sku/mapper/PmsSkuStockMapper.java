@@ -1,6 +1,7 @@
 package cn.xyg.mbg.sku.mapper;
 
 import cn.xyg.comm.base.mapper.MyBaseMapper;
+import cn.xyg.mbg.product.PmsProduct;
 import cn.xyg.mbg.sku.PmsSkuStock;
 import org.apache.ibatis.annotations.Mapper;
 

@@ -25,11 +25,9 @@ public class Generator {
             try {
                 //hkt config
                 File configFile = new File(Generator.class.getClassLoader().getResource("mybatis_hkt_tables.xml").getPath());
-                //当生成的代码重复时，覆盖原代码
-                boolean overwrite = true;
                 ConfigurationParser cp = new ConfigurationParser(warnings);
                 Configuration config = cp.parseConfiguration(configFile);
-                DefaultShellCallback callback = new DefaultShellCallback(overwrite);
+                DefaultShellCallback callback = new DefaultShellCallback(true);//当生成的代码重复时，覆盖原代码
                 //创建 MBG
                 MyBatisGenerator myBatisGenerator = new MyBatisGenerator(config, callback, warnings);
                 ProgressCallback progressCallback = new VerboseProgressCallback();

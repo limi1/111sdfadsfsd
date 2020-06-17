@@ -8,8 +8,6 @@ import cn.xyg.comm.result.annotation.ResponseResult;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.ky.gb.client.Client;
-import com.ky.gb.domain.Result;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,27 +32,6 @@ public class TestController {
     private TestService testService;
 
 
-    /**
-     * @api  /rest/test/asdf  测试接口一号
-     * @apiName 测试接口一号
-     * @apiGroup 测试组
-     * @apiDescription 测试接口一号描述
-     *
-     * @apiParam {String} [firstname]  Optional Firstname of the User.
-     * @apiParam {String} country="DE" Mandatory with default value "DE".
-     * @apiParam (Login 列表) {String} [userName] 用户名
-     * @apiParam (Login 列表) {String} password 用户名
-     * @apiParam (test 列表) {String} userName 用户名
-     * @apiParam (test 列表) {String} password 用户名
-     * @apiParamExample {json} request-example
-     *{
-     *  "userName": "Eve"
-     *}
-     *
-     * @apiSuccess {String} userName 用户名
-     * @apiSuccessExample [{type}] [title]
-     *                    example
-     */
     @RequestMapping("/asdf")
     public void asdf() throws Exception {
         throw new Exception("报错了");

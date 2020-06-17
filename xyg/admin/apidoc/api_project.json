@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "文档总描述，介绍apidoc插件的安装 https://blog.csdn.net/a794922102/article/details/90602327",
   "title": "apidoc浏览器自定义标题",
-  "url": "127.0.0.1:2001",
+  "url": "127.0.0.1:20100",
   "sampleUrl": "https://apidoc.free.beeceptor.com",
   "order": "",
   "header": {
@@ -23,7 +23,7 @@
   "apidoc": "0.3.0",
   "generator": {
     "name": "apidoc",
-    "time": "2020-04-01T02:13:56.771Z",
+    "time": "2020-06-15T09:23:21.402Z",
     "url": "http://apidocjs.com",
     "version": "0.20.1"
   }

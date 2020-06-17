@@ -17,10 +17,10 @@ import java.util.Properties;
 @Log4j2
 public class CommentGenerator extends DefaultCommentGenerator {
     private boolean addRemarkComments = false;
-    private static final String EXAMPLE_SUFFIX="Example";
-    private static final String API_MODEL_PROPERTY_FULL_CLASS_NAME="io.swagger.annotations.ApiModelProperty";
-    private static final String API_MODEL_PROPERTY_GENERATEDVALUE="javax.persistence.GeneratedValue";
-    private static final String API_MODEL_PROPERTY_ID="javax.persistence.Id";
+    private static final String EXAMPLE_SUFFIX = "Example";
+    private static final String API_MODEL_PROPERTY_FULL_CLASS_NAME = "io.swagger.annotations.ApiModelProperty";
+    private static final String API_MODEL_PROPERTY_GENERATEDVALUE = "javax.persistence.GeneratedValue";
+    private static final String API_MODEL_PROPERTY_ID = "javax.persistence.Id";
 
     /**
      * 设置用户配置的参数
@@ -39,38 +39,41 @@ public class CommentGenerator extends DefaultCommentGenerator {
                                 IntrospectedColumn introspectedColumn) {
         String remarks = introspectedColumn.getRemarks();
 
-        addFieldJavaDoc(field,remarks);
+        addFieldJavaDoc(field, remarks);
 
-        log.info("remarks:{}",remarks);
-        log.info("introspectedTable.:{}",introspectedTable.getColumn("id").getActualColumnName());
-        log.info("introspectedColumn.getRemarks:{}",introspectedColumn.getRemarks());
-        log.info("introspectedColumn.getContext:{}",introspectedColumn.getContext());
-        log.info("introspectedColumn.getActualColumnName:{}",introspectedColumn.getActualColumnName());
-        log.info("introspectedColumn.getDefaultValue:{}",introspectedColumn.getDefaultValue());
-        log.info("introspectedColumn.getFullyQualifiedJavaType:{}",introspectedColumn.getFullyQualifiedJavaType());
-        log.info("introspectedColumn.getIntrospectedTable:{}",introspectedColumn.getIntrospectedTable());
-        log.info("introspectedColumn.getJavaProperty:{}",introspectedColumn.getJavaProperty());
-        log.info("introspectedColumn.getProperties:{}",introspectedColumn.getProperties());
-        log.info("introspectedColumn.getTypeHandler:{}",introspectedColumn.getTypeHandler());
+//        log.debug("remarks:{}",remarks);
+//        log.debug("introspectedTable.:{}",introspectedTable.getColumn("id").getActualColumnName());
+//        log.debug("introspectedColumn.getRemarks:{}",introspectedColumn.getRemarks());
+//        log.debug("introspectedColumn.getContext:{}",introspectedColumn.getContext());
+        log.info("introspectedColumn.getActualColumnName:{}", introspectedColumn.getActualColumnName());
+//        log.debug("introspectedColumn.getDefaultValue:{}",introspectedColumn.getDefaultValue());
+//        log.debug("introspectedColumn.getFullyQualifiedJavaType:{}",introspectedColumn.getFullyQualifiedJavaType());
+//        log.debug("introspectedColumn.getIntrospectedTable:{}",introspectedColumn.getIntrospectedTable());
+//        log.debug("introspectedColumn.getJavaProperty:{}",introspectedColumn.getJavaProperty());
+//        log.debug("introspectedColumn.getProperties:{}",introspectedColumn.getProperties());
+//        log.debug("introspectedColumn.getTypeHandler:{}",introspectedColumn.getTypeHandler());
         //根据参数和备注信息判断是否添加备注信息
-        if(addRemarkComments&& StringUtility.stringHasValue(remarks)){
+        if (addRemarkComments && StringUtility.stringHasValue(remarks)) {
 //            addFieldJavaDoc(field, remarks);
             //数据库中特殊字符需要转义
-            if(remarks.contains("\"")){
-                remarks = remarks.replace("\"","'");
+            if (remarks.contains("\"")) {
+                remarks = remarks.replace("\"", "'");
             }
             //给model的字段添加swagger注解
-            field.addJavaDocLine("@ApiModelProperty(value = \""+remarks+"\")");
+            field.addJavaDocLine("@ApiModelProperty(value = \"" + remarks + "\")");
         }
-        log.info("field:",field.toString());
-        log.info("field:",field.getName());
-
-
-
-        if(introspectedTable.getColumn("id").getActualColumnName() == "id"){
+        String actualColumnName = introspectedColumn.getActualColumnName();
+        log.info("field:", actualColumnName);
+        if ("id" == introspectedColumn.getActualColumnName() || "id".equals(introspectedColumn.getActualColumnName())) {
             field.addJavaDocLine("@Id");
             field.addJavaDocLine("@GeneratedValue(generator = \"JDBC\")");
         }
+
+//        IntrospectedColumn tableColumn = introspectedTable.getColumn("id");
+//        if (tableColumn.getActualColumnName().equals("id")) {
+//            field.addJavaDocLine("@Id");
+//            field.addJavaDocLine("@GeneratedValue(generator = \"JDBC\")");
+//        }
     }
 
     /**
@@ -81,8 +84,8 @@ public class CommentGenerator extends DefaultCommentGenerator {
         field.addJavaDocLine("/**");
         //获取数据库字段的备注信息
         String[] remarkLines = remarks.split(System.getProperty("line.separator"));
-        for(String remarkLine:remarkLines){
-            field.addJavaDocLine(" * "+remarkLine);
+        for (String remarkLine : remarkLines) {
+            field.addJavaDocLine(" * " + remarkLine);
         }
         field.addJavaDocLine(" */");
     }
@@ -108,10 +111,11 @@ public class CommentGenerator extends DefaultCommentGenerator {
     public void addJavaFileComment(CompilationUnit compilationUnit) {
         super.addJavaFileComment(compilationUnit);
         //只在model中添加swagger注解类的导入
-        if(!compilationUnit.isJavaInterface()&&!compilationUnit.getType().getFullyQualifiedName().contains(EXAMPLE_SUFFIX)){
+        if (!compilationUnit.isJavaInterface() && !compilationUnit.getType().getFullyQualifiedName().contains(EXAMPLE_SUFFIX)) {
             compilationUnit.addImportedType(new FullyQualifiedJavaType(API_MODEL_PROPERTY_FULL_CLASS_NAME));
             compilationUnit.addImportedType(new FullyQualifiedJavaType(API_MODEL_PROPERTY_GENERATEDVALUE));
             compilationUnit.addImportedType(new FullyQualifiedJavaType(API_MODEL_PROPERTY_ID));
+            compilationUnit.addImportedType(new FullyQualifiedJavaType("cn.xyg.comm.model.po.BasePO"));
         }
     }
 

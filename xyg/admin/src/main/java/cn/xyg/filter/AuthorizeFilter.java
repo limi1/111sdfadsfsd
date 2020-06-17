@@ -12,12 +12,12 @@ import java.util.Enumeration;
 import java.util.Map;
 
 /**
-  *@Author: Limi
-  *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: TODO: 
-  *@Date: 2020/4/3 14:41
-  *@Version: 1.0
-  **/
+ * @Author: Limi
+ * @Contact : qq(2393839633),Email(13924223985@163.com)
+ * @Description: TODO:
+ * @Date: 2020/4/3 14:41
+ * @Version: 1.0
+ **/
 @Log4j2
 @Order(1)
 @Configuration
@@ -37,25 +37,25 @@ public class AuthorizeFilter implements Filter {
         while (em.hasMoreElements()) {
             String key = em.nextElement();
             String value = req.getHeader(key);
-            log.info("请求头：key:{},value:{}", key, value);
+            log.debug("请求头：key:{},value:{}", key, value);
         }
         Map<String, String[]> map = request.getParameterMap();
         for (String parameter : map.keySet()) {
-            log.info("请求参数为：{}:{}", parameter, map.get(parameter).toString());
+            log.debug("请求参数为：{}:{}", parameter, map.get(parameter).toString());
         }
         // 防止流读取一次后就没有了, 所以需要将流继续写出去
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
         BodyReaderWrapper bodyReaderWrapper = new BodyReaderWrapper(httpServletRequest);
         String reqStr = HttpHelper.getReqStr(bodyReaderWrapper);
-        log.info("请求体：\r\n{}", reqStr);
+        log.debug("请求体：\r\n{}", reqStr);
 
         //获取请求中的流，将取出来的字符串，再次转换成流，然后把它放入到新request对象中。
         // 在chain.doFiler方法中传递新的request对象
-        if(bodyReaderWrapper == null) {
-            log.info("bodyReaderWrapper == null");
+        if (bodyReaderWrapper == null) {
+            log.debug("bodyReaderWrapper == null");
             filterChain.doFilter(request, response);
         } else {
-            log.info("bodyReaderWrapper != null");
+            log.debug("bodyReaderWrapper != null");
             filterChain.doFilter(bodyReaderWrapper, response);
         }
         log.info("id:" + start + "-总耗时 : " + (System.currentTimeMillis() - start) / 1000f + " 秒");

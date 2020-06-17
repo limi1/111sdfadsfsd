@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/attribute/category")
-@Api(tags = "AttributeController", description = "属性分类管理")
+@Api(tags = "AttributeController", description = "商品类型管理")
 public class AttributeCategoryController {
 
     @Autowired
@@ -37,7 +37,7 @@ public class AttributeCategoryController {
     /**
      * @api {POST} /rest/attribute/category/list list
      * @apiVersion 1.0.0
-     * @apiGroup AttributeCategoryController
+     * @apiGroup 属性分类
      * @apiName list
      * @apiDescription 查询
      * @apiParam (请求参数) {Number} pageSize
@@ -72,7 +72,7 @@ public class AttributeCategoryController {
      * @apiSuccessExample 响应结果示例
      * {"total":6983,"pages":9135,"pageSize":8402,"list":[{"paramCount":8874,"createTime":"H1","name":"ekw9vzWXpM","attributeCount":7762,"updateUser":"bfF","createUser":"Gj8J","updateTime":"yZXHt","id":6167,"version":"dMo8rPh"}],"pageNum":5591}
      */
-    @ApiOperation("查询属性分类数据，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("查询属性分类，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<ProductAttributeCategory> list(@RequestBody ProductAttributeCategory attributeCategory,
                                            @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
@@ -82,7 +82,27 @@ public class AttributeCategoryController {
         return attributeCategoryServiceImpl.selectPage(pageQO);
     }
 
-    @ApiOperation("查询属性分类数据，支持条件、分页查询，不支持模糊查询")
+
+    /**
+     * @api {POST} /rest/attribute/category/list/tree listToTree
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类
+     * @apiName listToTree
+     * @apiDescription 查询返回tree结构
+     * @apiSuccess (响应结果) {Array} response
+     * @apiSuccess (响应结果) {Number} response.id id
+     * @apiSuccess (响应结果) {String} response.name 名称
+     * @apiSuccess (响应结果) {Number} response.attributeCount 属性数量
+     * @apiSuccess (响应结果) {Number} response.paramCount 参数数量
+     * @apiSuccess (响应结果) {String} response.version 版本号
+     * @apiSuccess (响应结果) {String} response.createUser 创建人
+     * @apiSuccess (响应结果) {String} response.createTime 创建时间
+     * @apiSuccess (响应结果) {String} response.updateUser 修改人
+     * @apiSuccess (响应结果) {String} response.updateTime 修改时间
+     * @apiSuccessExample 响应结果示例
+     * [{"paramCount":9491,"createTime":"ymF","name":"U6JV","attributeCount":6523,"updateUser":"rdTLy3e5","createUser":"BJ1AjV9","updateTime":"AbQcjO","id":6825,"version":"Pcl81"}]
+     */
+    @ApiOperation("查询属性分类，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list/tree")
     public List<ProductAttributeCategory> listToTree() {
         List<ProductAttributeCategory> productAttributeCategories = attributeCategoryServiceImpl.selectAll();
@@ -90,21 +110,76 @@ public class AttributeCategoryController {
         return productAttributeCategories;
     }
 
-    @ApiOperation("属性分类数据：新增")
+    /**
+     * @api {POST} /rest/attribute/category/add add
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类
+     * @apiName add
+     * @apiDescription 属性分类：新增
+     * @apiParam (请求体) {Number} id id
+     * @apiParam (请求体) {String} name 名称
+     * @apiParam (请求体) {Number} attributeCount 属性数量
+     * @apiParam (请求体) {Number} paramCount 参数数量
+     * @apiParam (请求体) {String} version 版本号
+     * @apiParam (请求体) {String} createUser 创建人
+     * @apiParam (请求体) {String} createTime 创建时间
+     * @apiParam (请求体) {String} updateUser 修改人
+     * @apiParam (请求体) {String} updateTime 修改时间
+     * @apiParamExample 请求体示例
+     * {"paramCount":9046,"createTime":"aJfM","name":"4WYgk","attributeCount":8739,"updateUser":"ZkJg","createUser":"rB7I1cmUW","updateTime":"A6G0","id":484,"version":"Yn5L6ic"}
+     * @apiSuccess (响应结果) {Number} response
+     * @apiSuccessExample 响应结果示例
+     * 6176
+     */
+    @ApiOperation("属性分类：新增")
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeCategory attributeCategory) throws Exception {
         Assert.notNull(attributeCategory.getName(), "name is not null [ 分类名称不能为空 ]");
         return attributeCategoryServiceImpl.insert(attributeCategory);
     }
 
-    @ApiOperation("属性分类数据：修改")
+    /**
+     * @api {POST} /rest/attribute/category/update update
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类
+     * @apiName update
+     * @apiDescription 属性分类：修改
+     * @apiParam (请求体) {Number} id id
+     * @apiParam (请求体) {String} name 名称
+     * @apiParam (请求体) {Number} attributeCount 属性数量
+     * @apiParam (请求体) {Number} paramCount 参数数量
+     * @apiParam (请求体) {String} version 版本号
+     * @apiParam (请求体) {String} createUser 创建人
+     * @apiParam (请求体) {String} createTime 创建时间
+     * @apiParam (请求体) {String} updateUser 修改人
+     * @apiParam (请求体) {String} updateTime 修改时间
+     * @apiParamExample 请求体示例
+     * {"paramCount":178,"createTime":"6","name":"5pgfTw","attributeCount":9334,"updateUser":"r3V","createUser":"64","updateTime":"SPXUggxQZ7","id":1487,"version":"81jLkIc5vG"}
+     * @apiSuccess (响应结果) {Number} response
+     * @apiSuccessExample 响应结果示例
+     * 4326
+     */
+    @ApiOperation("属性分类：修改")
     @PostMapping("/update")
     public int update(@RequestBody ProductAttributeCategory attributeCategory) {
         Assert.notNull(attributeCategory.getId(), "id is not null [ 主键不能为空 ]");
         return attributeCategoryServiceImpl.updateByPkSelective(attributeCategory.getId(),attributeCategory);
     }
 
-    @ApiOperation("属性分类数据：删除")
+    /**
+     * @api {POST} /rest/attribute/category/delete/{id} delete
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类
+     * @apiName delete
+     * @apiDescription 属性分类：删除
+     * @apiParam (请求参数) {Number} id
+     * @apiParamExample 请求参数示例
+     * id=5110
+     * @apiSuccess (响应结果) {Number} response
+     * @apiSuccessExample 响应结果示例
+     * 3407
+     */
+    @ApiOperation("属性分类：删除")
     @PostMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");

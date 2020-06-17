@@ -28,14 +28,14 @@ import java.util.stream.Stream;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/attribute")
-@Api(tags = "attributeController", description = "属性管理")
+@Api(tags = "attributeController", description = "商品类型值")
 public class AttributeController {
 
     @Autowired
     private AttributeService attributeServiceImpl;
 
     /**
-     * @api {POST} /rest/attribute/list 查询属性数据，支持条件、分页查询，不支持模糊查询
+     * @api {POST} /rest/attribute/list 查询属性数据
      * @apiVersion 1.0.0
      * @apiGroup 商品属性管理
      * @apiName list

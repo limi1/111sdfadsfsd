@@ -46,6 +46,12 @@ public class DateUtil {
     }
 
 
+    /**
+     * 字符串装date
+     *
+     * @param dateStr
+     * @return
+     */
     public static Date parseDate(String dateStr) {
         Date date = null;
         try {
@@ -56,12 +62,18 @@ public class DateUtil {
         return date;
     }
 
+    /**
+     * 将所有日期类型转为字符串类型 dd/MM/yyyy HH:mm:ss
+     *
+     * @param value
+     * @return
+     */
     public static String formaEnDateTime(Object value) {
         return formatDateTime(value, EN_GB_DATETIME_PATTERN);
     }
 
     /**
-     * 日期格式化yyyy-MM-dd
+     * 日期格式化 yyyy-MM-dd
      *
      * @param date
      * @return
@@ -385,6 +397,7 @@ public class DateUtil {
 
     /**
      * 将任何格式的时间转换成string，并指定格式：pattern
+     *
      * @param value
      * @param pattern
      * @return
@@ -417,11 +430,12 @@ public class DateUtil {
 
     /**
      * 验证字符串时间，是否在30天内
+     *
      * @param str
      * @return
      */
     public static boolean isValidDate(String str) {
-        boolean convertSuccess=true;
+        boolean convertSuccess = true;
         //时间格式定义
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         //获取当前时间日期--nowDate
@@ -436,13 +450,13 @@ public class DateUtil {
             //获取字符串转换后的时间--strDate
             String strDate = format.format(format.parse(str));
             //判断传的STR时间，是否在当前时间之前，且在30天日期之后-----测试的时候打印输出结果
-            if (nowDate.compareTo(strDate) >= 0 && strDate.compareTo(minDate) >= 0){
+            if (nowDate.compareTo(strDate) >= 0 && strDate.compareTo(minDate) >= 0) {
                 convertSuccess = true;
-            }else{
+            } else {
                 convertSuccess = false;
             }
         } catch (ParseException e) {
-            convertSuccess=false;
+            convertSuccess = false;
         }
         return convertSuccess;
     }

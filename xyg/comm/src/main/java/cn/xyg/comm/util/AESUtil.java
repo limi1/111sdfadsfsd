@@ -8,7 +8,6 @@ import java.security.SecureRandom;
 import java.util.HashMap;
 
 /**
- * @author wujian
  * 用于AES的加密与解密
  */
 public class AESUtil {

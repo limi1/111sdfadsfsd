@@ -32,6 +32,16 @@ public class HomeController {
     @Autowired
     private SmsHomeAdvertiseService smsHomeAdvertiseServiceImpl;
 
+    /**
+     * @api {GET} /rest/home/data 查询
+     * @apiVersion 1.0.0
+     * @apiGroup 首页信息查询
+     * @apiName list
+     * @apiDescription 首页信息查询
+     * @apiSuccess (响应结果) {Object} response
+     * @apiSuccessExample 响应结果示例
+     * {}
+     */
     @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
     @GetMapping("/data")
     public Map<String, Object> list() {

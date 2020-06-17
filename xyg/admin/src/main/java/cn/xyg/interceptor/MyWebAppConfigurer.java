@@ -13,7 +13,7 @@ import org.springframework.web.servlet.config.annotation.*;
  **/
 @Log4j2
 @Configuration
-public class MyTdWebAppConfigurer extends WebMvcConfigurationSupport {
+public class MyWebAppConfigurer extends WebMvcConfigurationSupport {
 
     private final static String ApiUri = "/rest/**";
 
