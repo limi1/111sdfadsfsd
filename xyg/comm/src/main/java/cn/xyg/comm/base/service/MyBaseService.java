@@ -1,5 +1,9 @@
 package cn.xyg.comm.base.service;
 
+import tk.mybatis.mapper.common.example.SelectByExampleMapper;
+
+import java.util.List;
+
 /**
  * 抽象类BaseService
  *
@@ -12,5 +16,7 @@ public abstract interface MyBaseService<E, PK> extends
         InsertService<E, PK>,
         UpdateService<E,PK>,
         DeleteService<PK>,
-        SelectService<E, PK> {
+        SelectService<E, PK> ,
+        SelectByExampleMapper {
+    public List<E> selectByEntity(E condition);
 }

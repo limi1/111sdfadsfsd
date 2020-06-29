@@ -164,6 +164,16 @@ public abstract class MySqlCrudServiceImpl<E extends PojoPO<PK>, PK> implements 
     }
 
     @Override
+    public List<E> selectByEntity(E condition) {
+        return myBaseMapper.select(condition);
+    }
+
+    @Override
+    public List<E> selectByExample(Object example) {
+        return myBaseMapper.selectByExample(example);
+    }
+
+    @Override
     public List<E> selectByCondition(Condition condition) {
         return myBaseMapper.selectByCondition(condition);
     }

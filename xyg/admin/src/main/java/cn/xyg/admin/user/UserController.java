@@ -27,7 +27,7 @@ import java.util.List;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/user")
-@Api(tags = "UserController", description = "会员管理")
+@Api(tags = "UserController", description = "用户管理")
 public class UserController {
 
     @Autowired
@@ -36,7 +36,7 @@ public class UserController {
     /**
      * @api {POST} /rest/user/login 登录
      * @apiVersion 1.0.0
-     * @apiGroup 会员管理
+     * @apiGroup 用户管理
      * @apiName login
      * @apiParam (请求体) {Number} id id
      * @apiParam (请求体) {Number} memberLevelId
@@ -98,16 +98,18 @@ public class UserController {
     @ApiOperation("会员信息查询:(分页查询，前端查询某个会员时也可以使用这个接口查询)")
     @PostMapping("/login")
     public UmsUser login(@RequestBody UmsUser umsUser) throws Exception {
-        Assert.notNull(umsUser.getPhone(), "phone is not null [ 手机号不能为空 ]");
+//        Assert.notNull(umsUser.getPhone(), "phone is not null [ 手机号不能为空 ]");
+        Assert.notNull(umsUser.getUsername(), "userName is not null [ 用户名不能为空 ]");
         Assert.notNull(umsUser.getPassword(), "password is not null [ 密码不能为空 ]");
         PageQO pageQO = new PageQO(1, 5);
         UmsUser user = new UmsUser();
         user.setPhone(umsUser.getPhone());
+        user.setUsername(umsUser.getUsername());
         user.setPassword(umsUser.getPassword());
         pageQO.setCondition(user);
         PageVO<UmsUser> page = umsUserServiceImpl.selectPage(pageQO);
         List<UmsUser> list = page.getList();
-        if (null != list && list.size() != 0) {
+        if (null != list && list.size() == 1) {
             return list.get(0);
         } else {
             throw new DataNotFoundException();
@@ -117,7 +119,7 @@ public class UserController {
     /**
      * @api {POST} /rest/user/list 查询
      * @apiVersion 1.0.0
-     * @apiGroup 会员管理
+     * @apiGroup 用户管理
      * @apiName list
      * @apiParam (请求参数) {Number} pageSize
      * @apiParam (请求参数) {Number} pageNum
@@ -198,7 +200,7 @@ public class UserController {
     /**
      * @api {POST} /rest/user/register 注册
      * @apiVersion 1.0.0
-     * @apiGroup 会员管理
+     * @apiGroup 用户管理
      * @apiName add
      * @apiParam (请求体) {Number} id id
      * @apiParam (请求体) {Number} memberLevelId
@@ -269,7 +271,7 @@ public class UserController {
     /**
      * @api {POST} /rest/user/update 修改
      * @apiVersion 1.0.0
-     * @apiGroup 会员管理
+     * @apiGroup 用户管理
      * @apiName update
      * @apiParam (请求体) {Number} id id
      * @apiParam (请求体) {Number} memberLevelId
@@ -313,7 +315,7 @@ public class UserController {
     /**
      * @api {POST} /rest/user/updateByPhone 根据手机号修改
      * @apiVersion 1.0.0
-     * @apiGroup 会员管理
+     * @apiGroup 用户管理
      * @apiName updateByPhone
      * @apiDescription 根据手机号修改
      * @apiParam (请求体) {Number} id id
