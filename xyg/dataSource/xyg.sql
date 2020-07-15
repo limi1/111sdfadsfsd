@@ -60,13 +60,13 @@ CREATE TABLE `cms_help_category` (
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for cms_member_report
+-- Table structure for cms_user_report
 -- ----------------------------
-DROP TABLE IF EXISTS `cms_member_report`;
-CREATE TABLE `cms_member_report` (
+DROP TABLE IF EXISTS `cms_user_report`;
+CREATE TABLE `cms_user_report` (
   `id` bigint(20) DEFAULT NULL,
   `report_type` int(1) DEFAULT NULL COMMENT '举报类型：0->商品评价；1->话题内容；2->用户评论',
-  `report_member_name` varchar(100) DEFAULT NULL COMMENT '举报人',
+  `report_user_name` varchar(100) DEFAULT NULL COMMENT '举报人',
   `create_time` datetime DEFAULT NULL,
   `report_object` varchar(100) DEFAULT NULL,
   `report_status` int(1) DEFAULT NULL COMMENT '举报状态：0->未处理；1->已处理',
@@ -75,7 +75,7 @@ CREATE TABLE `cms_member_report` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户举报表';
 
 -- ----------------------------
--- Records of cms_member_report
+-- Records of cms_user_report
 -- ----------------------------
 
 -- ----------------------------
@@ -184,8 +184,8 @@ DROP TABLE IF EXISTS `cms_subject_comment`;
 CREATE TABLE `cms_subject_comment` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `subject_id` bigint(20) DEFAULT NULL,
-  `member_nick_name` varchar(255) DEFAULT NULL,
-  `member_icon` varchar(255) DEFAULT NULL,
+  `user_nick_name` varchar(255) DEFAULT NULL,
+  `user_icon` varchar(255) DEFAULT NULL,
   `content` varchar(1000) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
   `show_status` int(1) DEFAULT NULL,
@@ -272,9 +272,9 @@ CREATE TABLE `cms_topic_category` (
 DROP TABLE IF EXISTS `cms_topic_comment`;
 CREATE TABLE `cms_topic_comment` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_nick_name` varchar(255) DEFAULT NULL,
+  `user_nick_name` varchar(255) DEFAULT NULL,
   `topic_id` bigint(20) DEFAULT NULL,
-  `member_icon` varchar(255) DEFAULT NULL,
+  `user_icon` varchar(255) DEFAULT NULL,
   `content` varchar(1000) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
   `show_status` int(1) DEFAULT NULL,
@@ -293,14 +293,14 @@ CREATE TABLE `oms_cart_item` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `product_id` bigint(20) DEFAULT NULL,
   `product_sku_id` bigint(20) DEFAULT NULL,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `quantity` int(11) DEFAULT NULL COMMENT '购买数量',
   `price` decimal(10,2) DEFAULT NULL COMMENT '添加到购物车的价格',
   `product_pic` varchar(1000) DEFAULT NULL COMMENT '商品主图',
   `product_name` varchar(500) DEFAULT NULL COMMENT '商品名称',
   `product_sub_title` varchar(500) DEFAULT NULL COMMENT '商品副标题（卖点）',
   `product_sku_code` varchar(200) DEFAULT NULL COMMENT '商品sku条码',
-  `member_nickname` varchar(500) DEFAULT NULL COMMENT '会员昵称',
+  `user_nickname` varchar(500) DEFAULT NULL COMMENT '会员昵称',
   `create_date` datetime DEFAULT NULL COMMENT '创建时间',
   `modify_date` datetime DEFAULT NULL COMMENT '修改时间',
   `delete_status` int(1) DEFAULT '0' COMMENT '是否删除',
@@ -354,11 +354,11 @@ INSERT INTO `oms_company_address` VALUES ('3', '南京发货点', '0', '0', '大
 DROP TABLE IF EXISTS `oms_order`;
 CREATE TABLE `oms_order` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '订单id',
-  `member_id` bigint(20) NOT NULL,
+  `user_id` bigint(20) NOT NULL,
   `coupon_id` bigint(20) DEFAULT NULL,
   `order_sn` varchar(64) DEFAULT NULL COMMENT '订单编号',
   `create_time` datetime DEFAULT NULL COMMENT '提交时间',
-  `member_username` varchar(64) DEFAULT NULL COMMENT '用户帐号',
+  `user_username` varchar(64) DEFAULT NULL COMMENT '用户帐号',
   `total_amount` decimal(10,2) DEFAULT NULL COMMENT '订单总金额',
   `pay_amount` decimal(10,2) DEFAULT NULL COMMENT '应付金额（实际支付金额）',
   `freight_amount` decimal(10,2) DEFAULT NULL COMMENT '运费金额',
@@ -539,7 +539,7 @@ CREATE TABLE `oms_order_return_apply` (
   `product_id` bigint(20) DEFAULT NULL COMMENT '退货商品id',
   `order_sn` varchar(64) DEFAULT NULL COMMENT '订单编号',
   `create_time` datetime DEFAULT NULL COMMENT '申请时间',
-  `member_username` varchar(64) DEFAULT NULL COMMENT '会员用户名',
+  `user_username` varchar(64) DEFAULT NULL COMMENT '会员用户名',
   `return_amount` decimal(10,2) DEFAULT NULL COMMENT '退款金额',
   `return_name` varchar(100) DEFAULT NULL COMMENT '退货人姓名',
   `return_phone` varchar(100) DEFAULT NULL COMMENT '退货人电话',
@@ -707,10 +707,10 @@ DROP TABLE IF EXISTS `pms_comment`;
 CREATE TABLE `pms_comment` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `product_id` bigint(20) DEFAULT NULL,
-  `member_nick_name` varchar(255) DEFAULT NULL,
+  `user_nick_name` varchar(255) DEFAULT NULL,
   `product_name` varchar(255) DEFAULT NULL,
   `star` int(3) DEFAULT NULL COMMENT '评价星数：0->5',
-  `member_ip` varchar(64) DEFAULT NULL COMMENT '评价的ip',
+  `user_ip` varchar(64) DEFAULT NULL COMMENT '评价的ip',
   `create_time` datetime DEFAULT NULL,
   `show_status` int(1) DEFAULT NULL,
   `product_attribute` varchar(255) DEFAULT NULL COMMENT '购买时的商品属性',
@@ -718,7 +718,7 @@ CREATE TABLE `pms_comment` (
   `read_count` int(11) DEFAULT NULL,
   `content` text,
   `pics` varchar(1000) DEFAULT NULL COMMENT '上传图片地址，以逗号隔开',
-  `member_icon` varchar(255) DEFAULT NULL COMMENT '评论用户头像',
+  `user_icon` varchar(255) DEFAULT NULL COMMENT '评论用户头像',
   `replay_count` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='商品评价表';
@@ -734,8 +734,8 @@ DROP TABLE IF EXISTS `pms_comment_replay`;
 CREATE TABLE `pms_comment_replay` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `comment_id` bigint(20) DEFAULT NULL,
-  `member_nick_name` varchar(255) DEFAULT NULL,
-  `member_icon` varchar(255) DEFAULT NULL,
+  `user_nick_name` varchar(255) DEFAULT NULL,
+  `user_icon` varchar(255) DEFAULT NULL,
   `content` varchar(1000) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
   `type` int(1) DEFAULT NULL COMMENT '评论人员类型；0->会员；1->管理员',
@@ -767,74 +767,74 @@ CREATE TABLE `pms_feight_template` (
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for pms_member_price
+-- Table structure for pms_user_price
 -- ----------------------------
-DROP TABLE IF EXISTS `pms_member_price`;
-CREATE TABLE `pms_member_price` (
+DROP TABLE IF EXISTS `pms_user_price`;
+CREATE TABLE `pms_user_price` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `product_id` bigint(20) DEFAULT NULL,
-  `member_level_id` bigint(20) DEFAULT NULL,
-  `member_price` decimal(10,2) DEFAULT NULL COMMENT '会员价格',
-  `member_level_name` varchar(100) DEFAULT NULL,
+  `user_level_id` bigint(20) DEFAULT NULL,
+  `user_price` decimal(10,2) DEFAULT NULL COMMENT '会员价格',
+  `user_level_name` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=252 DEFAULT CHARSET=utf8 COMMENT='商品会员价格表';
 
 -- ----------------------------
--- Records of pms_member_price
+-- Records of pms_user_price
 -- ----------------------------
-INSERT INTO `pms_member_price` VALUES ('26', '7', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('27', '8', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('28', '9', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('29', '10', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('30', '11', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('31', '12', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('32', '13', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('33', '14', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('37', '18', '1', '500.00', null);
-INSERT INTO `pms_member_price` VALUES ('44', '7', '2', '480.00', null);
-INSERT INTO `pms_member_price` VALUES ('45', '7', '3', '450.00', null);
-INSERT INTO `pms_member_price` VALUES ('52', '22', '1', null, null);
-INSERT INTO `pms_member_price` VALUES ('53', '22', '2', null, null);
-INSERT INTO `pms_member_price` VALUES ('54', '22', '3', null, null);
-INSERT INTO `pms_member_price` VALUES ('58', '24', '1', null, null);
-INSERT INTO `pms_member_price` VALUES ('59', '24', '2', null, null);
-INSERT INTO `pms_member_price` VALUES ('60', '24', '3', null, null);
-INSERT INTO `pms_member_price` VALUES ('112', '23', '1', '88.00', '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('113', '23', '2', '88.00', '白金会员');
-INSERT INTO `pms_member_price` VALUES ('114', '23', '3', '66.00', '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('142', '31', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('143', '31', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('144', '31', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('148', '32', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('149', '32', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('150', '32', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('154', '33', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('155', '33', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('156', '33', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('175', '34', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('176', '34', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('177', '34', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('178', '30', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('179', '30', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('180', '30', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('192', '27', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('193', '27', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('194', '27', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('195', '28', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('196', '28', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('197', '28', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('198', '29', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('199', '29', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('200', '29', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('201', '26', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('202', '26', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('203', '26', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('246', '36', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('247', '36', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('248', '36', '3', null, '钻石会员');
-INSERT INTO `pms_member_price` VALUES ('249', '35', '1', null, '黄金会员');
-INSERT INTO `pms_member_price` VALUES ('250', '35', '2', null, '白金会员');
-INSERT INTO `pms_member_price` VALUES ('251', '35', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('26', '7', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('27', '8', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('28', '9', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('29', '10', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('30', '11', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('31', '12', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('32', '13', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('33', '14', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('37', '18', '1', '500.00', null);
+INSERT INTO `pms_user_price` VALUES ('44', '7', '2', '480.00', null);
+INSERT INTO `pms_user_price` VALUES ('45', '7', '3', '450.00', null);
+INSERT INTO `pms_user_price` VALUES ('52', '22', '1', null, null);
+INSERT INTO `pms_user_price` VALUES ('53', '22', '2', null, null);
+INSERT INTO `pms_user_price` VALUES ('54', '22', '3', null, null);
+INSERT INTO `pms_user_price` VALUES ('58', '24', '1', null, null);
+INSERT INTO `pms_user_price` VALUES ('59', '24', '2', null, null);
+INSERT INTO `pms_user_price` VALUES ('60', '24', '3', null, null);
+INSERT INTO `pms_user_price` VALUES ('112', '23', '1', '88.00', '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('113', '23', '2', '88.00', '白金会员');
+INSERT INTO `pms_user_price` VALUES ('114', '23', '3', '66.00', '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('142', '31', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('143', '31', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('144', '31', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('148', '32', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('149', '32', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('150', '32', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('154', '33', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('155', '33', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('156', '33', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('175', '34', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('176', '34', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('177', '34', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('178', '30', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('179', '30', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('180', '30', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('192', '27', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('193', '27', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('194', '27', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('195', '28', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('196', '28', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('197', '28', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('198', '29', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('199', '29', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('200', '29', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('201', '26', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('202', '26', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('203', '26', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('246', '36', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('247', '36', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('248', '36', '3', null, '钻石会员');
+INSERT INTO `pms_user_price` VALUES ('249', '35', '1', null, '黄金会员');
+INSERT INTO `pms_user_price` VALUES ('250', '35', '2', null, '白金会员');
+INSERT INTO `pms_user_price` VALUES ('251', '35', '3', null, '钻石会员');
 
 -- ----------------------------
 -- Table structure for pms_product
@@ -1370,7 +1370,7 @@ CREATE TABLE `sms_coupon` (
   `receive_count` int(11) DEFAULT NULL COMMENT '领取数量',
   `enable_time` datetime DEFAULT NULL COMMENT '可以领取的日期',
   `code` varchar(64) DEFAULT NULL COMMENT '优惠码',
-  `member_level` int(1) DEFAULT NULL COMMENT '可领取的会员类型：0->无限时',
+  `user_level` int(1) DEFAULT NULL COMMENT '可领取的会员类型：0->无限时',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8 COMMENT='优惠卷表';
 
@@ -1399,9 +1399,9 @@ DROP TABLE IF EXISTS `sms_coupon_history`;
 CREATE TABLE `sms_coupon_history` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `coupon_id` bigint(20) DEFAULT NULL,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `coupon_code` varchar(64) DEFAULT NULL,
-  `member_nickname` varchar(64) DEFAULT NULL COMMENT '领取人昵称',
+  `user_nickname` varchar(64) DEFAULT NULL COMMENT '领取人昵称',
   `get_type` int(1) DEFAULT NULL COMMENT '获取类型：0->后台赠送；1->主动获取',
   `create_time` datetime DEFAULT NULL,
   `use_status` int(1) DEFAULT NULL COMMENT '使用状态：0->未使用；1->已使用；2->已过期',
@@ -1409,7 +1409,7 @@ CREATE TABLE `sms_coupon_history` (
   `order_id` bigint(20) DEFAULT NULL COMMENT '订单编号',
   `order_sn` varchar(100) DEFAULT NULL COMMENT '订单号码',
   PRIMARY KEY (`id`),
-  KEY `idx_member_id` (`member_id`) USING BTREE,
+  KEY `idx_user_id` (`user_id`) USING BTREE,
   KEY `idx_coupon_id` (`coupon_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8 COMMENT='优惠券使用、领取历史表';
 
@@ -1511,9 +1511,9 @@ INSERT INTO `sms_flash_promotion` VALUES ('13', '测试', '2018-11-01', '2018-11
 DROP TABLE IF EXISTS `sms_flash_promotion_log`;
 CREATE TABLE `sms_flash_promotion_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `member_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
   `product_id` bigint(20) DEFAULT NULL,
-  `member_phone` varchar(64) DEFAULT NULL,
+  `user_phone` varchar(64) DEFAULT NULL,
   `product_name` varchar(100) DEFAULT NULL,
   `subscribe_time` datetime DEFAULT NULL COMMENT '会员订阅时间',
   `send_time` datetime DEFAULT NULL,
@@ -1995,7 +1995,7 @@ INSERT INTO `ums_admin_role_relation` VALUES ('30', '4', '5');
 DROP TABLE IF EXISTS `ums_growth_change_history`;
 CREATE TABLE `ums_growth_change_history` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
   `change_type` int(1) DEFAULT NULL COMMENT '改变类型：0->增加；1->减少',
   `change_count` int(11) DEFAULT NULL COMMENT '积分改变数量',
@@ -2016,7 +2016,7 @@ INSERT INTO `ums_growth_change_history` VALUES ('1', '1', '2018-08-29 17:16:35',
 DROP TABLE IF EXISTS `ums_integration_change_history`;
 CREATE TABLE `ums_integration_change_history` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
   `change_type` int(1) DEFAULT NULL COMMENT '改变类型：0->增加；1->减少',
   `change_count` int(11) DEFAULT NULL COMMENT '积分改变数量',
@@ -2049,12 +2049,12 @@ CREATE TABLE `ums_integration_consume_setting` (
 INSERT INTO `ums_integration_consume_setting` VALUES ('1', '100', '50', '100', '1');
 
 -- ----------------------------
--- Table structure for ums_member
+-- Table structure for ums_user
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member`;
-CREATE TABLE `ums_member` (
+DROP TABLE IF EXISTS `ums_user`;
+CREATE TABLE `ums_user` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_level_id` bigint(20) DEFAULT NULL,
+  `user_level_id` bigint(20) DEFAULT NULL,
   `username` varchar(64) DEFAULT NULL COMMENT '用户名',
   `password` varchar(64) DEFAULT NULL COMMENT '密码',
   `nickname` varchar(64) DEFAULT NULL COMMENT '昵称',
@@ -2078,22 +2078,22 @@ CREATE TABLE `ums_member` (
 ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8 COMMENT='会员表';
 
 -- ----------------------------
--- Records of ums_member
+-- Records of ums_user
 -- ----------------------------
-INSERT INTO `ums_member` VALUES ('1', '4', 'test', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'windir', '18061581849', '1', '2018-08-02 10:35:44', null, '1', '2009-06-01', '上海', '学生', 'test', null, '5000', null, null, null);
-INSERT INTO `ums_member` VALUES ('3', '4', 'windy', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'windy', '18061581848', '1', '2018-08-03 16:46:38', null, null, null, null, null, null, null, null, null, null, null);
-INSERT INTO `ums_member` VALUES ('4', '4', 'zhengsan', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'zhengsan', '18061581847', '1', '2018-11-12 14:12:04', null, null, null, null, null, null, null, null, null, null, null);
-INSERT INTO `ums_member` VALUES ('5', '4', 'lisi', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'lisi', '18061581841', '1', '2018-11-12 14:12:38', null, null, null, null, null, null, null, null, null, null, null);
-INSERT INTO `ums_member` VALUES ('6', '4', 'wangwu', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'wangwu', '18061581842', '1', '2018-11-12 14:13:09', null, null, null, null, null, null, null, null, null, null, null);
-INSERT INTO `ums_member` VALUES ('7', '4', 'lion', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'lion', '18061581845', '1', '2018-11-12 14:21:39', null, null, null, null, null, null, null, null, null, null, null);
-INSERT INTO `ums_member` VALUES ('8', '4', 'shari', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'shari', '18061581844', '1', '2018-11-12 14:22:00', null, null, null, null, null, null, null, null, null, null, null);
-INSERT INTO `ums_member` VALUES ('9', '4', 'aewen', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'aewen', '18061581843', '1', '2018-11-12 14:22:55', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('1', '4', 'test', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'windir', '18061581849', '1', '2018-08-02 10:35:44', null, '1', '2009-06-01', '上海', '学生', 'test', null, '5000', null, null, null);
+INSERT INTO `ums_user` VALUES ('3', '4', 'windy', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'windy', '18061581848', '1', '2018-08-03 16:46:38', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('4', '4', 'zhengsan', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'zhengsan', '18061581847', '1', '2018-11-12 14:12:04', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('5', '4', 'lisi', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'lisi', '18061581841', '1', '2018-11-12 14:12:38', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('6', '4', 'wangwu', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'wangwu', '18061581842', '1', '2018-11-12 14:13:09', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('7', '4', 'lion', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'lion', '18061581845', '1', '2018-11-12 14:21:39', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('8', '4', 'shari', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'shari', '18061581844', '1', '2018-11-12 14:22:00', null, null, null, null, null, null, null, null, null, null, null);
+INSERT INTO `ums_user` VALUES ('9', '4', 'aewen', '$2a$10$NZ5o7r2E.ayT2ZoxgjlI.eJ6OEYqjH7INR/F.mXDbjZJi9HF0YCVG', 'aewen', '18061581843', '1', '2018-11-12 14:22:55', null, null, null, null, null, null, null, null, null, null, null);
 
 -- ----------------------------
--- Table structure for ums_member_level
+-- Table structure for ums_user_level
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_level`;
-CREATE TABLE `ums_member_level` (
+DROP TABLE IF EXISTS `ums_user_level`;
+CREATE TABLE `ums_user_level` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) DEFAULT NULL,
   `growth_point` int(11) DEFAULT NULL,
@@ -2104,27 +2104,27 @@ CREATE TABLE `ums_member_level` (
   `priviledge_sign_in` int(1) DEFAULT NULL COMMENT '是否有签到特权',
   `priviledge_comment` int(1) DEFAULT NULL COMMENT '是否有评论获奖励特权',
   `priviledge_promotion` int(1) DEFAULT NULL COMMENT '是否有专享活动特权',
-  `priviledge_member_price` int(1) DEFAULT NULL COMMENT '是否有会员价格特权',
+  `priviledge_user_price` int(1) DEFAULT NULL COMMENT '是否有会员价格特权',
   `priviledge_birthday` int(1) DEFAULT NULL COMMENT '是否有生日特权',
   `note` varchar(200) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COMMENT='会员等级表';
 
 -- ----------------------------
--- Records of ums_member_level
+-- Records of ums_user_level
 -- ----------------------------
-INSERT INTO `ums_member_level` VALUES ('1', '黄金会员', '1000', '0', '199.00', '5', '1', '1', '1', '1', '1', '1', null);
-INSERT INTO `ums_member_level` VALUES ('2', '白金会员', '5000', '0', '99.00', '10', '1', '1', '1', '1', '1', '1', null);
-INSERT INTO `ums_member_level` VALUES ('3', '钻石会员', '15000', '0', '69.00', '15', '1', '1', '1', '1', '1', '1', null);
-INSERT INTO `ums_member_level` VALUES ('4', '普通会员', '1', '1', '199.00', '20', '1', '1', '1', '1', '0', '0', null);
+INSERT INTO `ums_user_level` VALUES ('1', '黄金会员', '1000', '0', '199.00', '5', '1', '1', '1', '1', '1', '1', null);
+INSERT INTO `ums_user_level` VALUES ('2', '白金会员', '5000', '0', '99.00', '10', '1', '1', '1', '1', '1', '1', null);
+INSERT INTO `ums_user_level` VALUES ('3', '钻石会员', '15000', '0', '69.00', '15', '1', '1', '1', '1', '1', '1', null);
+INSERT INTO `ums_user_level` VALUES ('4', '普通会员', '1', '1', '199.00', '20', '1', '1', '1', '1', '0', '0', null);
 
 -- ----------------------------
--- Table structure for ums_member_login_log
+-- Table structure for ums_user_login_log
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_login_log`;
-CREATE TABLE `ums_member_login_log` (
+DROP TABLE IF EXISTS `ums_user_login_log`;
+CREATE TABLE `ums_user_login_log` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
   `ip` varchar(64) DEFAULT NULL,
   `city` varchar(64) DEFAULT NULL,
@@ -2134,46 +2134,46 @@ CREATE TABLE `ums_member_login_log` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='会员登录记录';
 
 -- ----------------------------
--- Records of ums_member_login_log
+-- Records of ums_user_login_log
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ums_member_member_tag_relation
+-- Table structure for ums_user_user_tag_relation
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_member_tag_relation`;
-CREATE TABLE `ums_member_member_tag_relation` (
+DROP TABLE IF EXISTS `ums_user_user_tag_relation`;
+CREATE TABLE `ums_user_user_tag_relation` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `tag_id` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户和标签关系表';
 
 -- ----------------------------
--- Records of ums_member_member_tag_relation
+-- Records of ums_user_user_tag_relation
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ums_member_product_category_relation
+-- Table structure for ums_user_product_category_relation
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_product_category_relation`;
-CREATE TABLE `ums_member_product_category_relation` (
+DROP TABLE IF EXISTS `ums_user_product_category_relation`;
+CREATE TABLE `ums_user_product_category_relation` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `product_category_id` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='会员与产品分类关系表（用户喜欢的分类）';
 
 -- ----------------------------
--- Records of ums_member_product_category_relation
+-- Records of ums_user_product_category_relation
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ums_member_receive_address
+-- Table structure for ums_user_receive_address
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_receive_address`;
-CREATE TABLE `ums_member_receive_address` (
+DROP TABLE IF EXISTS `ums_user_receive_address`;
+CREATE TABLE `ums_user_receive_address` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `name` varchar(100) DEFAULT NULL COMMENT '收货人名称',
   `phone_number` varchar(64) DEFAULT NULL,
   `default_status` int(1) DEFAULT NULL COMMENT '是否为默认',
@@ -2186,17 +2186,17 @@ CREATE TABLE `ums_member_receive_address` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COMMENT='会员收货地址表';
 
 -- ----------------------------
--- Records of ums_member_receive_address
+-- Records of ums_user_receive_address
 -- ----------------------------
-INSERT INTO `ums_member_receive_address` VALUES ('1', '1', '大梨', '18033441849', '0', '518000', '广东省', '深圳市', '南山区', '科兴科学园');
-INSERT INTO `ums_member_receive_address` VALUES ('3', '1', '大梨', '18033441849', '0', '518000', '广东省', '深圳市', '福田区', '清水河街道');
-INSERT INTO `ums_member_receive_address` VALUES ('4', '1', '大梨', '18033441849', '1', '518000', '广东省', '深圳市', '福田区', '东晓街道');
+INSERT INTO `ums_user_receive_address` VALUES ('1', '1', '大梨', '18033441849', '0', '518000', '广东省', '深圳市', '南山区', '科兴科学园');
+INSERT INTO `ums_user_receive_address` VALUES ('3', '1', '大梨', '18033441849', '0', '518000', '广东省', '深圳市', '福田区', '清水河街道');
+INSERT INTO `ums_user_receive_address` VALUES ('4', '1', '大梨', '18033441849', '1', '518000', '广东省', '深圳市', '福田区', '东晓街道');
 
 -- ----------------------------
--- Table structure for ums_member_rule_setting
+-- Table structure for ums_user_rule_setting
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_rule_setting`;
-CREATE TABLE `ums_member_rule_setting` (
+DROP TABLE IF EXISTS `ums_user_rule_setting`;
+CREATE TABLE `ums_user_rule_setting` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `continue_sign_day` int(11) DEFAULT NULL COMMENT '连续签到天数',
   `continue_sign_point` int(11) DEFAULT NULL COMMENT '连续签到赠送数量',
@@ -2208,16 +2208,16 @@ CREATE TABLE `ums_member_rule_setting` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='会员积分成长规则表';
 
 -- ----------------------------
--- Records of ums_member_rule_setting
+-- Records of ums_user_rule_setting
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ums_member_statistics_info
+-- Table structure for ums_user_statistics_info
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_statistics_info`;
-CREATE TABLE `ums_member_statistics_info` (
+DROP TABLE IF EXISTS `ums_user_statistics_info`;
+CREATE TABLE `ums_user_statistics_info` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `member_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) DEFAULT NULL,
   `consume_amount` decimal(10,2) DEFAULT NULL COMMENT '累计消费金额',
   `order_count` int(11) DEFAULT NULL COMMENT '订单数量',
   `coupon_count` int(11) DEFAULT NULL COMMENT '优惠券数量',
@@ -2236,14 +2236,14 @@ CREATE TABLE `ums_member_statistics_info` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='会员统计信息';
 
 -- ----------------------------
--- Records of ums_member_statistics_info
+-- Records of ums_user_statistics_info
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ums_member_tag
+-- Table structure for ums_user_tag
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_tag`;
-CREATE TABLE `ums_member_tag` (
+DROP TABLE IF EXISTS `ums_user_tag`;
+CREATE TABLE `ums_user_tag` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) DEFAULT NULL,
   `finish_order_count` int(11) DEFAULT NULL COMMENT '自动打标签完成订单数量',
@@ -2252,14 +2252,14 @@ CREATE TABLE `ums_member_tag` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户标签表';
 
 -- ----------------------------
--- Records of ums_member_tag
+-- Records of ums_user_tag
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ums_member_task
+-- Table structure for ums_user_task
 -- ----------------------------
-DROP TABLE IF EXISTS `ums_member_task`;
-CREATE TABLE `ums_member_task` (
+DROP TABLE IF EXISTS `ums_user_task`;
+CREATE TABLE `ums_user_task` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) DEFAULT NULL,
   `growth` int(11) DEFAULT NULL COMMENT '赠送成长值',
@@ -2269,7 +2269,7 @@ CREATE TABLE `ums_member_task` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='会员任务表';
 
 -- ----------------------------
--- Records of ums_member_task
+-- Records of ums_user_task
 -- ----------------------------
 
 -- ----------------------------
@@ -2586,7 +2586,7 @@ INSERT INTO `ums_role_resource_relation` VALUES ('176', '1', '23');
 INSERT INTO `ums_role_resource_relation` VALUES ('177', '1', '24');
 
 
-
+DROP TABLE IF EXISTS `xxl_job_info`;
 CREATE TABLE `xxl_job_info` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `job_group` int(11) NOT NULL COMMENT '执行器主键ID',
@@ -2613,6 +2613,8 @@ CREATE TABLE `xxl_job_info` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+DROP TABLE IF EXISTS `xxl_job_log`;
 CREATE TABLE `xxl_job_log` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `job_group` int(11) NOT NULL COMMENT '执行器主键ID',
@@ -2634,6 +2636,8 @@ CREATE TABLE `xxl_job_log` (
   KEY `I_handle_code` (`handle_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+DROP TABLE IF EXISTS `xxl_job_log_report`;
 CREATE TABLE `xxl_job_log_report` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `trigger_day` datetime DEFAULT NULL COMMENT '调度-时间',
@@ -2644,6 +2648,8 @@ CREATE TABLE `xxl_job_log_report` (
   UNIQUE KEY `i_trigger_day` (`trigger_day`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+DROP TABLE IF EXISTS `xxl_job_logglue`;
 CREATE TABLE `xxl_job_logglue` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `job_id` int(11) NOT NULL COMMENT '任务，主键ID',
@@ -2655,6 +2661,8 @@ CREATE TABLE `xxl_job_logglue` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+DROP TABLE IF EXISTS `xxl_job_registry`;
 CREATE TABLE `xxl_job_registry` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `registry_group` varchar(50) NOT NULL,
@@ -2665,6 +2673,8 @@ CREATE TABLE `xxl_job_registry` (
   KEY `i_g_k_v` (`registry_group`,`registry_key`,`registry_value`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+DROP TABLE IF EXISTS `xxl_job_group`;
 CREATE TABLE `xxl_job_group` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `app_name` varchar(64) NOT NULL COMMENT '执行器AppName',
@@ -2674,6 +2684,8 @@ CREATE TABLE `xxl_job_group` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+DROP TABLE IF EXISTS `xxl_job_user`;
 CREATE TABLE `xxl_job_user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL COMMENT '账号',
@@ -2684,6 +2696,7 @@ CREATE TABLE `xxl_job_user` (
   UNIQUE KEY `i_username` (`username`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+DROP TABLE IF EXISTS `xxl_job_lock`;
 CREATE TABLE `xxl_job_lock` (
   `lock_name` varchar(50) NOT NULL COMMENT '锁名称',
   PRIMARY KEY (`lock_name`)

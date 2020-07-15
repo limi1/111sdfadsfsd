@@ -13,7 +13,9 @@ import java.util.List;
 @Log4j2
 @Service
 @Transactional
-public class SysDictServiceImpl extends MySqlCrudServiceImpl<SysDict, Long> implements SysDictService {
+public class SysDictServiceImpl
+        extends MySqlCrudServiceImpl<SysDict, Long>
+        implements SysDictService {
 
     @Override
     public List<SysDict> getListByCode(String code) {

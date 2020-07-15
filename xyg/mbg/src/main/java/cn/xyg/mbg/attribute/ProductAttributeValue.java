@@ -4,6 +4,7 @@ import cn.xyg.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.persistence.Table;
 
 /**
   *@Author: Limi
@@ -13,6 +14,7 @@ import javax.persistence.Id;
   *@Date: 2020/3/24 11:24
   *@Version: 1.0
   **/
+@Table(name = "pms_product_attribute_value")
 public class ProductAttributeValue extends BasePO<Long> {
     /**
      * id

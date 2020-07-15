@@ -2,6 +2,7 @@ package cn.xyg.mbg.sku;
 
 import cn.xyg.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
+
 import java.math.BigDecimal;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
@@ -26,8 +27,9 @@ public class PmsSkuStock extends BasePO<Long> {
     private String skuCode;
 
     /**
-     *
+     * 金额
      */
+    @ApiModelProperty(value = "金额")
     private BigDecimal price;
 
     /**

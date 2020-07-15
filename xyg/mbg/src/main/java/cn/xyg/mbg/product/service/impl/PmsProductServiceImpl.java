@@ -10,5 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Log4j2
 @Service
 @Transactional
-public class PmsProductServiceImpl extends MySqlCrudServiceImpl<PmsProduct, Long> implements PmsProductService {
+public class PmsProductServiceImpl
+        extends MySqlCrudServiceImpl<PmsProduct, Long>
+        implements PmsProductService {
 }

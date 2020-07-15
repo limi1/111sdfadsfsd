@@ -110,6 +110,26 @@ public class AttributeValueController {
         return productAttributeCategories;
     }
 
+    /**
+     * @api {POST} /rest/attribute/value/add add
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类value
+     * @apiName add
+     * @apiParam (请求体) {Number} id id
+     * @apiParam (请求体) {Number} productId 商品id
+     * @apiParam (请求体) {Number} productAttributeId 商品属性id
+     * @apiParam (请求体) {String} value 手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开
+     * @apiParam (请求体) {String} version 版本号
+     * @apiParam (请求体) {String} createUser 创建人
+     * @apiParam (请求体) {String} createTime 创建时间
+     * @apiParam (请求体) {String} updateUser 修改人
+     * @apiParam (请求体) {String} updateTime 修改时间
+     * @apiParamExample 请求体示例
+     * {"productId":5929,"createTime":"cf9t","updateUser":"9T4U","createUser":"G","updateTime":"r","id":2163,"productAttributeId":453,"value":"1e46MAuTy","version":"Rp"}
+     * @apiSuccess (响应结果) {Number} response
+     * @apiSuccessExample 响应结果示例
+     * 2127
+     */
     @ApiOperation("属性分类value：新增")
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeValue attributeValue) throws Exception {
@@ -117,6 +137,26 @@ public class AttributeValueController {
         return attributeValueServiceImpl.insert(attributeValue);
     }
 
+    /**
+     * @api {POST} /rest/attribute/value/update update
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类value
+     * @apiName update
+     * @apiParam (请求体) {Number} id id
+     * @apiParam (请求体) {Number} productId 商品id
+     * @apiParam (请求体) {Number} productAttributeId 商品属性id
+     * @apiParam (请求体) {String} value 手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开
+     * @apiParam (请求体) {String} version 版本号
+     * @apiParam (请求体) {String} createUser 创建人
+     * @apiParam (请求体) {String} createTime 创建时间
+     * @apiParam (请求体) {String} updateUser 修改人
+     * @apiParam (请求体) {String} updateTime 修改时间
+     * @apiParamExample 请求体示例
+     * {"productId":1698,"createTime":"dYoY67K","updateUser":"0","createUser":"OuPZ","updateTime":"Mm","id":3896,"productAttributeId":6692,"value":"97v7VH7","version":"IaMpX8J4i"}
+     * @apiSuccess (响应结果) {Number} response
+     * @apiSuccessExample 响应结果示例
+     * 3758
+     */
     @ApiOperation("属性分类value：修改")
     @PostMapping("/update")
     public int update(@RequestBody ProductAttributeValue attributeValue) {
@@ -124,6 +164,18 @@ public class AttributeValueController {
         return attributeValueServiceImpl.updateByPkSelective(attributeValue.getId(),attributeValue);
     }
 
+    /**
+     * @api {POST} /rest/attribute/value/delete/{id} delete
+     * @apiVersion 1.0.0
+     * @apiGroup 属性分类value
+     * @apiName delete
+     * @apiParam (请求参数) {Number} id
+     * @apiParamExample 请求参数示例
+     * id=9946
+     * @apiSuccess (响应结果) {Number} response
+     * @apiSuccessExample 响应结果示例
+     * 2562
+     */
     @ApiOperation("属性分类value：删除")
     @PostMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {

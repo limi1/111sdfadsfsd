@@ -6,13 +6,17 @@ import cn.xyg.comm.result.annotation.ResponseResult;
 import cn.xyg.comm.result.exceptions.DataNotFoundException;
 import cn.xyg.mbg.admin.UmsAdmin;
 import cn.xyg.mbg.admin.service.UmsAdminService;
+import com.alibaba.fastjson.JSON;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+//import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.security.Principal;
 import java.util.HashMap;
 import java.util.List;
@@ -27,6 +31,7 @@ import java.util.Map;
  * @Version: 1.0
  **/
 @Log4j2
+@ResponseBody
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/admin")
@@ -38,7 +43,7 @@ public class AdminController {
     /**
      * @api {POST} /rest/admin/list list
      * @apiVersion 1.0.0
-     * @apiGroup AdminController
+     * @apiGroup 后台用户管理
      * @apiName list
      * @apiParam (请求参数) {Number} pageSize
      * @apiParam (请求参数) {Number} pageNum
@@ -103,6 +108,9 @@ public class AdminController {
         pageQO.setCondition(admin);
         PageVO<UmsAdmin> umsAdminPageVO = umsAdminServiceImpl.selectPage(pageQO);
         List<UmsAdmin> list = umsAdminPageVO.getList();
+//        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+//        SecurityContextHolder.getContext().setAuthentication(authentication);
+//        token = jwtTokenUtil.generateToken(userDetails);
         if (null != list && list.size() == 1) {
             return list.get(0);
         } else {
@@ -110,27 +118,29 @@ public class AdminController {
         }
     }
 
+
     @ApiOperation(value = "获取当前登录用户信息")
     @RequestMapping(value = "/info", method = RequestMethod.GET)
-    @ResponseBody
-    public Map<String, Object> getAdminInfo(Principal principal) {
-        if(principal==null){
-            new Exception("值不能为空");
-        }
-        String username = principal.getName();
-        UmsAdmin umsAdmin = umsAdminServiceImpl.getAdminByUsername(username);
-        Map<String, Object> data = new HashMap<>();
-        data.put("username", umsAdmin.getUsername());
-        data.put("roles", new String[]{"TEST"});
+    public Map<String, Object> getAdminInfo(
+            Principal principal) {
+//        if (principal == null) {
+//            throw new RuntimeException("值不能为空");
+//        }
+//        log.info("principal:", JSON.toJSONString(principal));
+//        String username = principal.getName();
+//        UmsAdmin umsAdmin = umsAdminServiceImpl.getAdminByUsername(username);
+//        Map<String, Object> data = new HashMap<>();
+//        data.put("username", umsAdmin.getUsername());
+//        data.put("roles", new String[]{"TEST"});
 //        data.put("menus", roleService.getMenuList(umsAdmin.getId()));
-        data.put("icon", umsAdmin.getIcon());
-        return data;
+//        data.put("icon", umsAdmin.getIcon());
+        return null;
     }
 
     /**
      * @api {POST} /rest/admin/add add
      * @apiVersion 1.0.0
-     * @apiGroup AdminController
+     * @apiGroup 后台用户管理
      * @apiName add
      * @apiParam (请求体) {Number} id
      * @apiParam (请求体) {String} username

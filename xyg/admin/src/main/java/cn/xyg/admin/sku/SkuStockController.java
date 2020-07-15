@@ -28,60 +28,57 @@ public class SkuStockController {
     @Autowired
     private PmsSkuStockService skuStockServiceImpl;
 
+
     /**
-     * @api {POST} /rest/sku/list 查询
+     * @api {POST} /rest/sku/list list
      * @apiVersion 1.0.0
      * @apiGroup Sku管理
      * @apiName list
      * @apiParam (请求参数) {Number} pageSize
      * @apiParam (请求参数) {Number} pageNum
      * @apiParamExample 请求参数示例
-     * pageSize=5582&pageNum=4908
-     * @apiParam (请求体) {Number} id id
-     * @apiParam (请求体) {Number} productId 商品id
+     * pageSize=4267&pageNum=4715
+     * @apiParam (请求体) {Number} id
+     * @apiParam (请求体) {Number} productId
      * @apiParam (请求体) {String} skuCode sku编码
-     * @apiParam (请求体) {Number} price 价格
+     * @apiParam (请求体) {Number} price
      * @apiParam (请求体) {Number} stock 库存
      * @apiParam (请求体) {Number} lowStock 预警库存
-     * @apiParam (请求体) {String} sp1 规格属性1
-     * @apiParam (请求体) {String} sp2 规格属性2
-     * @apiParam (请求体) {String} sp3 规格属性3
      * @apiParam (请求体) {String} pic 展示图片
      * @apiParam (请求体) {Number} sale 销量
      * @apiParam (请求体) {Number} promotionPrice 单品促销价格
      * @apiParam (请求体) {Number} lockStock 锁定库存
+     * @apiParam (请求体) {String} spData 商品销售属性，json格式
      * @apiParam (请求体) {String} version 版本号
      * @apiParam (请求体) {String} createUser 创建人
      * @apiParam (请求体) {String} createTime 创建时间
      * @apiParam (请求体) {String} updateUser 修改人
      * @apiParam (请求体) {String} updateTime 修改时间
      * @apiParamExample 请求体示例
-     * {"lockStock":2031,"productId":8656,"promotionPrice":4883.184322997861,"lowStock":43,"updateUser":"DaH7vQQr3H","updateTime":"vcms7o2","pic":"3zaQVpc","version":"YlP","sale":9666,"sp2":"cEP8XZaegc","sp1":"m","createTime":"UB","price":2911.8941699533875,"sp3":"o6","createUser":"ZiwsZussc","id":1400,"stock":3378,"skuCode":"NhI0TltX8"}
+     * {"spData":"Q5OifwbN","lockStock":1495,"productId":4402,"promotionPrice":184.66904554693576,"lowStock":712,"updateUser":"OdOH0Ll","updateTime":"YH7P","pic":"Kwz06bdxTE","version":"0YEsBB","sale":420,"createTime":"n3G","price":2876.8151161875553,"createUser":"rNV2WC","id":271,"stock":3311,"skuCode":"9d"}
      * @apiSuccess (响应结果) {Number} pageNum
      * @apiSuccess (响应结果) {Number} pageSize
      * @apiSuccess (响应结果) {Number} total
      * @apiSuccess (响应结果) {Number} pages
      * @apiSuccess (响应结果) {Array} list
-     * @apiSuccess (响应结果) {Number} list.id id
-     * @apiSuccess (响应结果) {Number} list.productId 商品id
+     * @apiSuccess (响应结果) {Number} list.id
+     * @apiSuccess (响应结果) {Number} list.productId
      * @apiSuccess (响应结果) {String} list.skuCode sku编码
-     * @apiSuccess (响应结果) {Number} list.price 价格
+     * @apiSuccess (响应结果) {Number} list.price
      * @apiSuccess (响应结果) {Number} list.stock 库存
      * @apiSuccess (响应结果) {Number} list.lowStock 预警库存
-     * @apiSuccess (响应结果) {String} list.sp1 规格属性1
-     * @apiSuccess (响应结果) {String} list.sp2 规格属性2
-     * @apiSuccess (响应结果) {String} list.sp3 规格属性3
      * @apiSuccess (响应结果) {String} list.pic 展示图片
      * @apiSuccess (响应结果) {Number} list.sale 销量
      * @apiSuccess (响应结果) {Number} list.promotionPrice 单品促销价格
      * @apiSuccess (响应结果) {Number} list.lockStock 锁定库存
+     * @apiSuccess (响应结果) {String} list.spData 商品销售属性，json格式
      * @apiSuccess (响应结果) {String} list.version 版本号
      * @apiSuccess (响应结果) {String} list.createUser 创建人
      * @apiSuccess (响应结果) {String} list.createTime 创建时间
      * @apiSuccess (响应结果) {String} list.updateUser 修改人
      * @apiSuccess (响应结果) {String} list.updateTime 修改时间
      * @apiSuccessExample 响应结果示例
-     * {"total":5444,"pages":3445,"pageSize":7630,"list":[{"lockStock":785,"productId":753,"promotionPrice":4766.73195456524,"lowStock":3821,"updateUser":"GmgaR1cm","updateTime":"AJys","pic":"ACK5hN","version":"DGx","sale":1009,"sp2":"IYAAPii","sp1":"G","createTime":"wsG8Tsile","price":496.1382073508913,"sp3":"BVyHU","createUser":"0Gd2B7M","id":5253,"stock":9566,"skuCode":"SY2q7f"}],"pageNum":3446}
+     * {"total":8392,"pages":4060,"pageSize":7576,"list":[{"spData":"fE6","lockStock":732,"productId":283,"promotionPrice":3395.129594055911,"lowStock":1423,"updateUser":"hVceW","updateTime":"tXyBZNsb","pic":"CWNB","version":"F2G","sale":360,"createTime":"aLVCY","price":5070.752567943089,"createUser":"u6rmvu","id":3525,"stock":3661,"skuCode":"x"}],"pageNum":4216}
      */
     @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
@@ -93,34 +90,33 @@ public class SkuStockController {
         return skuStockServiceImpl.selectPage(pageQO);
     }
 
+
     /**
-     * @api {POST} /rest/sku/add 新增
+     * @api {POST} /rest/sku/add add
      * @apiVersion 1.0.0
      * @apiGroup Sku管理
      * @apiName add
-     * @apiParam (请求体) {Number} id id
-     * @apiParam (请求体) {Number} productId 商品id
+     * @apiParam (请求体) {Number} id
+     * @apiParam (请求体) {Number} productId
      * @apiParam (请求体) {String} skuCode sku编码
-     * @apiParam (请求体) {Number} price 价格
+     * @apiParam (请求体) {Number} price
      * @apiParam (请求体) {Number} stock 库存
      * @apiParam (请求体) {Number} lowStock 预警库存
-     * @apiParam (请求体) {String} sp1 规格属性1
-     * @apiParam (请求体) {String} sp2 规格属性2
-     * @apiParam (请求体) {String} sp3 规格属性3
      * @apiParam (请求体) {String} pic 展示图片
      * @apiParam (请求体) {Number} sale 销量
      * @apiParam (请求体) {Number} promotionPrice 单品促销价格
      * @apiParam (请求体) {Number} lockStock 锁定库存
+     * @apiParam (请求体) {String} spData 商品销售属性，json格式
      * @apiParam (请求体) {String} version 版本号
      * @apiParam (请求体) {String} createUser 创建人
      * @apiParam (请求体) {String} createTime 创建时间
      * @apiParam (请求体) {String} updateUser 修改人
      * @apiParam (请求体) {String} updateTime 修改时间
      * @apiParamExample 请求体示例
-     * {"lockStock":2593,"productId":312,"promotionPrice":9341.598351317793,"lowStock":437,"updateUser":"Flj","updateTime":"5eQEl6K9q","pic":"2NoJ5","version":"lT2a","sale":3068,"sp2":"sCVwC0P","sp1":"ZAQJ4bwz","createTime":"hs80","price":6231.357386191584,"sp3":"t","createUser":"o0YEbQ","id":8083,"stock":6366,"skuCode":"t"}
+     * {"spData":"c","lockStock":3877,"productId":4844,"promotionPrice":6583.064807498218,"lowStock":5484,"updateUser":"TngNgM","updateTime":"7e2LdZS","pic":"dK","version":"JqJ","sale":5829,"createTime":"N","price":5847.159205428188,"createUser":"VFnwpIyy","id":8503,"stock":6848,"skuCode":"EKpRPAQDlN"}
      * @apiSuccess (响应结果) {Number} response
      * @apiSuccessExample 响应结果示例
-     * 8496
+     * 7236
      */
     @ApiOperation("字典表数据：新增")
     @PostMapping("/add")
@@ -129,34 +125,33 @@ public class SkuStockController {
         return skuStockServiceImpl.insert(skuStock);
     }
 
+
     /**
-     * @api {POST} /rest/sku/update 修改
+     * @api {POST} /rest/sku/update update
      * @apiVersion 1.0.0
      * @apiGroup Sku管理
      * @apiName update
-     * @apiParam (请求体) {Number} id id
-     * @apiParam (请求体) {Number} productId 商品id
+     * @apiParam (请求体) {Number} id
+     * @apiParam (请求体) {Number} productId
      * @apiParam (请求体) {String} skuCode sku编码
-     * @apiParam (请求体) {Number} price 价格
+     * @apiParam (请求体) {Number} price
      * @apiParam (请求体) {Number} stock 库存
      * @apiParam (请求体) {Number} lowStock 预警库存
-     * @apiParam (请求体) {String} sp1 规格属性1
-     * @apiParam (请求体) {String} sp2 规格属性2
-     * @apiParam (请求体) {String} sp3 规格属性3
      * @apiParam (请求体) {String} pic 展示图片
      * @apiParam (请求体) {Number} sale 销量
      * @apiParam (请求体) {Number} promotionPrice 单品促销价格
      * @apiParam (请求体) {Number} lockStock 锁定库存
+     * @apiParam (请求体) {String} spData 商品销售属性，json格式
      * @apiParam (请求体) {String} version 版本号
      * @apiParam (请求体) {String} createUser 创建人
      * @apiParam (请求体) {String} createTime 创建时间
      * @apiParam (请求体) {String} updateUser 修改人
      * @apiParam (请求体) {String} updateTime 修改时间
      * @apiParamExample 请求体示例
-     * {"lockStock":1406,"productId":3012,"promotionPrice":8437.948741976454,"lowStock":7104,"updateUser":"OgsMmVg","updateTime":"oqhh","pic":"0EEnxmI","version":"xg","sale":153,"sp2":"Go","sp1":"TrjNC","createTime":"nbrI","price":7395.242444065941,"sp3":"Dg","createUser":"BTHvl1sc9","id":2313,"stock":6838,"skuCode":"sKTe68MS5"}
+     * {"spData":"D3Wsy","lockStock":1797,"productId":6754,"promotionPrice":1848.3681415585017,"lowStock":9890,"updateUser":"IY","updateTime":"CqX","pic":"1O0tvoP","version":"6","sale":6356,"createTime":"Lg769Vxa","price":7345.9597508933875,"createUser":"QAwzk2","id":5721,"stock":1240,"skuCode":"XVvDakho"}
      * @apiSuccess (响应结果) {Number} response
      * @apiSuccessExample 响应结果示例
-     * 9837
+     * 2910
      */
     @ApiOperation("字典表数据：修改")
     @PostMapping("/update")

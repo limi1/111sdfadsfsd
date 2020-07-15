@@ -698,10 +698,10 @@ define({ "api": [
   },
   {
     "type": "POST",
-    "url": "/rest/user/register",
-    "title": "注册",
+    "url": "/rest/admin/add",
+    "title": "add",
     "version": "1.0.0",
-    "group": "会员管理",
+    "group": "后台用户管理",
     "name": "add",
     "parameter": {
       "fields": {
@@ -711,13 +711,6 @@ define({ "api": [
             "type": "Number",
             "optional": false,
             "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
             "description": ""
           },
           {
@@ -725,42 +718,14 @@ define({ "api": [
             "type": "String",
             "optional": false,
             "field": "username",
-            "description": "<p>用户名</p>"
+            "description": ""
           },
           {
             "group": "请求体",
             "type": "String",
             "optional": false,
             "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -771,87 +736,38 @@ define({ "api": [
           },
           {
             "group": "请求体",
-            "type": "Number",
+            "type": "String",
             "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
+            "field": "email",
+            "description": "<p>邮箱</p>"
           },
           {
             "group": "请求体",
             "type": "String",
             "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
+            "field": "nickName",
+            "description": "<p>昵称</p>"
           },
           {
             "group": "请求体",
             "type": "String",
             "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
+            "field": "note",
+            "description": "<p>备注信息</p>"
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
+            "field": "loginTime",
+            "description": "<p>最后登录时间</p>"
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
+            "field": "status",
+            "description": "<p>帐号启用状态：0-&gt;禁用；1-&gt;启用</p>"
           },
           {
             "group": "请求体",
@@ -866,6 +782,13 @@ define({ "api": [
             "optional": false,
             "field": "createUser",
             "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
           },
           {
             "group": "请求体",
@@ -886,7 +809,7 @@ define({ "api": [
       "examples": [
         {
           "title": "请求体示例",
-          "content": "{\"birthday\":1704459909425,\"memberLevelId\":7675,\"gender\":6471,\"city\":\"CJLgd1\",\"icon\":\"vsZ9y\",\"password\":\"1NQI\",\"historyIntegration\":5502,\"nickname\":\"qXEQw\",\"id\":7421,\"updateUser\":\"W2RerEwH\",\"updateTime\":\"owWO\",\"receiverDetailAddress\":\"v\",\"version\":\"LDcmD1bO\",\"onLineStatus\":2767,\"phone\":\"XQ1cXXW\",\"createTime\":\"NqN\",\"sourceType\":250,\"integration\":6795,\"growth\":7516,\"createUser\":\"L1bf\",\"job\":\"OfZH\",\"personalizedSignature\":\"JVm\",\"luckeyCount\":9705,\"username\":\"EKO\",\"status\":641}",
+          "content": "{\"note\":\"zqxkdB8Qiy\",\"nickName\":\"Om1nY6x\",\"icon\":\"LgiN\",\"updateUser\":\"gE9T2XTEUZ\",\"updateTime\":\"2zVcHhIb\",\"version\":\"hhfCt\",\"password\":\"1ll\",\"loginTime\":3093579037947,\"createTime\":\"YA0iGQkDh\",\"createUser\":\"H6jr5x75\",\"id\":6458,\"email\":\"hVIogHBW\",\"username\":\"IFM5\",\"status\":977}",
           "type": "json"
         }
       ]
@@ -898,201 +821,33 @@ define({ "api": [
             "group": "响应结果",
             "type": "Number",
             "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
+            "field": "response",
             "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": "<p>用户名</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
           }
         ]
       },
       "examples": [
         {
           "title": "响应结果示例",
-          "content": "{\"birthday\":1701035750914,\"memberLevelId\":1747,\"gender\":8433,\"city\":\"CEH\",\"icon\":\"1\",\"password\":\"xv\",\"historyIntegration\":1276,\"nickname\":\"4\",\"id\":8061,\"updateUser\":\"v9x\",\"updateTime\":\"LU\",\"receiverDetailAddress\":\"G9ihFmYqA\",\"version\":\"iv8yHLgr\",\"onLineStatus\":563,\"phone\":\"327\",\"createTime\":\"dg4kk7cl4Z\",\"sourceType\":6668,\"integration\":5090,\"growth\":3152,\"createUser\":\"Xi8b95Jh\",\"job\":\"cUa\",\"personalizedSignature\":\"lkVcRb\",\"luckeyCount\":6554,\"username\":\"DNVYyFy8\",\"status\":2440}",
+          "content": "7093",
           "type": "json"
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
-    "groupTitle": "会员管理",
+    "filename": "src/main/java/cn/xyg/admin/admin/AdminController.java",
+    "groupTitle": "后台用户管理",
     "sampleRequest": [
       {
-        "url": "https://apidoc.free.beeceptor.com/rest/user/register"
+        "url": "https://apidoc.free.beeceptor.com/rest/admin/add"
       }
     ]
   },
   {
     "type": "POST",
-    "url": "/rest/user/list",
-    "title": "查询",
+    "url": "/rest/admin/list",
+    "title": "list",
     "version": "1.0.0",
-    "group": "会员管理",
+    "group": "后台用户管理",
     "name": "list",
     "parameter": {
       "fields": {
@@ -1118,13 +873,6 @@ define({ "api": [
             "type": "Number",
             "optional": false,
             "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
             "description": ""
           },
           {
@@ -1132,42 +880,14 @@ define({ "api": [
             "type": "String",
             "optional": false,
             "field": "username",
-            "description": "<p>用户名</p>"
+            "description": ""
           },
           {
             "group": "请求体",
             "type": "String",
             "optional": false,
             "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -1178,87 +898,38 @@ define({ "api": [
           },
           {
             "group": "请求体",
-            "type": "Number",
+            "type": "String",
             "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
+            "field": "email",
+            "description": "<p>邮箱</p>"
           },
           {
             "group": "请求体",
             "type": "String",
             "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
+            "field": "nickName",
+            "description": "<p>昵称</p>"
           },
           {
             "group": "请求体",
             "type": "String",
             "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
+            "field": "note",
+            "description": "<p>备注信息</p>"
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
+            "field": "loginTime",
+            "description": "<p>最后登录时间</p>"
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
+            "field": "status",
+            "description": "<p>帐号启用状态：0-&gt;禁用；1-&gt;启用</p>"
           },
           {
             "group": "请求体",
@@ -1273,6 +944,13 @@ define({ "api": [
             "optional": false,
             "field": "createUser",
             "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
           },
           {
             "group": "请求体",
@@ -1293,12 +971,12 @@ define({ "api": [
       "examples": [
         {
           "title": "请求参数示例",
-          "content": "pageSize=6947&pageNum=9838",
+          "content": "pageSize=3710&pageNum=6436",
           "type": "json"
         },
         {
           "title": "请求体示例",
-          "content": "{\"birthday\":2721753555148,\"memberLevelId\":5885,\"gender\":7075,\"city\":\"le\",\"icon\":\"NckdL00\",\"password\":\"9Z2tI4xHyB\",\"historyIntegration\":4812,\"nickname\":\"g4Yt\",\"id\":5072,\"updateUser\":\"Jc5SY6d\",\"updateTime\":\"agsN\",\"receiverDetailAddress\":\"TcgHw6q\",\"version\":\"pmRJwe\",\"onLineStatus\":3061,\"phone\":\"U4ZNmL\",\"createTime\":\"Nv6NWs\",\"sourceType\":5717,\"integration\":5821,\"growth\":1487,\"createUser\":\"p\",\"job\":\"96NhrR0\",\"personalizedSignature\":\"L6KZlScUo\",\"luckeyCount\":7204,\"username\":\"hAET7lAqQ\",\"status\":9686}",
+          "content": "{\"note\":\"t\",\"nickName\":\"Lwxk\",\"icon\":\"A\",\"updateUser\":\"2xn2dU\",\"updateTime\":\"Hih\",\"version\":\"t4WjLV\",\"password\":\"wUP\",\"loginTime\":1409491560959,\"createTime\":\"lmyJqe\",\"createUser\":\"dMOhDg\",\"id\":6753,\"email\":\"FL\",\"username\":\"ygu\",\"status\":8871}",
           "type": "json"
         }
       ]
@@ -1346,13 +1024,6 @@ define({ "api": [
             "type": "Number",
             "optional": false,
             "field": "list.id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.memberLevelId",
             "description": ""
           },
           {
@@ -1360,42 +1031,14 @@ define({ "api": [
             "type": "String",
             "optional": false,
             "field": "list.username",
-            "description": "<p>用户名</p>"
+            "description": ""
           },
           {
             "group": "响应结果",
             "type": "String",
             "optional": false,
             "field": "list.password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.createTime",
-            "description": "<p>注册时间</p>"
+            "description": ""
           },
           {
             "group": "响应结果",
@@ -1406,87 +1049,38 @@ define({ "api": [
           },
           {
             "group": "响应结果",
-            "type": "Number",
+            "type": "String",
             "optional": false,
-            "field": "list.gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.birthday",
-            "description": "<p>生日</p>"
+            "field": "list.email",
+            "description": "<p>邮箱</p>"
           },
           {
             "group": "响应结果",
             "type": "String",
             "optional": false,
-            "field": "list.city",
-            "description": "<p>所做城市</p>"
+            "field": "list.nickName",
+            "description": "<p>昵称</p>"
           },
           {
             "group": "响应结果",
             "type": "String",
             "optional": false,
-            "field": "list.job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.personalizedSignature",
-            "description": "<p>个性签名</p>"
+            "field": "list.note",
+            "description": "<p>备注信息</p>"
           },
           {
             "group": "响应结果",
             "type": "Number",
             "optional": false,
-            "field": "list.sourceType",
-            "description": "<p>用户来源</p>"
+            "field": "list.loginTime",
+            "description": "<p>最后登录时间</p>"
           },
           {
             "group": "响应结果",
             "type": "Number",
             "optional": false,
-            "field": "list.integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.receiverDetailAddress",
-            "description": "<p>收货地址</p>"
+            "field": "list.status",
+            "description": "<p>帐号启用状态：0-&gt;禁用；1-&gt;启用</p>"
           },
           {
             "group": "响应结果",
@@ -1501,6 +1095,13 @@ define({ "api": [
             "optional": false,
             "field": "list.createUser",
             "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.createTime",
+            "description": "<p>创建时间</p>"
           },
           {
             "group": "响应结果",
@@ -1521,1022 +1122,16 @@ define({ "api": [
       "examples": [
         {
           "title": "响应结果示例",
-          "content": "{\"total\":1968,\"pages\":9631,\"pageSize\":3208,\"list\":[{\"birthday\":3728077325108,\"memberLevelId\":6302,\"gender\":6664,\"city\":\"Ct4CDZ\",\"icon\":\"uLMe\",\"password\":\"OpxBaeIA1\",\"historyIntegration\":8134,\"nickname\":\"hed\",\"id\":4874,\"updateUser\":\"cQ2V\",\"updateTime\":\"9Y\",\"receiverDetailAddress\":\"LKYLL25H9R\",\"version\":\"PQh0cpnE\",\"onLineStatus\":9680,\"phone\":\"JZ5f\",\"createTime\":\"1SRI3Yehj\",\"sourceType\":1783,\"integration\":2692,\"growth\":4131,\"createUser\":\"GlmUI\",\"job\":\"jeg\",\"personalizedSignature\":\"0mp5\",\"luckeyCount\":7878,\"username\":\"kGK8R93uz\",\"status\":4554}],\"pageNum\":1323}",
+          "content": "{\"total\":1585,\"pages\":8595,\"pageSize\":2973,\"list\":[{\"note\":\"1CQ0zZ27\",\"nickName\":\"F\",\"icon\":\"PTAkp0RcZA\",\"updateUser\":\"3BB5EKsTp\",\"updateTime\":\"io\",\"version\":\"vg\",\"password\":\"dQrNFQ\",\"loginTime\":803950336212,\"createTime\":\"83fh4tb\",\"createUser\":\"yi0m\",\"id\":487,\"email\":\"vvmaYklp\",\"username\":\"Nd0\",\"status\":2443}],\"pageNum\":452}",
           "type": "json"
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
-    "groupTitle": "会员管理",
+    "filename": "src/main/java/cn/xyg/admin/admin/AdminController.java",
+    "groupTitle": "后台用户管理",
     "sampleRequest": [
       {
-        "url": "https://apidoc.free.beeceptor.com/rest/user/list"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/user/login",
-    "title": "登录",
-    "version": "1.0.0",
-    "group": "会员管理",
-    "name": "login",
-    "parameter": {
-      "fields": {
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
-            "description": ""
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": "<p>用户名</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求体示例",
-          "content": "{\"birthday\":2362086056640,\"memberLevelId\":617,\"gender\":1182,\"city\":\"G\",\"icon\":\"Vnw\",\"password\":\"8sdfij\",\"historyIntegration\":9312,\"nickname\":\"mVfeY\",\"id\":4912,\"updateUser\":\"Gokt\",\"updateTime\":\"9kyEP\",\"receiverDetailAddress\":\"VEQ7t6M8t\",\"version\":\"Av\",\"onLineStatus\":8192,\"phone\":\"b5T2vsV\",\"createTime\":\"fl9cLr7U\",\"sourceType\":8365,\"integration\":8596,\"growth\":2921,\"createUser\":\"hSM\",\"job\":\"cl3smfwo\",\"personalizedSignature\":\"V\",\"luckeyCount\":3049,\"username\":\"pN0sNDxM\",\"status\":6619}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": "<p>用户名</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "{\"birthday\":186096533,\"memberLevelId\":4299,\"gender\":5265,\"city\":\"QrR8\",\"icon\":\"zV5\",\"password\":\"GQtR6L1bg\",\"historyIntegration\":7944,\"nickname\":\"ed3\",\"id\":5777,\"updateUser\":\"t4qNR\",\"updateTime\":\"c\",\"receiverDetailAddress\":\"I\",\"version\":\"U\",\"onLineStatus\":6490,\"phone\":\"RxkFE9\",\"createTime\":\"UpPZJddP\",\"sourceType\":7420,\"integration\":1499,\"growth\":7194,\"createUser\":\"jOgL1AQ5Wy\",\"job\":\"QiLaI\",\"personalizedSignature\":\"Y3amz\",\"luckeyCount\":2277,\"username\":\"WZ\",\"status\":1031}",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
-    "groupTitle": "会员管理",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/user/login"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/user/update",
-    "title": "修改",
-    "version": "1.0.0",
-    "group": "会员管理",
-    "name": "update",
-    "parameter": {
-      "fields": {
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
-            "description": ""
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": "<p>用户名</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求体示例",
-          "content": "{\"birthday\":3081300571385,\"memberLevelId\":4186,\"gender\":5062,\"city\":\"dg\",\"icon\":\"ur7IVSjRA\",\"password\":\"fdIJk9F\",\"historyIntegration\":7383,\"nickname\":\"qAy3duRpE\",\"id\":4065,\"updateUser\":\"ndSM\",\"updateTime\":\"ywIsL5\",\"receiverDetailAddress\":\"JWJ19H\",\"version\":\"55Y9K9TZE\",\"onLineStatus\":978,\"phone\":\"fV1\",\"createTime\":\"K5EwlPgJ\",\"sourceType\":1161,\"integration\":3652,\"growth\":4507,\"createUser\":\"iF1v\",\"job\":\"OD\",\"personalizedSignature\":\"2\",\"luckeyCount\":4681,\"username\":\"OY\",\"status\":8075}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response",
-            "description": ""
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "8987",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
-    "groupTitle": "会员管理",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/user/update"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/user/updateByPhone",
-    "title": "根据手机号修改",
-    "version": "1.0.0",
-    "group": "会员管理",
-    "name": "updateByPhone",
-    "description": "<p>根据手机号修改</p>",
-    "parameter": {
-      "fields": {
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
-            "description": ""
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": "<p>用户名</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求体示例",
-          "content": "{\"birthday\":518429789457,\"memberLevelId\":6132,\"gender\":5726,\"city\":\"qAu\",\"icon\":\"lhc0pQ7\",\"password\":\"LejguVHJ6\",\"historyIntegration\":5408,\"nickname\":\"REVj1P\",\"id\":7541,\"updateUser\":\"J9k2ZRJC1C\",\"updateTime\":\"OheKa0r2U\",\"receiverDetailAddress\":\"bzG5mJgg5\",\"version\":\"YO\",\"onLineStatus\":185,\"phone\":\"gYkEPr\",\"createTime\":\"52j0Ee\",\"sourceType\":8034,\"integration\":4187,\"growth\":2251,\"createUser\":\"Pfi6my\",\"job\":\"SObmKBKpx\",\"personalizedSignature\":\"C7\",\"luckeyCount\":3768,\"username\":\"9gr5ZU\",\"status\":8504}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "memberLevelId",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": "<p>用户名</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": "<p>密码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "nickname",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "phone",
-            "description": "<p>手机号码</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>注册时间</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "gender",
-            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "birthday",
-            "description": "<p>生日</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "city",
-            "description": "<p>所做城市</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "job",
-            "description": "<p>职业</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "personalizedSignature",
-            "description": "<p>个性签名</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "sourceType",
-            "description": "<p>用户来源</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "integration",
-            "description": "<p>积分</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "growth",
-            "description": "<p>成长值</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "luckeyCount",
-            "description": "<p>剩余抽奖次数</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "historyIntegration",
-            "description": "<p>历史积分数量</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "onLineStatus",
-            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "receiverDetailAddress",
-            "description": "<p>收货地址</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "{\"birthday\":1000143703271,\"memberLevelId\":5692,\"gender\":8196,\"city\":\"qTWHgg\",\"icon\":\"69z\",\"password\":\"R0qKtRib\",\"historyIntegration\":5460,\"nickname\":\"ue\",\"id\":6803,\"updateUser\":\"Ui\",\"updateTime\":\"g3fmMCj2L7\",\"receiverDetailAddress\":\"sKmfuuX9\",\"version\":\"OrT\",\"onLineStatus\":5538,\"phone\":\"UmPS9Chf2a\",\"createTime\":\"rhaI0Wv0O\",\"sourceType\":6152,\"integration\":6477,\"growth\":727,\"createUser\":\"sudOoH\",\"job\":\"R9\",\"personalizedSignature\":\"OJlfqRJ\",\"luckeyCount\":2363,\"username\":\"v7jJO1zUZF\",\"status\":772}",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
-    "groupTitle": "会员管理",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/user/updateByPhone"
+        "url": "https://apidoc.free.beeceptor.com/rest/admin/list"
       }
     ]
   },
@@ -7110,6 +5705,172 @@ define({ "api": [
   },
   {
     "type": "POST",
+    "url": "/rest/attribute/value/add",
+    "title": "add",
+    "version": "1.0.0",
+    "group": "属性分类value",
+    "name": "add",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"productId\":5929,\"createTime\":\"cf9t\",\"updateUser\":\"9T4U\",\"createUser\":\"G\",\"updateTime\":\"r\",\"id\":2163,\"productAttributeId\":453,\"value\":\"1e46MAuTy\",\"version\":\"Rp\"}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "2127",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
+    "groupTitle": "属性分类value",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/add"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/attribute/value/delete/{id}",
+    "title": "delete",
+    "version": "1.0.0",
+    "group": "属性分类value",
+    "name": "delete",
+    "parameter": {
+      "fields": {
+        "请求参数": [
+          {
+            "group": "请求参数",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求参数示例",
+          "content": "id=9946",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "2562",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
+    "groupTitle": "属性分类value",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/delete/{id}"
+      }
+    ]
+  },
+  {
+    "type": "POST",
     "url": "/rest/attribute/value/list",
     "title": "属性分类value：查询",
     "version": "1.0.0",
@@ -7433,6 +6194,117 @@ define({ "api": [
   },
   {
     "type": "POST",
+    "url": "/rest/attribute/value/update",
+    "title": "update",
+    "version": "1.0.0",
+    "group": "属性分类value",
+    "name": "update",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"productId\":1698,\"createTime\":\"dYoY67K\",\"updateUser\":\"0\",\"createUser\":\"OuPZ\",\"updateTime\":\"Mm\",\"id\":3896,\"productAttributeId\":6692,\"value\":\"97v7VH7\",\"version\":\"IaMpX8J4i\"}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "3758",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
+    "groupTitle": "属性分类value",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/update"
+      }
+    ]
+  },
+  {
+    "type": "POST",
     "url": "/file/uploads",
     "title": "上传文件",
     "version": "1.0.0",
@@ -7484,6 +6356,1850 @@ define({ "api": [
     "sampleRequest": [
       {
         "url": "https://apidoc.free.beeceptor.com/file/uploads"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/user/register",
+    "title": "注册",
+    "version": "1.0.0",
+    "group": "用户管理",
+    "name": "add",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"birthday\":1704459909425,\"memberLevelId\":7675,\"gender\":6471,\"city\":\"CJLgd1\",\"icon\":\"vsZ9y\",\"password\":\"1NQI\",\"historyIntegration\":5502,\"nickname\":\"qXEQw\",\"id\":7421,\"updateUser\":\"W2RerEwH\",\"updateTime\":\"owWO\",\"receiverDetailAddress\":\"v\",\"version\":\"LDcmD1bO\",\"onLineStatus\":2767,\"phone\":\"XQ1cXXW\",\"createTime\":\"NqN\",\"sourceType\":250,\"integration\":6795,\"growth\":7516,\"createUser\":\"L1bf\",\"job\":\"OfZH\",\"personalizedSignature\":\"JVm\",\"luckeyCount\":9705,\"username\":\"EKO\",\"status\":641}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "{\"birthday\":1701035750914,\"memberLevelId\":1747,\"gender\":8433,\"city\":\"CEH\",\"icon\":\"1\",\"password\":\"xv\",\"historyIntegration\":1276,\"nickname\":\"4\",\"id\":8061,\"updateUser\":\"v9x\",\"updateTime\":\"LU\",\"receiverDetailAddress\":\"G9ihFmYqA\",\"version\":\"iv8yHLgr\",\"onLineStatus\":563,\"phone\":\"327\",\"createTime\":\"dg4kk7cl4Z\",\"sourceType\":6668,\"integration\":5090,\"growth\":3152,\"createUser\":\"Xi8b95Jh\",\"job\":\"cUa\",\"personalizedSignature\":\"lkVcRb\",\"luckeyCount\":6554,\"username\":\"DNVYyFy8\",\"status\":2440}",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
+    "groupTitle": "用户管理",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/user/register"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/user/list",
+    "title": "查询",
+    "version": "1.0.0",
+    "group": "用户管理",
+    "name": "list",
+    "parameter": {
+      "fields": {
+        "请求参数": [
+          {
+            "group": "请求参数",
+            "type": "Number",
+            "optional": false,
+            "field": "pageSize",
+            "description": ""
+          },
+          {
+            "group": "请求参数",
+            "type": "Number",
+            "optional": false,
+            "field": "pageNum",
+            "description": ""
+          }
+        ],
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求参数示例",
+          "content": "pageSize=6947&pageNum=9838",
+          "type": "json"
+        },
+        {
+          "title": "请求体示例",
+          "content": "{\"birthday\":2721753555148,\"memberLevelId\":5885,\"gender\":7075,\"city\":\"le\",\"icon\":\"NckdL00\",\"password\":\"9Z2tI4xHyB\",\"historyIntegration\":4812,\"nickname\":\"g4Yt\",\"id\":5072,\"updateUser\":\"Jc5SY6d\",\"updateTime\":\"agsN\",\"receiverDetailAddress\":\"TcgHw6q\",\"version\":\"pmRJwe\",\"onLineStatus\":3061,\"phone\":\"U4ZNmL\",\"createTime\":\"Nv6NWs\",\"sourceType\":5717,\"integration\":5821,\"growth\":1487,\"createUser\":\"p\",\"job\":\"96NhrR0\",\"personalizedSignature\":\"L6KZlScUo\",\"luckeyCount\":7204,\"username\":\"hAET7lAqQ\",\"status\":9686}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "pageNum",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "pageSize",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "total",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "pages",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Array",
+            "optional": false,
+            "field": "list",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "{\"total\":1968,\"pages\":9631,\"pageSize\":3208,\"list\":[{\"birthday\":3728077325108,\"memberLevelId\":6302,\"gender\":6664,\"city\":\"Ct4CDZ\",\"icon\":\"uLMe\",\"password\":\"OpxBaeIA1\",\"historyIntegration\":8134,\"nickname\":\"hed\",\"id\":4874,\"updateUser\":\"cQ2V\",\"updateTime\":\"9Y\",\"receiverDetailAddress\":\"LKYLL25H9R\",\"version\":\"PQh0cpnE\",\"onLineStatus\":9680,\"phone\":\"JZ5f\",\"createTime\":\"1SRI3Yehj\",\"sourceType\":1783,\"integration\":2692,\"growth\":4131,\"createUser\":\"GlmUI\",\"job\":\"jeg\",\"personalizedSignature\":\"0mp5\",\"luckeyCount\":7878,\"username\":\"kGK8R93uz\",\"status\":4554}],\"pageNum\":1323}",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
+    "groupTitle": "用户管理",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/user/list"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/user/login",
+    "title": "登录",
+    "version": "1.0.0",
+    "group": "用户管理",
+    "name": "login",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"birthday\":2362086056640,\"memberLevelId\":617,\"gender\":1182,\"city\":\"G\",\"icon\":\"Vnw\",\"password\":\"8sdfij\",\"historyIntegration\":9312,\"nickname\":\"mVfeY\",\"id\":4912,\"updateUser\":\"Gokt\",\"updateTime\":\"9kyEP\",\"receiverDetailAddress\":\"VEQ7t6M8t\",\"version\":\"Av\",\"onLineStatus\":8192,\"phone\":\"b5T2vsV\",\"createTime\":\"fl9cLr7U\",\"sourceType\":8365,\"integration\":8596,\"growth\":2921,\"createUser\":\"hSM\",\"job\":\"cl3smfwo\",\"personalizedSignature\":\"V\",\"luckeyCount\":3049,\"username\":\"pN0sNDxM\",\"status\":6619}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "{\"birthday\":186096533,\"memberLevelId\":4299,\"gender\":5265,\"city\":\"QrR8\",\"icon\":\"zV5\",\"password\":\"GQtR6L1bg\",\"historyIntegration\":7944,\"nickname\":\"ed3\",\"id\":5777,\"updateUser\":\"t4qNR\",\"updateTime\":\"c\",\"receiverDetailAddress\":\"I\",\"version\":\"U\",\"onLineStatus\":6490,\"phone\":\"RxkFE9\",\"createTime\":\"UpPZJddP\",\"sourceType\":7420,\"integration\":1499,\"growth\":7194,\"createUser\":\"jOgL1AQ5Wy\",\"job\":\"QiLaI\",\"personalizedSignature\":\"Y3amz\",\"luckeyCount\":2277,\"username\":\"WZ\",\"status\":1031}",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
+    "groupTitle": "用户管理",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/user/login"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/user/update",
+    "title": "修改",
+    "version": "1.0.0",
+    "group": "用户管理",
+    "name": "update",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"birthday\":3081300571385,\"memberLevelId\":4186,\"gender\":5062,\"city\":\"dg\",\"icon\":\"ur7IVSjRA\",\"password\":\"fdIJk9F\",\"historyIntegration\":7383,\"nickname\":\"qAy3duRpE\",\"id\":4065,\"updateUser\":\"ndSM\",\"updateTime\":\"ywIsL5\",\"receiverDetailAddress\":\"JWJ19H\",\"version\":\"55Y9K9TZE\",\"onLineStatus\":978,\"phone\":\"fV1\",\"createTime\":\"K5EwlPgJ\",\"sourceType\":1161,\"integration\":3652,\"growth\":4507,\"createUser\":\"iF1v\",\"job\":\"OD\",\"personalizedSignature\":\"2\",\"luckeyCount\":4681,\"username\":\"OY\",\"status\":8075}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "8987",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
+    "groupTitle": "用户管理",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/user/update"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/user/updateByPhone",
+    "title": "根据手机号修改",
+    "version": "1.0.0",
+    "group": "用户管理",
+    "name": "updateByPhone",
+    "description": "<p>根据手机号修改</p>",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"birthday\":518429789457,\"memberLevelId\":6132,\"gender\":5726,\"city\":\"qAu\",\"icon\":\"lhc0pQ7\",\"password\":\"LejguVHJ6\",\"historyIntegration\":5408,\"nickname\":\"REVj1P\",\"id\":7541,\"updateUser\":\"J9k2ZRJC1C\",\"updateTime\":\"OheKa0r2U\",\"receiverDetailAddress\":\"bzG5mJgg5\",\"version\":\"YO\",\"onLineStatus\":185,\"phone\":\"gYkEPr\",\"createTime\":\"52j0Ee\",\"sourceType\":8034,\"integration\":4187,\"growth\":2251,\"createUser\":\"Pfi6my\",\"job\":\"SObmKBKpx\",\"personalizedSignature\":\"C7\",\"luckeyCount\":3768,\"username\":\"9gr5ZU\",\"status\":8504}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "memberLevelId",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": "<p>用户名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": "<p>密码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "nickname",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "phone",
+            "description": "<p>手机号码</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态:0-&gt;启用；1-&gt;禁用</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>注册时间</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "gender",
+            "description": "<p>性别：0-&gt;未知；1-&gt;男；2-&gt;女</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "birthday",
+            "description": "<p>生日</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "city",
+            "description": "<p>所做城市</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "job",
+            "description": "<p>职业</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "personalizedSignature",
+            "description": "<p>个性签名</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "sourceType",
+            "description": "<p>用户来源</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "integration",
+            "description": "<p>积分</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "growth",
+            "description": "<p>成长值</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "luckeyCount",
+            "description": "<p>剩余抽奖次数</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "historyIntegration",
+            "description": "<p>历史积分数量</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "onLineStatus",
+            "description": "<p>websockt在线状态，0：离线，1：在线</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "receiverDetailAddress",
+            "description": "<p>收货地址</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "{\"birthday\":1000143703271,\"memberLevelId\":5692,\"gender\":8196,\"city\":\"qTWHgg\",\"icon\":\"69z\",\"password\":\"R0qKtRib\",\"historyIntegration\":5460,\"nickname\":\"ue\",\"id\":6803,\"updateUser\":\"Ui\",\"updateTime\":\"g3fmMCj2L7\",\"receiverDetailAddress\":\"sKmfuuX9\",\"version\":\"OrT\",\"onLineStatus\":5538,\"phone\":\"UmPS9Chf2a\",\"createTime\":\"rhaI0Wv0O\",\"sourceType\":6152,\"integration\":6477,\"growth\":727,\"createUser\":\"sudOoH\",\"job\":\"R9\",\"personalizedSignature\":\"OJlfqRJ\",\"luckeyCount\":2363,\"username\":\"v7jJO1zUZF\",\"status\":772}",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/user/UserController.java",
+    "groupTitle": "用户管理",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/user/updateByPhone"
       }
     ]
   },

@@ -54,12 +54,6 @@ public class UmsUser extends BasePO<Long> {
     private Integer status;
 
     /**
-     * 注册时间
-     */
-    @ApiModelProperty(value = "注册时间")
-    private String createTime;
-
-    /**
      * 头像
      */
     @ApiModelProperty(value = "头像")

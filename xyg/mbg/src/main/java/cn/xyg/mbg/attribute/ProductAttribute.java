@@ -9,7 +9,7 @@ import javax.persistence.Table;
 /**
   *@Author: Limi
   *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: TODO: 商品属性表
+  *@Description: TODO: 商品属性表，用来控制属性
   *@Date: 2020/3/24 10:11
   *@Version: 1.0
   **/
