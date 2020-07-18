@@ -9,12 +9,12 @@ import javax.persistence.Table;
 /**
   *@Author: Limi
   *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: TODO: 商品属性表，用来控制属性
+  *@Description: TODO: 商品属性表，规格表
   *@Date: 2020/3/24 10:11
   *@Version: 1.0
   **/
 @Table(name = "pms_product_attribute")
-public class ProductAttribute extends BasePO<Long> {
+public class ProductAttributeSpec extends BasePO<Long> {
     /**
      * id
      */

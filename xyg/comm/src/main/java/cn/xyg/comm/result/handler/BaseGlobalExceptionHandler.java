@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServletRequest;
  * @Author Limi
  * @Description //TODO 全局异常处理基础类
  * @Date 16:52 2019/7/11
+ * TODO:没加 ResponseResult 注释的类出现异常时 是否需要格式化响应报文
  **/
 @Log4j2
 @Configuration
@@ -77,7 +78,7 @@ public abstract class BaseGlobalExceptionHandler {
      */
     protected DefaultErrorResult handleThrowable(Throwable e, HttpServletRequest request) {
         log.error("handleThrowable start, uri:{}, caused by: ", request.getRequestURI(), e);
-        return DefaultErrorResult.failure(ResultCode.SYSTEM_INNER_ERROR, e, HttpStatus.INTERNAL_SERVER_ERROR,e.getMessage());
+        return DefaultErrorResult.failure(ResultCode.SYSTEM_INNER_ERROR, e, HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
     }
 
 }

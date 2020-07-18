@@ -19,6 +19,7 @@ import javax.servlet.http.HttpServletRequest;
  * @Author Limi
  * @Description //TODO 全局异常处理器
  * @Date 16:51 2019/7/11
+ * TODO:没加 ResponseResult 注释的类出现异常时 是否需要格式化响应报文
  **/
 @Log4j2
 @RestController

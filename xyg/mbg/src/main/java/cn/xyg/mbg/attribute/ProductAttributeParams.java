@@ -15,7 +15,7 @@ import javax.persistence.Table;
   *@Version: 1.0
   **/
 @Table(name = "pms_product_attribute_value")
-public class ProductAttributeValue extends BasePO<Long> {
+public class ProductAttributeParams extends BasePO<Long> {
     /**
      * id
      */

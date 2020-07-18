@@ -2018,7 +2018,7 @@ define({ "api": [
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "商品属性管理",
     "sampleRequest": [
       {
@@ -2074,7 +2074,7 @@ define({ "api": [
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "商品属性管理",
     "sampleRequest": [
       {
@@ -2409,7 +2409,7 @@ define({ "api": [
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "商品属性管理",
     "sampleRequest": [
       {

@@ -3,8 +3,8 @@ package cn.xyg.admin.attribute;
 import cn.xyg.comm.model.qo.PageQO;
 import cn.xyg.comm.model.vo.PageVO;
 import cn.xyg.comm.result.annotation.ResponseResult;
-import cn.xyg.mbg.attribute.ProductAttributeCategory;
-import cn.xyg.mbg.attribute.service.AttributeCategoryService;
+import cn.xyg.mbg.attribute.ProductAttributeType;
+import cn.xyg.mbg.attribute.service.AttributeTypeService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
@@ -27,12 +27,12 @@ import java.util.stream.Stream;
 @Log4j2
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
-@RequestMapping("/rest/attribute/category")
+@RequestMapping("/rest/attribute/type")
 @Api(tags = "AttributeController", description = "商品类型管理")
-public class AttributeCategoryController {
+public class AttributeTypeController {
 
     @Autowired
-    private AttributeCategoryService attributeCategoryServiceImpl;
+    private AttributeTypeService attributeTypeServiceImpl;
 
     /**
      * @api {POST} /rest/attribute/category/list list
@@ -74,12 +74,12 @@ public class AttributeCategoryController {
      */
     @ApiOperation("查询属性分类，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
-    public PageVO<ProductAttributeCategory> list(@RequestBody ProductAttributeCategory attributeCategory,
+    public PageVO<ProductAttributeType> list(@RequestBody ProductAttributeType attributeType,
                                            @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
                                            @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
         PageQO pageQO = new PageQO(pageNum, pageSize);
-        pageQO.setCondition(attributeCategory);
-        return attributeCategoryServiceImpl.selectPage(pageQO);
+        pageQO.setCondition(attributeType);
+        return attributeTypeServiceImpl.selectPage(pageQO);
     }
 
 
@@ -104,9 +104,9 @@ public class AttributeCategoryController {
      */
     @ApiOperation("查询属性分类，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list/tree")
-    public List<ProductAttributeCategory> listToTree() {
-        List<ProductAttributeCategory> productAttributeCategories = attributeCategoryServiceImpl.selectAll();
-        Stream<ProductAttributeCategory> stream = productAttributeCategories.stream();
+    public List<ProductAttributeType> listToTree() {
+        List<ProductAttributeType> productAttributeCategories = attributeTypeServiceImpl.selectAll();
+        Stream<ProductAttributeType> stream = productAttributeCategories.stream();
         return productAttributeCategories;
     }
 
@@ -133,9 +133,9 @@ public class AttributeCategoryController {
      */
     @ApiOperation("属性分类：新增")
     @PostMapping("/add")
-    public Long add(@RequestBody ProductAttributeCategory attributeCategory) throws Exception {
+    public Long add(@RequestBody ProductAttributeType attributeCategory) throws Exception {
         Assert.notNull(attributeCategory.getName(), "name is not null [ 分类名称不能为空 ]");
-        return attributeCategoryServiceImpl.insert(attributeCategory);
+        return attributeTypeServiceImpl.insert(attributeCategory);
     }
 
     /**
@@ -161,9 +161,9 @@ public class AttributeCategoryController {
      */
     @ApiOperation("属性分类：修改")
     @PostMapping("/update")
-    public int update(@RequestBody ProductAttributeCategory attributeCategory) {
+    public int update(@RequestBody ProductAttributeType attributeCategory) {
         Assert.notNull(attributeCategory.getId(), "id is not null [ 主键不能为空 ]");
-        return attributeCategoryServiceImpl.updateByPkSelective(attributeCategory.getId(),attributeCategory);
+        return attributeTypeServiceImpl.updateByPkSelective(attributeCategory.getId(),attributeCategory);
     }
 
     /**
@@ -180,9 +180,9 @@ public class AttributeCategoryController {
      * 3407
      */
     @ApiOperation("属性分类：删除")
-    @PostMapping("/delete/{id}")
+    @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
-        return attributeCategoryServiceImpl.deleteByPk(id);
+        return attributeTypeServiceImpl.deleteByPk(id);
     }
 }

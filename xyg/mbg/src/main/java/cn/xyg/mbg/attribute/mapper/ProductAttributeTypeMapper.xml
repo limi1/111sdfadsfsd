@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="cn.xyg.mbg.attribute.mapper.ProductAttributeCategoryMapper" >
-  <resultMap id="BaseResultMap" type="cn.xyg.mbg.attribute.ProductAttributeCategory" >
+<mapper namespace="cn.xyg.mbg.attribute.mapper.ProductAttributeTypeMapper" >
+  <resultMap id="BaseResultMap" type="cn.xyg.mbg.attribute.ProductAttributeType" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="name" property="name" jdbcType="VARCHAR" />
     <result column="attribute_count" property="attributeCount" jdbcType="INTEGER" />
@@ -20,7 +20,7 @@
     delete from pms_product_attribute_category
     where id = #{id,jdbcType=BIGINT}
   </delete>
-  <insert id="insert" parameterType="cn.xyg.mbg.attribute.ProductAttributeCategory" >
+  <insert id="insert" parameterType="cn.xyg.mbg.attribute.ProductAttributeType" >
     <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
       SELECT LAST_INSERT_ID()
     </selectKey>
@@ -29,7 +29,7 @@
     values (#{name,jdbcType=VARCHAR}, #{attributeCount,jdbcType=INTEGER}, #{paramCount,jdbcType=INTEGER}
       )
   </insert>
-  <insert id="insertSelective" parameterType="cn.xyg.mbg.attribute.ProductAttributeCategory" >
+  <insert id="insertSelective" parameterType="cn.xyg.mbg.attribute.ProductAttributeType" >
     <selectKey resultType="java.lang.Long" keyProperty="id" order="AFTER" >
       SELECT LAST_INSERT_ID()
     </selectKey>
@@ -57,7 +57,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="cn.xyg.mbg.attribute.ProductAttributeCategory" >
+  <update id="updateByPrimaryKeySelective" parameterType="cn.xyg.mbg.attribute.ProductAttributeType" >
     update pms_product_attribute_category
     <set >
       <if test="name != null" >
@@ -72,7 +72,7 @@
     </set>
     where id = #{id,jdbcType=BIGINT}
   </update>
-  <update id="updateByPrimaryKey" parameterType="cn.xyg.mbg.attribute.ProductAttributeCategory" >
+  <update id="updateByPrimaryKey" parameterType="cn.xyg.mbg.attribute.ProductAttributeType" >
     update pms_product_attribute_category
     set name = #{name,jdbcType=VARCHAR},
       attribute_count = #{attributeCount,jdbcType=INTEGER},

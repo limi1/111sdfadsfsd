@@ -12,6 +12,9 @@ import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
+import tk.mybatis.mapper.entity.Condition;
+
+import java.util.List;
 
 /**
  * @ClassName:CategoryController
@@ -24,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 @Log4j2
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
-@RequestMapping("/rest/category")
+@RequestMapping("/rest/product/category")
 @Api(tags = "CategoryController", description = "商品分类管理")
 public class CategoryController {
 
@@ -93,6 +96,13 @@ public class CategoryController {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(productCategory);
         return productCategoryServiceImpl.selectPage(pageQO);
+    }
+
+    @ApiOperation("")
+    @PostMapping("/tree")
+    public PageVO<PmsProductCategory> toTree(@RequestBody PmsProductCategory productCategory) throws Exception {
+        productCategoryServiceImpl.toTree();
+        return null;
     }
 
     /**
@@ -178,7 +188,7 @@ public class CategoryController {
      * 2643
      */
     @ApiOperation("商品分类数据：删除")
-    @PostMapping("/delete/{id}")
+    @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) throws Exception {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         return productCategoryServiceImpl.deleteByPk(id);

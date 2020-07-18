@@ -7,4 +7,5 @@ import cn.xyg.mbg.dict.SysDict;
 import java.util.List;
 
 public interface PmsProductCategoryService extends MyBaseService<PmsProductCategory,Long> {
+    void toTree();
 }

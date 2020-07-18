@@ -3,8 +3,8 @@ package cn.xyg.comm.enums;
 import cn.xyg.comm.enums.base.DisplayedEnum;
 
 public enum ENUM_IS_DELETE implements DisplayedEnum {
-    NORMAL("normal","正常","0"),
-    DELETE("delete","删除","1"),
+    NORMAL("0","正常","0"),
+    DELETE("1","删除","1"),
     ;
     private String code;
     private String name;

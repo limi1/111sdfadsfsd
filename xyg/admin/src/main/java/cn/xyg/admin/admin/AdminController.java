@@ -6,21 +6,19 @@ import cn.xyg.comm.result.annotation.ResponseResult;
 import cn.xyg.comm.result.exceptions.DataNotFoundException;
 import cn.xyg.mbg.admin.UmsAdmin;
 import cn.xyg.mbg.admin.service.UmsAdminService;
-import com.alibaba.fastjson.JSON;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-//import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import java.security.Principal;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+//import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+//import org.springframework.security.core.context.SecurityContextHolder;
 
 /**
  * @ClassName:AdminController
@@ -35,8 +33,9 @@ import java.util.Map;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/admin")
-@Api(tags = "AdminController", description = "后台管理")
+@Api(tags = "AdminController", description = "后台管理员")
 public class AdminController {
+
     @Autowired
     private UmsAdminService umsAdminServiceImpl;
 
@@ -58,11 +57,6 @@ public class AdminController {
      * @apiParam (请求体) {String} note 备注信息
      * @apiParam (请求体) {Number} loginTime 最后登录时间
      * @apiParam (请求体) {Number} status 帐号启用状态：0->禁用；1->启用
-     * @apiParam (请求体) {String} version 版本号
-     * @apiParam (请求体) {String} createUser 创建人
-     * @apiParam (请求体) {String} createTime 创建时间
-     * @apiParam (请求体) {String} updateUser 修改人
-     * @apiParam (请求体) {String} updateTime 修改时间
      * @apiParamExample 请求体示例
      * {"note":"t","nickName":"Lwxk","icon":"A","updateUser":"2xn2dU","updateTime":"Hih","version":"t4WjLV","password":"wUP","loginTime":1409491560959,"createTime":"lmyJqe","createUser":"dMOhDg","id":6753,"email":"FL","username":"ygu","status":8871}
      * @apiSuccess (响应结果) {Number} pageNum
@@ -138,11 +132,11 @@ public class AdminController {
     }
 
     /**
-     * @api {POST} /rest/admin/add add
+     * @api {POST} /rest/admin/add saveOrUpdate
      * @apiVersion 1.0.0
      * @apiGroup 后台用户管理
-     * @apiName add
-     * @apiParam (请求体) {Number} id
+     * @apiName saveOrUpdate
+     * @apiParam (请求体) {Number} [id]
      * @apiParam (请求体) {String} username
      * @apiParam (请求体) {String} password
      * @apiParam (请求体) {String} icon 头像
@@ -163,7 +157,7 @@ public class AdminController {
      * 7093
      */
     @ApiOperation("新增后台用户")
-    @PostMapping("/add")
+    @PostMapping("/saveOrUpdate")
     public Long add(@RequestBody UmsAdmin umsAdmin) throws Exception {
         Assert.notNull(umsAdmin.getPassword(), "Password is not null [ 密码不能为空 ]");
         Assert.notNull(umsAdmin.getNickName(), "nickName is not null [ 昵称不能为空 ]");

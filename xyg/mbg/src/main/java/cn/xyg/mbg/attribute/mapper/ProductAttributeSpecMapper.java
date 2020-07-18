@@ -1,12 +1,11 @@
 package cn.xyg.mbg.attribute.mapper;
 
 import cn.xyg.comm.base.mapper.MyBaseMapper;
-import cn.xyg.mbg.attribute.ProductAttribute;
-import cn.xyg.mbg.attribute.ProductAttributeCategory;
+import cn.xyg.mbg.attribute.ProductAttributeSpec;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface ProductAttributeMapper   extends MyBaseMapper<ProductAttribute> {
+public interface ProductAttributeSpecMapper extends MyBaseMapper<ProductAttributeSpec> {
 //    int deleteByPrimaryKey(Long id);
 //
 //    int insert(ProductAttribute record);

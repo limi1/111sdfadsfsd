@@ -14,7 +14,7 @@ import javax.persistence.Table;
   *@Version: 1.0
   **/
 @Table(name = "pms_product_attribute_category")
-public class ProductAttributeCategory extends BasePO<Long> {
+public class ProductAttributeType extends BasePO<Long> {
     /**
      * id
      */

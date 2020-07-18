@@ -3,10 +3,8 @@ package cn.xyg.admin.attribute;
 import cn.xyg.comm.model.qo.PageQO;
 import cn.xyg.comm.model.vo.PageVO;
 import cn.xyg.comm.result.annotation.ResponseResult;
-import cn.xyg.mbg.attribute.ProductAttributeCategory;
-import cn.xyg.mbg.attribute.ProductAttributeValue;
-import cn.xyg.mbg.attribute.service.AttributeCategoryService;
-import cn.xyg.mbg.attribute.service.AttributeValueService;
+import cn.xyg.mbg.attribute.ProductAttributeParams;
+import cn.xyg.mbg.attribute.service.AttributeParamsService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
@@ -15,7 +13,6 @@ import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 /**
  * @ClassName:AttributeCategory
@@ -29,17 +26,17 @@ import java.util.stream.Stream;
 @Log4j2
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
-@RequestMapping("/rest/attribute/value")
-@Api(tags = "AttributeController", description = "存储产品参数信息的表")
-public class AttributeValueController {
+@RequestMapping("/rest/attribute/params")
+@Api(tags = "AttributeController", description = "商品参数信息")
+public class AttributeParamsController {
 
     @Autowired
-    private AttributeValueService attributeValueServiceImpl;
+    private AttributeParamsService attributeValueServiceImpl;
 
     /**
-     * @api {POST} /rest/attribute/value/list 属性分类value：查询
+     * @api {POST} /rest/attribute/params/list 查询
      * @apiVersion 1.0.0
-     * @apiGroup 属性分类value
+     * @apiGroup 商品参数信息
      * @apiName list
      * @apiDescription 查询属性分类value，支持条件、分页查询，不支持模糊查询
      * @apiParam (请求参数) {Number} pageSize
@@ -74,20 +71,20 @@ public class AttributeValueController {
      * @apiSuccessExample 响应结果示例
      * {"total":9859,"pages":1478,"pageSize":3697,"list":[{"productId":6069,"createTime":"KfTFxuZfI","updateUser":"zxLa1mEC","createUser":"iTh","updateTime":"LSDRT","id":2220,"productAttributeId":7051,"value":"dsRYtM5rJo","version":"BL558r"}],"pageNum":5869}
      */
-    @ApiOperation("查询属性分类value，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("商品参数：查询。不支持模糊查询")
     @PostMapping("/list")
-    public PageVO<ProductAttributeValue> list(@RequestBody ProductAttributeValue attributeValue,
-                                           @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
-                                           @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
+    public PageVO<ProductAttributeParams> list(@RequestBody ProductAttributeParams attributeValue,
+                                              @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                              @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(attributeValue);
         return attributeValueServiceImpl.selectPage(pageQO);
     }
 
     /**
-     * @api {POST} /rest/attribute/value/list/tree 属性分类value
+     * @api {POST} /rest/attribute/params/list/tree 查询tree
      * @apiVersion 1.0.0
-     * @apiGroup 属性分类value
+     * @apiGroup 商品参数信息
      * @apiName listToTree
      * @apiDescription 查询属性分类value，支持条件、分页查询，不支持模糊查询。返回tree结构数据
      * @apiSuccess (响应结果) {Array} response
@@ -105,15 +102,15 @@ public class AttributeValueController {
      */
     @ApiOperation("查询属性分类value，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list/tree")
-    public List<ProductAttributeValue> listToTree() {
-        List<ProductAttributeValue> productAttributeCategories = attributeValueServiceImpl.selectAll();
+    public List<ProductAttributeParams> listToTree() {
+        List<ProductAttributeParams> productAttributeCategories = attributeValueServiceImpl.selectAll();
         return productAttributeCategories;
     }
 
     /**
-     * @api {POST} /rest/attribute/value/add add
+     * @api {POST} /rest/attribute/params/add 新增
      * @apiVersion 1.0.0
-     * @apiGroup 属性分类value
+     * @apiGroup 商品参数信息
      * @apiName add
      * @apiParam (请求体) {Number} id id
      * @apiParam (请求体) {Number} productId 商品id
@@ -130,17 +127,17 @@ public class AttributeValueController {
      * @apiSuccessExample 响应结果示例
      * 2127
      */
-    @ApiOperation("属性分类value：新增")
+    @ApiOperation("商品参数信息：新增")
     @PostMapping("/add")
-    public Long add(@RequestBody ProductAttributeValue attributeValue) throws Exception {
+    public Long add(@RequestBody ProductAttributeParams attributeValue) throws Exception {
         Assert.notNull(attributeValue.getProductAttributeId(), "productAttributeId is not null [ 分类名称不能为空 ]");
         return attributeValueServiceImpl.insert(attributeValue);
     }
 
     /**
-     * @api {POST} /rest/attribute/value/update update
+     * @api {POST} /rest/attribute/params/update 修改
      * @apiVersion 1.0.0
-     * @apiGroup 属性分类value
+     * @apiGroup 商品参数信息
      * @apiName update
      * @apiParam (请求体) {Number} id id
      * @apiParam (请求体) {Number} productId 商品id
@@ -157,17 +154,17 @@ public class AttributeValueController {
      * @apiSuccessExample 响应结果示例
      * 3758
      */
-    @ApiOperation("属性分类value：修改")
+    @ApiOperation("商品参数信息：修改")
     @PostMapping("/update")
-    public int update(@RequestBody ProductAttributeValue attributeValue) {
+    public int update(@RequestBody ProductAttributeParams attributeValue) {
         Assert.notNull(attributeValue.getId(), "id is not null [ 主键不能为空 ]");
-        return attributeValueServiceImpl.updateByPkSelective(attributeValue.getId(),attributeValue);
+        return attributeValueServiceImpl.updateByPkSelective(attributeValue.getId(), attributeValue);
     }
 
     /**
-     * @api {POST} /rest/attribute/value/delete/{id} delete
+     * @api {POST} /rest/attribute/params/delete/{id} delete
      * @apiVersion 1.0.0
-     * @apiGroup 属性分类value
+     * @apiGroup 商品参数信息
      * @apiName delete
      * @apiParam (请求参数) {Number} id
      * @apiParamExample 请求参数示例
@@ -176,8 +173,8 @@ public class AttributeValueController {
      * @apiSuccessExample 响应结果示例
      * 2562
      */
-    @ApiOperation("属性分类value：删除")
-    @PostMapping("/delete/{id}")
+    @ApiOperation("商品参数信息：删除")
+    @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         return attributeValueServiceImpl.deleteByPk(id);

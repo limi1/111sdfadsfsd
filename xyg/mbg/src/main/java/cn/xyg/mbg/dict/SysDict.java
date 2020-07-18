@@ -45,8 +45,7 @@ public class SysDict extends BasePO<Long>  {
     /**
      * 是否删除
      */
-    @ColumnType
     @ApiModelProperty(value = "是否删除")
-    private ENUM_IS_DELETE isDelete;
+    private String isDelete;
 
 }

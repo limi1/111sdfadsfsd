@@ -143,4 +143,10 @@ public class DictController {
         Assert.notNull(sysDict.getDictName(), "name is not null [ 字典名称不能为空 ]");
         return sysDictServiceImpl.updateByPkSelective(sysDict.getId(),sysDict);
     }
+
+    @ApiOperation("字典表数据：删除（物理删除）")
+    @GetMapping("/delete/{id}")
+    public int delete(@PathVariable("id") Long id) throws Exception {
+        return sysDictServiceImpl.deleteByPk(id);
+    }
 }
