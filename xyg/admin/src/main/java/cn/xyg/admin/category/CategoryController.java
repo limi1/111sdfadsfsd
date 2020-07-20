@@ -5,14 +5,12 @@ import cn.xyg.comm.model.vo.PageVO;
 import cn.xyg.comm.result.annotation.ResponseResult;
 import cn.xyg.mbg.category.PmsProductCategory;
 import cn.xyg.mbg.category.service.PmsProductCategoryService;
-import cn.xyg.mbg.dict.SysDict;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
-import tk.mybatis.mapper.entity.Condition;
 
 import java.util.List;
 
@@ -100,9 +98,8 @@ public class CategoryController {
 
     @ApiOperation("")
     @PostMapping("/tree")
-    public PageVO<PmsProductCategory> toTree(@RequestBody PmsProductCategory productCategory) throws Exception {
-        productCategoryServiceImpl.toTree();
-        return null;
+    public List<PmsProductCategory> toTree() throws Exception {
+        return productCategoryServiceImpl.toTree();
     }
 
     /**

@@ -1,5 +1,6 @@
 package cn.xyg.mbg;
 
+import cn.xyg.mbg.sku.mapper.PmsSkuStockDao;
 import lombok.extern.log4j.Log4j2;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;

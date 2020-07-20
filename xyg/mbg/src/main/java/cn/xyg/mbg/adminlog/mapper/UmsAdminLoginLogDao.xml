@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="cn.xyg.mbg.adminlog.mapper.UmsAdminLoginLogMapper" >
+<mapper namespace="cn.xyg.mbg.adminlog.mapper.UmsAdminLoginLogDao" >
   <resultMap id="BaseResultMap" type="cn.xyg.mbg.adminlog.UmsAdminLoginLog" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="admin_id" property="adminId" jdbcType="BIGINT" />

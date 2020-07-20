@@ -17,10 +17,10 @@ public class SysDictServiceImpl
         extends MySqlCrudServiceImpl<SysDict, Long>
         implements SysDictService {
 
-    @Override
-    public List<SysDict> getListByCode(String code) {
-        Condition condition = new Condition(SysDict.class);
-        condition.createCriteria().andEqualTo("dict_code", code);
-        return super.selectByCondition(condition);
-    }
+//    @Override
+//    public List<SysDict> getListByCode(String code) {
+//        Condition condition = new Condition(SysDict.class);
+//        condition.createCriteria().andEqualTo("dict_code", code);
+//        return super.selectByCondition(condition);
+//    }
 }

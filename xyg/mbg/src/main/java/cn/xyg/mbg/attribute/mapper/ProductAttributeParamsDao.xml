@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="cn.xyg.mbg.attribute.mapper.ProductAttributeParamsMapper" >
+<mapper namespace="cn.xyg.mbg.attribute.mapper.ProductAttributeParamsDao" >
   <resultMap id="BaseResultMap" type="cn.xyg.mbg.attribute.ProductAttributeParams" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="product_id" property="productId" jdbcType="BIGINT" />

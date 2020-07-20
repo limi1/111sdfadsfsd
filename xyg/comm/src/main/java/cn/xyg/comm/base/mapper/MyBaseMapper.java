@@ -1,6 +1,8 @@
 package cn.xyg.comm.base.mapper;
 
 
+import org.apache.ibatis.annotations.Mapper;
+import org.springframework.stereotype.Repository;
 
 /**
  * @ClasssName: MyCrudMapper
@@ -9,7 +11,8 @@ package cn.xyg.comm.base.mapper;
  * @Date: 2019/7/30 17:42
  **/
 //@Mapper
-public abstract interface MyBaseMapper<T>
+//@Repository
+public interface MyBaseMapper<T>
         extends
         InsertMapper<T>,
         DeleteMapper<T>,

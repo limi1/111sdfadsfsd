@@ -1,17 +1,9 @@
 package cn.xyg.mbg.ladder.mapper;
 
+import cn.xyg.comm.base.mapper.MyBaseMapper;
 import cn.xyg.mbg.ladder.PmsProductLadder;
+import org.apache.ibatis.annotations.Mapper;
 
-public interface PmsProductLadderMapper {
-    int deleteByPrimaryKey(Long id);
-
-    int insert(PmsProductLadder record);
-
-    int insertSelective(PmsProductLadder record);
-
-    PmsProductLadder selectByPrimaryKey(Long id);
-
-    int updateByPrimaryKeySelective(PmsProductLadder record);
-
-    int updateByPrimaryKey(PmsProductLadder record);
+@Mapper
+public interface PmsProductLadderMapper extends MyBaseMapper<PmsProductLadder> {
 }

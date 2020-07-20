@@ -7,7 +7,7 @@ import tk.mybatis.mapper.common.Mapper;
 import java.util.List;
 
 @org.apache.ibatis.annotations.Mapper
-public interface TableColumnMapper extends Mapper<TableColumn> {
+public interface TableColumnDao {
 
 	
 	/**

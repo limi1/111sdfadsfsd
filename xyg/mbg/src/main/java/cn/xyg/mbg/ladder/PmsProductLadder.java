@@ -10,6 +10,8 @@ public class PmsProductLadder extends BasePO<Long> {
     /**
      * 
      */
+    @Id
+    @GeneratedValue(generator = "JDBC")
     private Long id;
 
     /**

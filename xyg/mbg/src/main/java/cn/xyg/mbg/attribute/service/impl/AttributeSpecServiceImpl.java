@@ -10,5 +10,5 @@ import org.springframework.transaction.annotation.Transactional;
 @Log4j2
 @Service
 @Transactional
-public class AttributeServiceImpl extends MySqlCrudServiceImpl<ProductAttributeSpec, Long> implements AttributeSpecService {
+public class AttributeSpecServiceImpl extends MySqlCrudServiceImpl<ProductAttributeSpec, Long> implements AttributeSpecService {
 }

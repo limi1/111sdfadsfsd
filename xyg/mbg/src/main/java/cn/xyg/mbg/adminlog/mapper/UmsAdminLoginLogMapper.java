@@ -7,15 +7,4 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface UmsAdminLoginLogMapper extends MyBaseMapper<UmsAdminLoginLog> {
-//    int deleteByPrimaryKey(Long id);
-//
-//    int insert(UmsAdminLoginLog record);
-//
-//    int insertSelective(UmsAdminLoginLog record);
-//
-//    UmsAdminLoginLog selectByPrimaryKey(Long id);
-//
-//    int updateByPrimaryKeySelective(UmsAdminLoginLog record);
-//
-//    int updateByPrimaryKey(UmsAdminLoginLog record);
 }

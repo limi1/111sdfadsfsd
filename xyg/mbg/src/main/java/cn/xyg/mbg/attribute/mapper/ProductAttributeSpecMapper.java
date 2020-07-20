@@ -6,15 +6,4 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface ProductAttributeSpecMapper extends MyBaseMapper<ProductAttributeSpec> {
-//    int deleteByPrimaryKey(Long id);
-//
-//    int insert(ProductAttribute record);
-//
-//    int insertSelective(ProductAttribute record);
-//
-//    ProductAttribute selectByPrimaryKey(Long id);
-//
-//    int updateByPrimaryKeySelective(ProductAttribute record);
-//
-//    int updateByPrimaryKey(ProductAttribute record);
 }
