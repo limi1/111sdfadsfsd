@@ -11,16 +11,14 @@
 
 # 技术选型
 
-```lua
-技术 | 说明 | 官网
-----|----|----
-spring boot | 基础框架 | (www.baidu.com)
-mybatis | 持久层框架 |(http://www.mybatis.cn/)
-tkmybatis | 持久层框架.实现傻瓜式开发 |(http://www.mybatis.cn/)
-apidoc | 接口文档 | (https://apidocjs.com/)
-xxl-job | 定时任务 | (https://www.xuxueli.com/xxl-job/)
-WxJava | 微信开发sdk | (https://gitee.com/binary/weixin-java-tools)
-```
+|    技术    |           说明            |                    官网                    |
+| :--------: | :-----------------------: | :----------------------------------------: |
+| springboot |         基础框架          |   https://spring.io/projects/spring-boot   |
+|  mybatis   |        持久层框架         |           http://www.mybatis.cn/           |
+| tkmybatis  | 持久层框架.实现傻瓜式开发 |           http://www.mybatis.cn/           |
+|   apidoc   |         接口文档          |           https://apidocjs.com/            |
+|  xxl-job   |         定时任务          |      https://www.xuxueli.com/xxl-job/      |
+|   WxJava   |        微信开发sdk        | https://gitee.com/binary/weixin-java-tools |
 
 # 项目结构
 
