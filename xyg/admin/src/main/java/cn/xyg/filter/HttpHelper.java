@@ -1,6 +1,8 @@
 package cn.xyg.filter;//package net.iyutong.common.filter;
 
+import javax.servlet.ServletOutputStream;
 import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
 import java.nio.charset.Charset;
@@ -69,4 +71,20 @@ public class HttpHelper {
         is.close();
         return xml;
     }
+
+//    public static String getResStr(ServletResponse responseWrapper) throws IOException {
+//        ServletOutputStream os = responseWrapper.getOutputStream();
+//
+//        ByteArrayOutputStream outSteam = new ByteArrayOutputStream();
+//        byte[] buffer = new byte[1024];
+//        int len = -1;
+//        while ((len = is.read(buffer)) != -1) {
+//            outSteam.write(buffer, 0, len);
+//        }
+//        byte[] bytes = outSteam.toByteArray();
+//        String xml = new String(bytes, "UTF-8");
+//        outSteam.close();
+//        is.close();
+//        return xml;
+//    }
 }

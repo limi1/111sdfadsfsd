@@ -5,6 +5,7 @@ import cn.xyg.mbg.category.PmsProductCategory;
 import cn.xyg.mbg.category.mapper.PmsProductCategoryDao;
 import cn.xyg.mbg.category.mapper.PmsProductCategoryMapper;
 import cn.xyg.mbg.category.service.PmsProductCategoryService;
+import com.alibaba.fastjson.JSONArray;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,8 @@ public class PmsProductCategoryServiceImpl
 
     @Override
     public List<PmsProductCategory> toTree() {
+        List<PmsProductCategory> pmsProductCategories = pmsProductCategoryDao.listWithChildren();
+        log.info(JSONArray.toJSON(pmsProductCategories));
         return pmsProductCategoryDao.listWithChildren();
     }
 

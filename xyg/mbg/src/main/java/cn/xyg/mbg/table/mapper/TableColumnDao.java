@@ -1,12 +1,12 @@
 package cn.xyg.mbg.table.mapper;
 
 import cn.xyg.mbg.table.TableColumn;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import tk.mybatis.mapper.common.Mapper;
 
 import java.util.List;
 
-@org.apache.ibatis.annotations.Mapper
+@Mapper
 public interface TableColumnDao {
 
 	

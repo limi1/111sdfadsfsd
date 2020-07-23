@@ -19,7 +19,7 @@ import java.util.Map;
  * @Version: 1.0
  **/
 @Log4j2
-@Order(1)
+@Order(-99)
 @Configuration
 @WebFilter(urlPatterns = "/*")
 public class AuthorizeFilter implements Filter {
@@ -45,7 +45,7 @@ public class AuthorizeFilter implements Filter {
         }
         // 防止流读取一次后就没有了, 所以需要将流继续写出去
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
-        BodyReaderWrapper bodyReaderWrapper = new BodyReaderWrapper(httpServletRequest);
+        RequestBodyReaderWrapper bodyReaderWrapper = new RequestBodyReaderWrapper(httpServletRequest);
         String reqStr = HttpHelper.getReqStr(bodyReaderWrapper);
         log.debug("请求体：\r\n{}", reqStr);
 

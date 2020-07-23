@@ -17,11 +17,11 @@ import java.nio.charset.Charset;
  * @Date: 2020/4/3 14:36
  * @Version: 1.0
  **/
-public class BodyReaderWrapper extends HttpServletRequestWrapper {
+public class RequestBodyReaderWrapper extends HttpServletRequestWrapper {
 
     private final byte[] body;
 
-    public BodyReaderWrapper(HttpServletRequest request) throws IOException {
+    public RequestBodyReaderWrapper(HttpServletRequest request) throws IOException {
         super(request);
         body = HttpHelper.getReqStr(request).getBytes(Charset.forName("UTF-8"));
     }

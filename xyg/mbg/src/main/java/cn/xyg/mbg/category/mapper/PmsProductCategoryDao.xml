@@ -15,17 +15,10 @@
         <result column="keywords" property="keywords" jdbcType="VARCHAR"/>
     </resultMap>
     <resultMap id="listWithChildrenMap" type="cn.xyg.mbg.category.model.PmsProductCategoryWithChildrenItem"
-    >
-        <collection property="children" resultMap="BaseResultMap"
+               extends="cn.xyg.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap">
+        <collection property="children" resultMap="cn.xyg.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap"
                     columnPrefix="child_"></collection>
     </resultMap>
-    <sql id="Base_Column_List">
-    id, parent_id, name, level, product_count, product_unit, nav_status, show_status,
-    sort, icon, keywords
-  </sql>
-    <sql id="Blob_Column_List">
-    description
-  </sql>
     <select id="listWithChildren" resultMap="listWithChildrenMap">
         select
             c1.id,
