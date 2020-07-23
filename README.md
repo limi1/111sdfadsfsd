@@ -1,39 +1,52 @@
-# 微视听源码
+# sell
 
-#### 介绍
-{**以下是码云平台说明，您可以替换此简介**
-码云是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用码云实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+单体商户类的电商系统。其中包含：web、h5、Android、Ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
 
-#### 软件架构
-软件架构说明
+# 项目地址
 
+- 移动端：[www.baidu.com](www.baidu.com)
+- web端：[www.baidu.com](www.baidu.com)
+- 服务端：[https://gitee.com/limihome/parent-xyg](https://gitee.com/limihome/parent-xyg)
+- 后台管理：[https://gitee.com/limihome/sell](https://gitee.com/limihome/sell)
 
-#### 安装教程
+# 技术选型
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+```lua
+技术 | 说明 | 官网
+----|----|----
+spring boot | 基础框架 | (www.baidu.com)
+mybatis | 持久层框架 |(http://www.mybatis.cn/)
+tkmybatis | 持久层框架.实现傻瓜式开发 |(http://www.mybatis.cn/)
+apidoc | 接口文档 | (https://apidocjs.com/)
+xxl-job | 定时任务 | (https://www.xuxueli.com/xxl-job/)
+WxJava | 微信开发sdk | (https://gitee.com/binary/weixin-java-tools)
+```
 
-#### 使用说明
+# 项目结构
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+```lua
+sell-service-java
+├── admin -- 后台系统服务
+	├── admin -- 控制层
+	├── config -- 配置类信息
+	├── filter -- 过滤器
+	├── interceptor -- 拦截器
+	├── listener -- 监听器
+	├── task -- 定时任务执行器
 
-#### 参与贡献
+├── app -- app服务
+├── comm
+	├── result -- 统一返回报文格式封装
+	├── base 
+		MySqlCrudServiceImpl -- 通用服务基类封装，
+		├── mapper -- tk.mybatis接口
+		├── service -- 通用服务接口
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+├── mbg
+	├── mapper -- *dao 原生mybatis
+	├── mapper -- *mapper tk.mybatis
+	├── service -- 业务层
 
-
-#### 码云特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  码云官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解码云上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是码云最有价值开源项目，是码云综合评定出的优秀开源项目
-5.  码云官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  码云封面人物是一档用来展示码云会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+├── dataSource -- 数据库
+├── xxl-job-admin -- 定时任务 可直接启动
+```
