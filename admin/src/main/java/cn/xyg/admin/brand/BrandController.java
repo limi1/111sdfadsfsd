@@ -1,0 +1,63 @@
+package cn.xyg.admin.brand;
+
+import cn.xyg.comm.model.qo.PageQO;
+import cn.xyg.comm.model.vo.PageVO;
+import cn.xyg.comm.result.annotation.ResponseResult;
+import cn.xyg.mbg.brand.PmsBrand;
+import cn.xyg.mbg.brand.service.PmsBrandService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * @Author: Limi
+ * @Contact : qq(2393839633),Email(13924223985@163.com)
+ * @Description: TODO: 字典管理
+ * @Date: 2020/3/23 9:39
+ * @Version: 1.0
+ **/
+
+@Log4j2
+@RestController
+@ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
+@RequestMapping("/rest/brand")
+@Api(tags = "BrandController", description = "品牌管理")
+public class BrandController {
+
+    @Autowired
+    private PmsBrandService brandServiceImpl;
+
+    @ApiOperation("品牌管理：查询")
+    @PostMapping("/list")
+    public PageVO<PmsBrand> list(@RequestBody PmsBrand brand,
+                                 @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                 @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
+        PageQO pageQO = new PageQO(pageNum, pageSize);
+        pageQO.setCondition(brand);
+        return brandServiceImpl.selectPage(pageQO);
+    }
+
+    @ApiOperation("品牌管理：新增")
+    @PostMapping("/add")
+    public Long add(@RequestBody PmsBrand brand) throws Exception {
+        Assert.notNull(brand.getName(), "name is not null [ 品牌名称不能为空 ]");
+        return brandServiceImpl.insert(brand);
+    }
+
+    @ApiOperation("品牌管理：修改")
+    @PostMapping("/update")
+    public int update(@RequestBody PmsBrand brand) throws Exception {
+        Assert.notNull(brand.getId(), "id is not null [ 主键不能为空 ]");
+        Assert.notNull(brand.getName(), "name is not null [ 品牌名称不能为空 ]");
+        return brandServiceImpl.updateByPkSelective(brand.getId(), brand);
+    }
+
+    @ApiOperation("品牌管理：删除（物理删除）")
+    @GetMapping("/delete/{id}")
+    public int delete(@PathVariable("id") Long id) throws Exception {
+        return brandServiceImpl.deleteByPk(id);
+    }
+}
