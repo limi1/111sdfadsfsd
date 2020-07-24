@@ -1,4 +1,4 @@
-# sell
+# Sell
 
 单体商户类的电商系统。其中包含：web、h5、Android、Ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
 
@@ -11,14 +11,14 @@
 
 # 技术选型
 
-|    技术    |           说明            |                    官网                    |
-| :--------: | :-----------------------: | :----------------------------------------: |
-| springboot |         基础框架          |   https://spring.io/projects/spring-boot   |
-|  mybatis   |        持久层框架         |           http://www.mybatis.cn/           |
-| tkmybatis  | 持久层框架.实现傻瓜式开发 |           http://www.mybatis.cn/           |
-|   apidoc   |         接口文档          |           https://apidocjs.com/            |
-|  xxl-job   |         定时任务          |      https://www.xuxueli.com/xxl-job/      |
-|   WxJava   |        微信开发sdk        | https://gitee.com/binary/weixin-java-tools |
+|    技术    |      说明      |                    官网                    |
+| :--------: | :------------: | :----------------------------------------: |
+| springboot |    基础框架    |   https://spring.io/projects/spring-boot   |
+|  mybatis   |   持久层框架   |           http://www.mybatis.cn/           |
+| tkmybatis  | 实现傻瓜式开发 |           http://www.mybatis.cn/           |
+|   apidoc   |    接口文档    |           https://apidocjs.com/            |
+|  xxl-job   |    定时任务    |      https://www.xuxueli.com/xxl-job/      |
+|   WxJava   |  微信开发sdk   | https://gitee.com/binary/weixin-java-tools |
 
 # 项目结构
 
@@ -41,7 +41,7 @@ sell-service-java
 		├── service -- 通用服务接口
 
 ├── mbg
-	├── mapper -- *dao 原生mybatis
+	├── mapper -- *dao mybatis
 	├── mapper -- *mapper tk.mybatis
 	├── service -- 业务层
 
