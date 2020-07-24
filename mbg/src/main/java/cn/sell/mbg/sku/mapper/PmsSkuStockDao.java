@@ -1,0 +1,19 @@
+package cn.sell.mbg.sku.mapper;
+
+import cn.sell.mbg.sku.PmsSkuStock;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface PmsSkuStockDao {
+    int deleteByPrimaryKey(Long id);
+
+    int insert(PmsSkuStock record);
+
+    int insertSelective(PmsSkuStock record);
+
+    PmsSkuStock selectByPrimaryKey(Long id);
+
+    int updateByPrimaryKeySelective(PmsSkuStock record);
+
+    int updateByPrimaryKey(PmsSkuStock record);
+}
