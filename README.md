@@ -1,6 +1,7 @@
 # Sell
 
-单体商户类的电商系统。其中包含：web、h5、Android、Ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
+单体商户类的电商系统
+包含：web、h5、android、ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
 
 # 项目地址
 
@@ -36,15 +37,15 @@ sell-service-java
 ├── comm
 	├── result -- 统一返回报文格式封装
 	├── base 
-		MySqlCrudServiceImpl -- 通用服务基类封装，
+		MySqlCrudServiceImpl -- 通用服务基类封装
 		├── mapper -- tk.mybatis接口
 		├── service -- 通用服务接口
 
-├── mbg
+├── mbg -- 业务层
 	├── mapper -- *dao mybatis
 	├── mapper -- *mapper tk.mybatis
 	├── service -- 业务层
 
 ├── dataSource -- 数据库
-├── xxl-job-admin -- 定时任务 可直接启动
+├── xxl-job-admin -- 定时任务调度器
 ```

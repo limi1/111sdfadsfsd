@@ -2,7 +2,7 @@
   {
     "type": "POST",
     "url": "/rest/sku/add",
-    "title": "新增",
+    "title": "add",
     "version": "1.0.0",
     "group": "Sku管理",
     "name": "add",
@@ -14,14 +14,14 @@
             "type": "Number",
             "optional": false,
             "field": "id",
-            "description": "<p>id</p>"
+            "description": ""
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
             "field": "productId",
-            "description": "<p>商品id</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -35,7 +35,7 @@
             "type": "Number",
             "optional": false,
             "field": "price",
-            "description": "<p>价格</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -50,27 +50,6 @@
             "optional": false,
             "field": "lowStock",
             "description": "<p>预警库存</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp1",
-            "description": "<p>规格属性1</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp2",
-            "description": "<p>规格属性2</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp3",
-            "description": "<p>规格属性3</p>"
           },
           {
             "group": "请求体",
@@ -99,6 +78,13 @@
             "optional": false,
             "field": "lockStock",
             "description": "<p>锁定库存</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "spData",
+            "description": "<p>商品销售属性，json格式</p>"
           },
           {
             "group": "请求体",
@@ -140,7 +126,7 @@
       "examples": [
         {
           "title": "请求体示例",
-          "content": "{\"lockStock\":2593,\"productId\":312,\"promotionPrice\":9341.598351317793,\"lowStock\":437,\"updateUser\":\"Flj\",\"updateTime\":\"5eQEl6K9q\",\"pic\":\"2NoJ5\",\"version\":\"lT2a\",\"sale\":3068,\"sp2\":\"sCVwC0P\",\"sp1\":\"ZAQJ4bwz\",\"createTime\":\"hs80\",\"price\":6231.357386191584,\"sp3\":\"t\",\"createUser\":\"o0YEbQ\",\"id\":8083,\"stock\":6366,\"skuCode\":\"t\"}",
+          "content": "{\"spData\":\"c\",\"lockStock\":3877,\"productId\":4844,\"promotionPrice\":6583.064807498218,\"lowStock\":5484,\"updateUser\":\"TngNgM\",\"updateTime\":\"7e2LdZS\",\"pic\":\"dK\",\"version\":\"JqJ\",\"sale\":5829,\"createTime\":\"N\",\"price\":5847.159205428188,\"createUser\":\"VFnwpIyy\",\"id\":8503,\"stock\":6848,\"skuCode\":\"EKpRPAQDlN\"}",
           "type": "json"
         }
       ]
@@ -160,7 +146,7 @@
       "examples": [
         {
           "title": "响应结果示例",
-          "content": "8496",
+          "content": "7236",
           "type": "json"
         }
       ]
@@ -176,7 +162,7 @@
   {
     "type": "POST",
     "url": "/rest/sku/list",
-    "title": "查询",
+    "title": "list",
     "version": "1.0.0",
     "group": "Sku管理",
     "name": "list",
@@ -204,14 +190,14 @@
             "type": "Number",
             "optional": false,
             "field": "id",
-            "description": "<p>id</p>"
+            "description": ""
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
             "field": "productId",
-            "description": "<p>商品id</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -225,7 +211,7 @@
             "type": "Number",
             "optional": false,
             "field": "price",
-            "description": "<p>价格</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -240,27 +226,6 @@
             "optional": false,
             "field": "lowStock",
             "description": "<p>预警库存</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp1",
-            "description": "<p>规格属性1</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp2",
-            "description": "<p>规格属性2</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp3",
-            "description": "<p>规格属性3</p>"
           },
           {
             "group": "请求体",
@@ -289,6 +254,13 @@
             "optional": false,
             "field": "lockStock",
             "description": "<p>锁定库存</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "spData",
+            "description": "<p>商品销售属性，json格式</p>"
           },
           {
             "group": "请求体",
@@ -330,12 +302,12 @@
       "examples": [
         {
           "title": "请求参数示例",
-          "content": "pageSize=5582&pageNum=4908",
+          "content": "pageSize=4267&pageNum=4715",
           "type": "json"
         },
         {
           "title": "请求体示例",
-          "content": "{\"lockStock\":2031,\"productId\":8656,\"promotionPrice\":4883.184322997861,\"lowStock\":43,\"updateUser\":\"DaH7vQQr3H\",\"updateTime\":\"vcms7o2\",\"pic\":\"3zaQVpc\",\"version\":\"YlP\",\"sale\":9666,\"sp2\":\"cEP8XZaegc\",\"sp1\":\"m\",\"createTime\":\"UB\",\"price\":2911.8941699533875,\"sp3\":\"o6\",\"createUser\":\"ZiwsZussc\",\"id\":1400,\"stock\":3378,\"skuCode\":\"NhI0TltX8\"}",
+          "content": "{\"spData\":\"Q5OifwbN\",\"lockStock\":1495,\"productId\":4402,\"promotionPrice\":184.66904554693576,\"lowStock\":712,\"updateUser\":\"OdOH0Ll\",\"updateTime\":\"YH7P\",\"pic\":\"Kwz06bdxTE\",\"version\":\"0YEsBB\",\"sale\":420,\"createTime\":\"n3G\",\"price\":2876.8151161875553,\"createUser\":\"rNV2WC\",\"id\":271,\"stock\":3311,\"skuCode\":\"9d\"}",
           "type": "json"
         }
       ]
@@ -383,14 +355,14 @@
             "type": "Number",
             "optional": false,
             "field": "list.id",
-            "description": "<p>id</p>"
+            "description": ""
           },
           {
             "group": "响应结果",
             "type": "Number",
             "optional": false,
             "field": "list.productId",
-            "description": "<p>商品id</p>"
+            "description": ""
           },
           {
             "group": "响应结果",
@@ -404,7 +376,7 @@
             "type": "Number",
             "optional": false,
             "field": "list.price",
-            "description": "<p>价格</p>"
+            "description": ""
           },
           {
             "group": "响应结果",
@@ -419,27 +391,6 @@
             "optional": false,
             "field": "list.lowStock",
             "description": "<p>预警库存</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.sp1",
-            "description": "<p>规格属性1</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.sp2",
-            "description": "<p>规格属性2</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.sp3",
-            "description": "<p>规格属性3</p>"
           },
           {
             "group": "响应结果",
@@ -468,6 +419,13 @@
             "optional": false,
             "field": "list.lockStock",
             "description": "<p>锁定库存</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.spData",
+            "description": "<p>商品销售属性，json格式</p>"
           },
           {
             "group": "响应结果",
@@ -509,7 +467,7 @@
       "examples": [
         {
           "title": "响应结果示例",
-          "content": "{\"total\":5444,\"pages\":3445,\"pageSize\":7630,\"list\":[{\"lockStock\":785,\"productId\":753,\"promotionPrice\":4766.73195456524,\"lowStock\":3821,\"updateUser\":\"GmgaR1cm\",\"updateTime\":\"AJys\",\"pic\":\"ACK5hN\",\"version\":\"DGx\",\"sale\":1009,\"sp2\":\"IYAAPii\",\"sp1\":\"G\",\"createTime\":\"wsG8Tsile\",\"price\":496.1382073508913,\"sp3\":\"BVyHU\",\"createUser\":\"0Gd2B7M\",\"id\":5253,\"stock\":9566,\"skuCode\":\"SY2q7f\"}],\"pageNum\":3446}",
+          "content": "{\"total\":8392,\"pages\":4060,\"pageSize\":7576,\"list\":[{\"spData\":\"fE6\",\"lockStock\":732,\"productId\":283,\"promotionPrice\":3395.129594055911,\"lowStock\":1423,\"updateUser\":\"hVceW\",\"updateTime\":\"tXyBZNsb\",\"pic\":\"CWNB\",\"version\":\"F2G\",\"sale\":360,\"createTime\":\"aLVCY\",\"price\":5070.752567943089,\"createUser\":\"u6rmvu\",\"id\":3525,\"stock\":3661,\"skuCode\":\"x\"}],\"pageNum\":4216}",
           "type": "json"
         }
       ]
@@ -525,7 +483,7 @@
   {
     "type": "POST",
     "url": "/rest/sku/update",
-    "title": "修改",
+    "title": "update",
     "version": "1.0.0",
     "group": "Sku管理",
     "name": "update",
@@ -537,14 +495,14 @@
             "type": "Number",
             "optional": false,
             "field": "id",
-            "description": "<p>id</p>"
+            "description": ""
           },
           {
             "group": "请求体",
             "type": "Number",
             "optional": false,
             "field": "productId",
-            "description": "<p>商品id</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -558,7 +516,7 @@
             "type": "Number",
             "optional": false,
             "field": "price",
-            "description": "<p>价格</p>"
+            "description": ""
           },
           {
             "group": "请求体",
@@ -573,27 +531,6 @@
             "optional": false,
             "field": "lowStock",
             "description": "<p>预警库存</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp1",
-            "description": "<p>规格属性1</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp2",
-            "description": "<p>规格属性2</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "sp3",
-            "description": "<p>规格属性3</p>"
           },
           {
             "group": "请求体",
@@ -627,6 +564,13 @@
             "group": "请求体",
             "type": "String",
             "optional": false,
+            "field": "spData",
+            "description": "<p>商品销售属性，json格式</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
             "field": "version",
             "description": "<p>版本号</p>"
           },
@@ -663,7 +607,7 @@
       "examples": [
         {
           "title": "请求体示例",
-          "content": "{\"lockStock\":1406,\"productId\":3012,\"promotionPrice\":8437.948741976454,\"lowStock\":7104,\"updateUser\":\"OgsMmVg\",\"updateTime\":\"oqhh\",\"pic\":\"0EEnxmI\",\"version\":\"xg\",\"sale\":153,\"sp2\":\"Go\",\"sp1\":\"TrjNC\",\"createTime\":\"nbrI\",\"price\":7395.242444065941,\"sp3\":\"Dg\",\"createUser\":\"BTHvl1sc9\",\"id\":2313,\"stock\":6838,\"skuCode\":\"sKTe68MS5\"}",
+          "content": "{\"spData\":\"D3Wsy\",\"lockStock\":1797,\"productId\":6754,\"promotionPrice\":1848.3681415585017,\"lowStock\":9890,\"updateUser\":\"IY\",\"updateTime\":\"CqX\",\"pic\":\"1O0tvoP\",\"version\":\"6\",\"sale\":6356,\"createTime\":\"Lg769Vxa\",\"price\":7345.9597508933875,\"createUser\":\"QAwzk2\",\"id\":5721,\"stock\":1240,\"skuCode\":\"XVvDakho\"}",
           "type": "json"
         }
       ]
@@ -683,7 +627,7 @@
       "examples": [
         {
           "title": "响应结果示例",
-          "content": "9837",
+          "content": "2910",
           "type": "json"
         }
       ]
@@ -693,152 +637,6 @@
     "sampleRequest": [
       {
         "url": "https://apidoc.free.beeceptor.com/rest/sku/update"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/admin/add",
-    "title": "add",
-    "version": "1.0.0",
-    "group": "后台用户管理",
-    "name": "add",
-    "parameter": {
-      "fields": {
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": ""
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "username",
-            "description": ""
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "password",
-            "description": ""
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "icon",
-            "description": "<p>头像</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "email",
-            "description": "<p>邮箱</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "nickName",
-            "description": "<p>昵称</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "note",
-            "description": "<p>备注信息</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "loginTime",
-            "description": "<p>最后登录时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "status",
-            "description": "<p>帐号启用状态：0-&gt;禁用；1-&gt;启用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求体示例",
-          "content": "{\"note\":\"zqxkdB8Qiy\",\"nickName\":\"Om1nY6x\",\"icon\":\"LgiN\",\"updateUser\":\"gE9T2XTEUZ\",\"updateTime\":\"2zVcHhIb\",\"version\":\"hhfCt\",\"password\":\"1ll\",\"loginTime\":3093579037947,\"createTime\":\"YA0iGQkDh\",\"createUser\":\"H6jr5x75\",\"id\":6458,\"email\":\"hVIogHBW\",\"username\":\"IFM5\",\"status\":977}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response",
-            "description": ""
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "7093",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/admin/AdminController.java",
-    "groupTitle": "后台用户管理",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/admin/add"
       }
     ]
   },
@@ -930,41 +728,6 @@
             "optional": false,
             "field": "status",
             "description": "<p>帐号启用状态：0-&gt;禁用；1-&gt;启用</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
           }
         ]
       },
@@ -1132,6 +895,152 @@
     "sampleRequest": [
       {
         "url": "https://apidoc.free.beeceptor.com/rest/admin/list"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/admin/add",
+    "title": "saveOrUpdate",
+    "version": "1.0.0",
+    "group": "后台用户管理",
+    "name": "saveOrUpdate",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": true,
+            "field": "id",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "username",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "password",
+            "description": ""
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "icon",
+            "description": "<p>头像</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "email",
+            "description": "<p>邮箱</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "nickName",
+            "description": "<p>昵称</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "note",
+            "description": "<p>备注信息</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "loginTime",
+            "description": "<p>最后登录时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "status",
+            "description": "<p>帐号启用状态：0-&gt;禁用；1-&gt;启用</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"note\":\"zqxkdB8Qiy\",\"nickName\":\"Om1nY6x\",\"icon\":\"LgiN\",\"updateUser\":\"gE9T2XTEUZ\",\"updateTime\":\"2zVcHhIb\",\"version\":\"hhfCt\",\"password\":\"1ll\",\"loginTime\":3093579037947,\"createTime\":\"YA0iGQkDh\",\"createUser\":\"H6jr5x75\",\"id\":6458,\"email\":\"hVIogHBW\",\"username\":\"IFM5\",\"status\":977}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "7093",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/admin/AdminController.java",
+    "groupTitle": "后台用户管理",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/admin/add"
       }
     ]
   },
@@ -1861,6 +1770,606 @@
   },
   {
     "type": "POST",
+    "url": "/rest/attribute/params/add",
+    "title": "新增",
+    "version": "1.0.0",
+    "group": "商品参数信息",
+    "name": "add",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"productId\":5929,\"createTime\":\"cf9t\",\"updateUser\":\"9T4U\",\"createUser\":\"G\",\"updateTime\":\"r\",\"id\":2163,\"productAttributeId\":453,\"value\":\"1e46MAuTy\",\"version\":\"Rp\"}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "2127",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeParamsController.java",
+    "groupTitle": "商品参数信息",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/params/add"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/attribute/params/delete/{id}",
+    "title": "delete",
+    "version": "1.0.0",
+    "group": "商品参数信息",
+    "name": "delete",
+    "parameter": {
+      "fields": {
+        "请求参数": [
+          {
+            "group": "请求参数",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求参数示例",
+          "content": "id=9946",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "2562",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeParamsController.java",
+    "groupTitle": "商品参数信息",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/params/delete/{id}"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/attribute/params/list",
+    "title": "查询",
+    "version": "1.0.0",
+    "group": "商品参数信息",
+    "name": "list",
+    "description": "<p>查询属性分类value，支持条件、分页查询，不支持模糊查询</p>",
+    "parameter": {
+      "fields": {
+        "请求参数": [
+          {
+            "group": "请求参数",
+            "type": "Number",
+            "optional": false,
+            "field": "pageSize",
+            "description": ""
+          },
+          {
+            "group": "请求参数",
+            "type": "Number",
+            "optional": false,
+            "field": "pageNum",
+            "description": ""
+          }
+        ],
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求参数示例",
+          "content": "pageSize=3223&pageNum=2852",
+          "type": "json"
+        },
+        {
+          "title": "请求体示例",
+          "content": "{\"productId\":3507,\"createTime\":\"9Sf\",\"updateUser\":\"6ADWR5\",\"createUser\":\"pZ\",\"updateTime\":\"l0B\",\"id\":6177,\"productAttributeId\":7849,\"value\":\"n06NVo\",\"version\":\"p\"}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "pageNum",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "pageSize",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "total",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "pages",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Array",
+            "optional": false,
+            "field": "list",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "list.productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "list.updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "{\"total\":9859,\"pages\":1478,\"pageSize\":3697,\"list\":[{\"productId\":6069,\"createTime\":\"KfTFxuZfI\",\"updateUser\":\"zxLa1mEC\",\"createUser\":\"iTh\",\"updateTime\":\"LSDRT\",\"id\":2220,\"productAttributeId\":7051,\"value\":\"dsRYtM5rJo\",\"version\":\"BL558r\"}],\"pageNum\":5869}",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeParamsController.java",
+    "groupTitle": "商品参数信息",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/params/list"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/attribute/params/list/tree",
+    "title": "查询tree",
+    "version": "1.0.0",
+    "group": "商品参数信息",
+    "name": "listToTree",
+    "description": "<p>查询属性分类value，支持条件、分页查询，不支持模糊查询。返回tree结构数据</p>",
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Array",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response.id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response.productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response.productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "response.value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "response.version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "response.createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "response.createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "response.updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "响应结果",
+            "type": "String",
+            "optional": false,
+            "field": "response.updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "[{\"productId\":9141,\"createTime\":\"wXRUnSLkY5\",\"updateUser\":\"C0fjw\",\"createUser\":\"Zso40tHGg\",\"updateTime\":\"uag\",\"id\":6651,\"productAttributeId\":8998,\"value\":\"N9n0a5U\",\"version\":\"YPhBffb\"}]",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeParamsController.java",
+    "groupTitle": "商品参数信息",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/params/list/tree"
+      }
+    ]
+  },
+  {
+    "type": "POST",
+    "url": "/rest/attribute/params/update",
+    "title": "修改",
+    "version": "1.0.0",
+    "group": "商品参数信息",
+    "name": "update",
+    "parameter": {
+      "fields": {
+        "请求体": [
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "id",
+            "description": "<p>id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productId",
+            "description": "<p>商品id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "Number",
+            "optional": false,
+            "field": "productAttributeId",
+            "description": "<p>商品属性id</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "value",
+            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "version",
+            "description": "<p>版本号</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createUser",
+            "description": "<p>创建人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "createTime",
+            "description": "<p>创建时间</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateUser",
+            "description": "<p>修改人</p>"
+          },
+          {
+            "group": "请求体",
+            "type": "String",
+            "optional": false,
+            "field": "updateTime",
+            "description": "<p>修改时间</p>"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "请求体示例",
+          "content": "{\"productId\":1698,\"createTime\":\"dYoY67K\",\"updateUser\":\"0\",\"createUser\":\"OuPZ\",\"updateTime\":\"Mm\",\"id\":3896,\"productAttributeId\":6692,\"value\":\"97v7VH7\",\"version\":\"IaMpX8J4i\"}",
+          "type": "json"
+        }
+      ]
+    },
+    "success": {
+      "fields": {
+        "响应结果": [
+          {
+            "group": "响应结果",
+            "type": "Number",
+            "optional": false,
+            "field": "response",
+            "description": ""
+          }
+        ]
+      },
+      "examples": [
+        {
+          "title": "响应结果示例",
+          "content": "3758",
+          "type": "json"
+        }
+      ]
+    },
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeParamsController.java",
+    "groupTitle": "商品参数信息",
+    "sampleRequest": [
+      {
+        "url": "https://apidoc.free.beeceptor.com/rest/attribute/params/update"
+      }
+    ]
+  },
+  {
+    "type": "POST",
     "url": "/rest/attribute/add",
     "title": "add",
     "version": "1.0.0",
@@ -2018,7 +2527,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeSpecController.java",
     "groupTitle": "商品属性管理",
     "sampleRequest": [
       {
@@ -2074,7 +2583,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeSpecController.java",
     "groupTitle": "商品属性管理",
     "sampleRequest": [
       {
@@ -2409,7 +2918,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeSpecController.java",
     "groupTitle": "商品属性管理",
     "sampleRequest": [
       {
@@ -5204,7 +5713,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeCategoryController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "属性分类",
     "sampleRequest": [
       {
@@ -5260,7 +5769,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeCategoryController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "属性分类",
     "sampleRequest": [
       {
@@ -5484,7 +5993,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeCategoryController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "属性分类",
     "sampleRequest": [
       {
@@ -5583,7 +6092,7 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeCategoryController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "属性分类",
     "sampleRequest": [
       {
@@ -5695,611 +6204,11 @@
         }
       ]
     },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeCategoryController.java",
+    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeTypeController.java",
     "groupTitle": "属性分类",
     "sampleRequest": [
       {
         "url": "https://apidoc.free.beeceptor.com/rest/attribute/category/update"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/attribute/value/add",
-    "title": "add",
-    "version": "1.0.0",
-    "group": "属性分类value",
-    "name": "add",
-    "parameter": {
-      "fields": {
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "productId",
-            "description": "<p>商品id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "productAttributeId",
-            "description": "<p>商品属性id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "value",
-            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求体示例",
-          "content": "{\"productId\":5929,\"createTime\":\"cf9t\",\"updateUser\":\"9T4U\",\"createUser\":\"G\",\"updateTime\":\"r\",\"id\":2163,\"productAttributeId\":453,\"value\":\"1e46MAuTy\",\"version\":\"Rp\"}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response",
-            "description": ""
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "2127",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
-    "groupTitle": "属性分类value",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/add"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/attribute/value/delete/{id}",
-    "title": "delete",
-    "version": "1.0.0",
-    "group": "属性分类value",
-    "name": "delete",
-    "parameter": {
-      "fields": {
-        "请求参数": [
-          {
-            "group": "请求参数",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": ""
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求参数示例",
-          "content": "id=9946",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response",
-            "description": ""
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "2562",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
-    "groupTitle": "属性分类value",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/delete/{id}"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/attribute/value/list",
-    "title": "属性分类value：查询",
-    "version": "1.0.0",
-    "group": "属性分类value",
-    "name": "list",
-    "description": "<p>查询属性分类value，支持条件、分页查询，不支持模糊查询</p>",
-    "parameter": {
-      "fields": {
-        "请求参数": [
-          {
-            "group": "请求参数",
-            "type": "Number",
-            "optional": false,
-            "field": "pageSize",
-            "description": ""
-          },
-          {
-            "group": "请求参数",
-            "type": "Number",
-            "optional": false,
-            "field": "pageNum",
-            "description": ""
-          }
-        ],
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "productId",
-            "description": "<p>商品id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "productAttributeId",
-            "description": "<p>商品属性id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "value",
-            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求参数示例",
-          "content": "pageSize=3223&pageNum=2852",
-          "type": "json"
-        },
-        {
-          "title": "请求体示例",
-          "content": "{\"productId\":3507,\"createTime\":\"9Sf\",\"updateUser\":\"6ADWR5\",\"createUser\":\"pZ\",\"updateTime\":\"l0B\",\"id\":6177,\"productAttributeId\":7849,\"value\":\"n06NVo\",\"version\":\"p\"}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "pageNum",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "pageSize",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "total",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "pages",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "Array",
-            "optional": false,
-            "field": "list",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.productId",
-            "description": "<p>商品id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "list.productAttributeId",
-            "description": "<p>商品属性id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.value",
-            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "list.updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "{\"total\":9859,\"pages\":1478,\"pageSize\":3697,\"list\":[{\"productId\":6069,\"createTime\":\"KfTFxuZfI\",\"updateUser\":\"zxLa1mEC\",\"createUser\":\"iTh\",\"updateTime\":\"LSDRT\",\"id\":2220,\"productAttributeId\":7051,\"value\":\"dsRYtM5rJo\",\"version\":\"BL558r\"}],\"pageNum\":5869}",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
-    "groupTitle": "属性分类value",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/list"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/attribute/value/list/tree",
-    "title": "属性分类value",
-    "version": "1.0.0",
-    "group": "属性分类value",
-    "name": "listToTree",
-    "description": "<p>查询属性分类value，支持条件、分页查询，不支持模糊查询。返回tree结构数据</p>",
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Array",
-            "optional": false,
-            "field": "response",
-            "description": ""
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response.id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response.productId",
-            "description": "<p>商品id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response.productAttributeId",
-            "description": "<p>商品属性id</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "response.value",
-            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "response.version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "response.createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "response.createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "response.updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "响应结果",
-            "type": "String",
-            "optional": false,
-            "field": "response.updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "[{\"productId\":9141,\"createTime\":\"wXRUnSLkY5\",\"updateUser\":\"C0fjw\",\"createUser\":\"Zso40tHGg\",\"updateTime\":\"uag\",\"id\":6651,\"productAttributeId\":8998,\"value\":\"N9n0a5U\",\"version\":\"YPhBffb\"}]",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
-    "groupTitle": "属性分类value",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/list/tree"
-      }
-    ]
-  },
-  {
-    "type": "POST",
-    "url": "/rest/attribute/value/update",
-    "title": "update",
-    "version": "1.0.0",
-    "group": "属性分类value",
-    "name": "update",
-    "parameter": {
-      "fields": {
-        "请求体": [
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "id",
-            "description": "<p>id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "productId",
-            "description": "<p>商品id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "Number",
-            "optional": false,
-            "field": "productAttributeId",
-            "description": "<p>商品属性id</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "value",
-            "description": "<p>手动添加规格或参数的值，参数单值，规格有多个时以逗号隔开</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "version",
-            "description": "<p>版本号</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createUser",
-            "description": "<p>创建人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "createTime",
-            "description": "<p>创建时间</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateUser",
-            "description": "<p>修改人</p>"
-          },
-          {
-            "group": "请求体",
-            "type": "String",
-            "optional": false,
-            "field": "updateTime",
-            "description": "<p>修改时间</p>"
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "请求体示例",
-          "content": "{\"productId\":1698,\"createTime\":\"dYoY67K\",\"updateUser\":\"0\",\"createUser\":\"OuPZ\",\"updateTime\":\"Mm\",\"id\":3896,\"productAttributeId\":6692,\"value\":\"97v7VH7\",\"version\":\"IaMpX8J4i\"}",
-          "type": "json"
-        }
-      ]
-    },
-    "success": {
-      "fields": {
-        "响应结果": [
-          {
-            "group": "响应结果",
-            "type": "Number",
-            "optional": false,
-            "field": "response",
-            "description": ""
-          }
-        ]
-      },
-      "examples": [
-        {
-          "title": "响应结果示例",
-          "content": "3758",
-          "type": "json"
-        }
-      ]
-    },
-    "filename": "src/main/java/cn/xyg/admin/attribute/AttributeValueController.java",
-    "groupTitle": "属性分类value",
-    "sampleRequest": [
-      {
-        "url": "https://apidoc.free.beeceptor.com/rest/attribute/value/update"
       }
     ]
   },

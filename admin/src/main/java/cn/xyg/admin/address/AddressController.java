@@ -131,16 +131,6 @@ public class AddressController {
         return umsUserAddressServiceImpl.insert(userAddress);
     }
 
-    @ApiOperation("地址管理：修改")
-    @GetMapping("/asdfasdf")
-    public int asdfasdf(HttpServletRequest request){
-        String id = request.getParameter("id");
-        log.info("id:{}",id);
-//        log.info(userAddress.toString());
-//        Assert.notNull(userAddress.getId(), "id is not null [ 主键不能为空 ]");
-        return 1;
-    }
-
     /**
      * @api {POST} /rest/address/update update
      * @apiVersion 1.0.0
