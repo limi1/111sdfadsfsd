@@ -6,8 +6,8 @@
 
 - 移动端：[www.baidu.com](www.baidu.com)
 - web端：[www.baidu.com](www.baidu.com)
-- 服务端：[https://gitee.com/limihome/parent-xyg](https://gitee.com/limihome/parent-xyg)
-- 后台管理：[https://gitee.com/limihome/sell](https://gitee.com/limihome/sell)
+- 服务端：[https://gitee.com/limihome/sell-service-java](https://gitee.com/limihome/sell-service-java)
+- 后台管理：[https://gitee.com/limihome/sell-admin-web](https://gitee.com/limihome/sell-admin-web)
 
 # 技术选型
 
