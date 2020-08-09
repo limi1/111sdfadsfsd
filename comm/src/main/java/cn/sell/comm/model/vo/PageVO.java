@@ -122,14 +122,15 @@ public class PageVO<T> implements Model {
         return page;
     }
 
-    public static int getPages(long total, int pageSize) {
-        if (total == 0 || pageSize == 0) {
+    public static Integer getPages(Long total, Integer pageSize) {
+        if (total == null || pageSize == null || total == 0 || pageSize == 0) {
             return 0;
         }
         return (int) (total % pageSize == 0 ? (total / pageSize) : (total / pageSize + 1));
     }
 
-    public int getPages() {
+    public Integer getPages() {
         return getPages(this.total, this.pageSize);
     }
+
 }

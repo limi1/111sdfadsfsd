@@ -1,5 +1,7 @@
 package cn.sell.filter;
 
+import lombok.extern.log4j.Log4j2;
+
 import javax.servlet.ServletOutputStream;
 import javax.servlet.WriteListener;
 import javax.servlet.http.HttpServletResponse;
@@ -13,75 +15,28 @@ import java.io.*;
  * @Date: 2020/4/3 14:36
  * @Version: 1.0
  **/
+@Log4j2
 public class ResponseBodyReaderWrapper extends HttpServletResponseWrapper {
-    private ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-    private HttpServletResponse response;
-    private PrintWriter pwrite;
+    private PrintWriter cachedWriter;
+    private CharArrayWriter bufferedWriter;
 
-    public ResponseBodyReaderWrapper(HttpServletResponse response) {
+    public ResponseBodyReaderWrapper(HttpServletResponse response) throws IOException {
         super(response);
-        this.response = response;
+        bufferedWriter = new CharArrayWriter();
+        cachedWriter = new PrintWriter(bufferedWriter);
     }
 
-    @Override
-    public ServletOutputStream getOutputStream() throws IOException {
-        return new MyServletOutputStream(bytes); // 将数据写到 byte 中
-    }
-
-    /**
-     * 重写父类的 getWriter() 方法，将响应数据缓存在 PrintWriter 中
-     */
-    @Override
     public PrintWriter getWriter() throws IOException {
+        return cachedWriter;
+    }
+
+    public String getResult() {
+        byte[] bytes = bufferedWriter.toString().getBytes();
         try {
-            pwrite = new PrintWriter(new OutputStreamWriter(bytes, "utf-8"));
-        } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
-        }
-        return pwrite;
-    }
-
-    /**
-     * 获取缓存在 PrintWriter 中的响应数据
-     *
-     * @return
-     */
-    public byte[] getBytes() {
-        if (null != pwrite) {
-            pwrite.close();
-            return bytes.toByteArray();
-        }
-
-        if (null != bytes) {
-            try {
-                bytes.flush();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-        return bytes.toByteArray();
-    }
-
-    class MyServletOutputStream extends ServletOutputStream {
-        private ByteArrayOutputStream ostream;
-
-        public MyServletOutputStream(ByteArrayOutputStream ostream) {
-            this.ostream = ostream;
-        }
-
-        @Override
-        public void write(int b) throws IOException {
-            ostream.write(b); // 将数据写到 stream　中
-        }
-
-        @Override
-        public boolean isReady() {
-            return false;
-        }
-
-        @Override
-        public void setWriteListener(WriteListener writeListener) {
-
+            return new String(bytes, "UTF-8");
+        } catch (Exception e) {
+            log.error(this.getClass().getName(), "getResult", e);
+            return "";
         }
     }
 }

@@ -2,10 +2,10 @@
 PO类（也就是数据库表对应的实体类）的统一接口，所有的PO类都应该实现该接口。
 
 我们的实体类目录会分的相对详细些：
-    po（persistant object 持久对象、
-    qo（query object 查询对象、
-    vo（view object 值对象、
-    bo（business object 业务对象）。
+    PO（persistant object 持久对象、
+    QO（query object 查询对象、
+    VO（view object 值对象、
+    BO（business object 业务对象）。
 
 从该类中可以看出如果你是PO类需要至少三个参数，
     id：主键、

@@ -9,6 +9,7 @@ import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.PrintWriter;
 
 /**
  * @ClassName:AccessLogFilter
@@ -43,14 +44,13 @@ public class AccessLogFilter implements Filter {
         } else {
             filterChain.doFilter(requestBodyReaderWrapper, response);
         }
-        byte[] bytes = responseBodyReaderWrapper.getBytes();
-        String xml = new String(bytes, "UTF-8");
+        String content = responseBodyReaderWrapper.getResult();
         String queryString = req.getQueryString();
         if (null == queryString) {
             log.info("\n请求路径：\n{}\n请求报文：\n{} \n", req.getRequestURL(), reqStr);
         } else {
             log.info("\n请求路径：\n{}\n请求体：\n{} \n", req.getRequestURL() + "?" + queryString, reqStr);
         }
-        log.info("响应报文：\n{} \n", xml);
+        log.info("\n响应报文：\n{} \n", content);
     }
 }

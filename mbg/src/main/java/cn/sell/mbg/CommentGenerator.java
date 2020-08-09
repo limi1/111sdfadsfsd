@@ -115,7 +115,7 @@ public class CommentGenerator extends DefaultCommentGenerator {
             compilationUnit.addImportedType(new FullyQualifiedJavaType(API_MODEL_PROPERTY_FULL_CLASS_NAME));
             compilationUnit.addImportedType(new FullyQualifiedJavaType(API_MODEL_PROPERTY_GENERATEDVALUE));
             compilationUnit.addImportedType(new FullyQualifiedJavaType(API_MODEL_PROPERTY_ID));
-            compilationUnit.addImportedType(new FullyQualifiedJavaType("cn.xyg.comm.model.po.BasePO"));
+            compilationUnit.addImportedType(new FullyQualifiedJavaType("cn.sell.comm.model.po.BasePO"));
         }
     }
 

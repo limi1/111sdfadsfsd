@@ -5,6 +5,7 @@ import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.dict.SysDict;
 import cn.sell.mbg.dict.service.SysDictService;
+import com.alibaba.fastjson.JSON;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
@@ -77,6 +78,8 @@ public class DictController {
                                 @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(sysDict);
+        PageVO<SysDict> sysDictPageVO = sysDictServiceImpl.selectPage(pageQO);
+//        log.info(JSON.parse(sysDictPageVO.getList().get(0)));
         return sysDictServiceImpl.selectPage(pageQO);
     }
 

@@ -5,12 +5,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
+import tk.mybatis.spring.annotation.MapperScan;
 
+@EnableFeignClients //集成Feign
 @SpringBootApplication
-@EnableTransactionManagement // 启注解事务管理
-//@MapperScan("com.mybatis.hkt.mapper")
-//@EntityScan("com.mybatis.hkt.dto")
+@EnableTransactionManagement
+@MapperScan(basePackages = "cn.sell.mbg.*.mapper.*")
 public class App {
 
     private static final Logger logger = LoggerFactory.getLogger(App.class);

@@ -1,14 +1,15 @@
 # Sell
 
 单体商户类的电商系统
-包含：web、h5、android、ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
+
+包含：web、h5、Android、Ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
 
 # 项目地址
 
 - 移动端：[www.baidu.com](www.baidu.com)
 - web端：[www.baidu.com](www.baidu.com)
 - 服务端：[https://gitee.com/limihome/sell-service-java](https://gitee.com/limihome/sell-service-java)
-- 后台管理：[https://gitee.com/limihome/sell-admin-web](https://gitee.com/limihome/sell-admin-web)
+- 后台管理：[https://gitee.com/limihome/sell-admin-web(https://gitee.com/limihome/sell-admin-web)
 
 # 技术选型
 
@@ -20,6 +21,7 @@
 |   apidoc   |    接口文档    |           https://apidocjs.com/            |
 |  xxl-job   |    定时任务    |      https://www.xuxueli.com/xxl-job/      |
 |   WxJava   |  微信开发sdk   | https://gitee.com/binary/weixin-java-tools |
+|   lombok   | 没有项目会报错 |         https://projectlombok.org/         |
 
 # 项目结构
 
@@ -37,15 +39,15 @@ sell-service-java
 ├── comm
 	├── result -- 统一返回报文格式封装
 	├── base 
-		MySqlCrudServiceImpl -- 通用服务基类封装
+		MySqlCrudServiceImpl -- 通用服务基类封装，
 		├── mapper -- tk.mybatis接口
 		├── service -- 通用服务接口
 
-├── mbg -- 业务层
+├── mbg
 	├── mapper -- *dao mybatis
 	├── mapper -- *mapper tk.mybatis
 	├── service -- 业务层
 
 ├── dataSource -- 数据库
-├── xxl-job-admin -- 定时任务调度器
+├── xxl-job-admin -- 定时任务 可直接启动
 ```

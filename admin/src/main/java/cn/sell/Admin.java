@@ -9,7 +9,7 @@ import tk.mybatis.spring.annotation.MapperScan;
 
 @SpringBootApplication
 @EnableTransactionManagement
-@MapperScan(basePackages = "cn.xyg.mbg.*.mapper.*")
+@MapperScan(basePackages = "cn.sell.mbg.*.mapper.*")
 public class Admin {
     public static void main(String[] args) {
         SpringApplication.run(Admin.class, args);

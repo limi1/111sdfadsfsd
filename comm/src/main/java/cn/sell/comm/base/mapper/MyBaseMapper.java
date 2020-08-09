@@ -7,8 +7,6 @@ package cn.sell.comm.base.mapper;
  * @Auctior: limi
  * @Date: 2019/7/30 17:42
  **/
-//@Mapper
-//@Repository
 public interface MyBaseMapper<T>
         extends
         InsertMapper<T>,
