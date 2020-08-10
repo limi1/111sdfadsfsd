@@ -1,5 +1,7 @@
 package cn.sell.filter;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.extern.log4j.Log4j2;
 
 import javax.servlet.ServletOutputStream;
@@ -17,27 +19,61 @@ import java.io.*;
  **/
 @Log4j2
 public class ResponseBodyReaderWrapper extends HttpServletResponseWrapper {
-    private PrintWriter cachedWriter;
-    private CharArrayWriter bufferedWriter;
+    private ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+    private HttpServletResponse response;
 
-    public ResponseBodyReaderWrapper(HttpServletResponse response) throws IOException {
+    public ResponseBodyReaderWrapper(HttpServletResponse response) {
         super(response);
-        bufferedWriter = new CharArrayWriter();
-        cachedWriter = new PrintWriter(bufferedWriter);
+        this.response = response;
     }
 
+    public String getBody() throws UnsupportedEncodingException {
+        return new String(byteArrayOutputStream.toByteArray(), "UTF-8");
+    }
+
+    @Override
+    public ServletOutputStream getOutputStream() {
+        return new ServletOutputStreamWrapper(this.byteArrayOutputStream, this.response);
+    }
+
+    @Override
     public PrintWriter getWriter() throws IOException {
-        return cachedWriter;
+        return new PrintWriter(new OutputStreamWriter(this.byteArrayOutputStream, this.response.getCharacterEncoding()));
     }
 
-    public String getResult() {
-        byte[] bytes = bufferedWriter.toString().getBytes();
-        try {
-            return new String(bytes, "UTF-8");
-        } catch (Exception e) {
-            log.error(this.getClass().getName(), "getResult", e);
-            return "";
+
+    @Data
+    @AllArgsConstructor
+    private static class ServletOutputStreamWrapper extends ServletOutputStream {
+
+        private ByteArrayOutputStream outputStream;
+        private HttpServletResponse response;
+
+        @Override
+        public boolean isReady() {
+            return true;
+        }
+
+        @Override
+        public void setWriteListener(WriteListener listener) {
+
+        }
+
+        @Override
+        public void write(int b) throws IOException {
+            this.outputStream.write(b);
+        }
+
+        @Override
+        public void flush() throws IOException {
+            if (!this.response.isCommitted()) {
+                byte[] body = this.outputStream.toByteArray();
+                ServletOutputStream outputStream = this.response.getOutputStream();
+                outputStream.write(body);
+                outputStream.flush();
+            }
         }
     }
+
 }
 

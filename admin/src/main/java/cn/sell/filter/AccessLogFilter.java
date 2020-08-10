@@ -42,9 +42,9 @@ public class AccessLogFilter implements Filter {
         if (requestBodyReaderWrapper == null) {
             filterChain.doFilter(request, response);
         } else {
-            filterChain.doFilter(requestBodyReaderWrapper, response);
+            filterChain.doFilter(requestBodyReaderWrapper, responseBodyReaderWrapper);
         }
-        String content = responseBodyReaderWrapper.getResult();
+        String content = responseBodyReaderWrapper.getBody();
         String queryString = req.getQueryString();
         if (null == queryString) {
             log.info("\n请求路径：\n{}\n请求报文：\n{} \n", req.getRequestURL(), reqStr);
