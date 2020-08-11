@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.security.Principal;
 import java.util.List;
 import java.util.Map;
@@ -91,22 +92,8 @@ public class AdminController {
 
     @ApiOperation("后台用户登录")
     @PostMapping("/login")
-    public UmsAdmin login(@RequestBody UmsAdmin umsAdmin) throws Exception {
-        PageQO pageQO = new PageQO(1, 1);
-        UmsAdmin admin = new UmsAdmin();
-        admin.setUsername(umsAdmin.getUsername());
-        admin.setPassword(umsAdmin.getPassword());
-        pageQO.setCondition(admin);
-        PageVO<UmsAdmin> umsAdminPageVO = umsAdminServiceImpl.selectPage(pageQO);
-        List<UmsAdmin> list = umsAdminPageVO.getList();
-//        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-//        SecurityContextHolder.getContext().setAuthentication(authentication);
-//        token = jwtTokenUtil.generateToken(userDetails);
-        if (null != list && list.size() == 1) {
-            return list.get(0);
-        } else {
-            throw new DataNotFoundException();
-        }
+    public UmsAdmin login(@RequestBody UmsAdmin umsAdmin, HttpServletRequest request) throws Exception {
+        return umsAdminServiceImpl.login(umsAdmin,request);
     }
 
 

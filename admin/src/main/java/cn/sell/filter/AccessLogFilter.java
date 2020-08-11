@@ -29,11 +29,13 @@ public class AccessLogFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain filterChain) throws IOException, ServletException {
         HttpServletRequest req = ((HttpServletRequest) request);
         HttpServletResponse res = ((HttpServletResponse) response);
+
         // 防止流读取一次后就没有了, 所以需要将流继续写出去
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
         RequestBodyReaderWrapper requestBodyReaderWrapper = new RequestBodyReaderWrapper(httpServletRequest);
         String reqStr = HttpHelper.getReqStr(requestBodyReaderWrapper);
 
+        // 防止流读取一次后就没有了, 所以需要将流继续写出去
         HttpServletResponse httpServletResponse = (HttpServletResponse) response;
         ResponseBodyReaderWrapper responseBodyReaderWrapper = new ResponseBodyReaderWrapper(httpServletResponse); // 包装响应对象 resp 并缓存响应数据
 

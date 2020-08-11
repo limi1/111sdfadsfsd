@@ -3,6 +3,7 @@ package cn.sell.mbg.adminlog;
 import cn.sell.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.persistence.Column;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
@@ -31,6 +32,9 @@ public class UmsAdminLoginLog extends BasePO<Long> {
      * 
      */
     private String address;
+
+    @Column(name = "create_time")
+    private String createTime;
 
     /**
      * 浏览器登录类型
@@ -76,5 +80,15 @@ public class UmsAdminLoginLog extends BasePO<Long> {
 
     public void setUserAgent(String userAgent) {
         this.userAgent = userAgent == null ? null : userAgent.trim();
+    }
+
+    @Override
+    public String getCreateTime() {
+        return createTime;
+    }
+
+    @Override
+    public void setCreateTime(String createTime) {
+        this.createTime = createTime;
     }
 }

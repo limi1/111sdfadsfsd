@@ -2,7 +2,8 @@ package cn.sell.comm.util;
 
 /**
  * @ClasssName: Sequence
- * @description: TODO
+ * @description: TODO:主键生成，并不是我想要的。
+ * https://www.cnblogs.com/coderzl/archive/2017/09/07/7489886.html
  * @Auctior: limi
  * @Date: 2019/8/3016:15
  **/

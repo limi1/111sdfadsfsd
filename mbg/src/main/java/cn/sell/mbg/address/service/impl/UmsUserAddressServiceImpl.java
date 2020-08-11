@@ -10,5 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Log4j2
 @Service
 @Transactional
-public class UmsUserAddressServiceImpl extends MySqlCrudServiceImpl<UmsUserAddress, Long> implements UmsUserAddressService {
+public class UmsUserAddressServiceImpl
+        extends MySqlCrudServiceImpl<UmsUserAddress, Long>
+        implements UmsUserAddressService {
 }
