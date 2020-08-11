@@ -5,6 +5,7 @@ import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.product.PmsProduct;
 import cn.sell.mbg.product.service.PmsProductService;
+import cn.sell.mbg.product.view.PmsProductParam;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
@@ -28,6 +29,10 @@ import org.springframework.web.bind.annotation.*;
 public class ProductController {
     @Autowired
     private PmsProductService productService;
+
+
+
+
 
     /**
      * @api {POST} /rest/product/list list
@@ -150,6 +155,12 @@ public class ProductController {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(product);
         return productService.selectPage(pageQO);
+    }
+
+    @ApiOperation("商品表数据:添加商品")
+    @PostMapping("/create")
+    public PmsProduct create(@RequestBody PmsProductParam pmsProductParam) throws Exception {
+        return productService.create(pmsProductParam);
     }
 
     /**

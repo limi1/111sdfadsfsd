@@ -9,6 +9,7 @@ package cn.sell.mbg.product.view;
  * @Version: 1.0
  **/
 
+import cn.sell.mbg.pFullReduction.PmsProductFullReduction;
 import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.ladder.PmsProductLadder;
 import cn.sell.mbg.product.PmsProduct;
@@ -27,8 +28,8 @@ import java.util.List;
 public class PmsProductParam extends PmsProduct {
     @ApiModelProperty("商品阶梯价格设置")
     private List<PmsProductLadder> productLadderList;
-//    @ApiModelProperty("商品满减价格设置")
-//    private List<PmsProductFullReduction> productFullReductionList;
+    @ApiModelProperty("商品满减价格设置")
+    private List<PmsProductFullReduction> productFullReductionList;
     @ApiModelProperty("商品会员价格设置")
     private List<PmsUserPrice> memberPriceList;
     @ApiModelProperty("商品的sku库存信息")

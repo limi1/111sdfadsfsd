@@ -1,0 +1,71 @@
+package cn.sell.admin.pFullReducetion;
+
+import cn.sell.comm.model.qo.PageQO;
+import cn.sell.comm.model.vo.PageVO;
+import cn.sell.comm.result.annotation.ResponseResult;
+import cn.sell.mbg.pFullReduction.PmsProductFullReduction;
+import cn.sell.mbg.pFullReduction.service.PmsPFullReductionService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.*;
+
+
+@Log4j2
+@RestController
+@ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
+@RequestMapping("/rest/reduction")
+@Api(tags = "ProductFullReductionController", description = "商品减免")
+public class PFullReductionController {
+
+    @Autowired
+    private PmsPFullReductionService pmsPFullReductionService;
+
+    /**
+     *
+     * @param productFullReduction
+     * @return
+     * @throws Exception
+     */
+    @ApiOperation("商品减免管理：新增")
+    @PostMapping("/add")
+    public Long add(@RequestBody PmsProductFullReduction productFullReduction) throws Exception {
+        Assert.notNull(productFullReduction.getId(),"id is not null [ 主键不能为空 ]");
+        Assert.notNull(productFullReduction.getProductId(),"product_id is not null [商品id不能为空]");
+        Assert.notNull(productFullReduction.getFullPrice(),"full_price is not null [商品满足金额不能为空]");
+        Assert.notNull(productFullReduction.getReducePrice(),"reduce_price is not null [商品减免金额不能为空]");
+      return  pmsPFullReductionService.insert(productFullReduction);
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     * @throws Exception
+     */
+    @ApiOperation("商品减免管理：删除")
+    @PostMapping("/delete/{id}")
+    public int delete(@PathVariable("id") Long id) throws Exception {
+        Assert.notNull(id,"id is not null [ 主键不能为空 ]");
+        return  pmsPFullReductionService.deleteByPk(id);
+    }
+    @ApiOperation("商品减免管理：修改")
+    @PostMapping("/update")
+    public int update(@RequestBody PmsProductFullReduction productFullReduction){
+        Assert.notNull(productFullReduction.getId(),"id is not null [ 主键不能为空 ]");
+        return  pmsPFullReductionService.updateByPkSelective(productFullReduction.getId(),productFullReduction);
+    }
+
+
+    @ApiOperation("查询商品减免表数据，支持条件、分页查询，不支持模糊查询")
+    @PostMapping("/list")
+    public PageVO<PmsProductFullReduction> list(@RequestBody PmsProductFullReduction productFullReduction,
+                                                @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
+        PageQO pageQO = new PageQO(pageNum, pageSize);
+        pageQO.setCondition(productFullReduction);
+        return pmsPFullReductionService.selectPage(pageQO);
+    }
+}
