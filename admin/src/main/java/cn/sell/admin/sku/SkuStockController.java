@@ -11,13 +11,15 @@ import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
-  *@Author: Limi
-  *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: TODO: 字典管理
-  *@Date: 2020/3/23 9:39
-  *@Version: 1.0
-  **/
+ * @Author: Limi
+ * @Contact : qq(2393839633),Email(13924223985@163.com)
+ * @Description: TODO: 字典管理
+ * @Date: 2020/3/23 9:39
+ * @Version: 1.0
+ **/
 
 @Log4j2
 @RestController
@@ -83,8 +85,8 @@ public class SkuStockController {
     @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<PmsSkuStock> list(@RequestBody PmsSkuStock skuStock,
-                                @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
-                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
+                                    @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                    @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(skuStock);
         return skuStockServiceImpl.selectPage(pageQO);
@@ -157,6 +159,13 @@ public class SkuStockController {
     @PostMapping("/update")
     public int update(@RequestBody PmsSkuStock skuStock) throws Exception {
 //        Assert.notNull(sysDict.getId(), "id is not null [ 主键不能为空 ]");
-        return skuStockServiceImpl.updateByPkSelective(skuStock.getId(),skuStock);
+        return skuStockServiceImpl.updateByPkSelective(skuStock.getId(), skuStock);
+    }
+
+    @ApiOperation("sku：批量刷新")
+    @PostMapping("/replaceList/{productId}")
+    public int replaceList(@PathVariable("productId") Long id,
+                           @RequestBody List<PmsSkuStock> lists) throws Exception {
+        return skuStockServiceImpl.replaceList(id,lists);
     }
 }
