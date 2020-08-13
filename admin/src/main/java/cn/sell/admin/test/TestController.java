@@ -1,5 +1,7 @@
 package cn.sell.admin.test;
 
+import cn.hutool.poi.excel.ExcelReader;
+import cn.hutool.poi.excel.ExcelUtil;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
 import cn.sell.mbg.test.po.Testa;
@@ -13,6 +15,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
+
 /**
   *@Author: Limi
   *@Contact : qq(2393839633),Email(13924223985@163.com)
@@ -32,9 +38,22 @@ public class TestController {
     private TestService testService;
 
 
-    @RequestMapping("/asdf")
+    @RequestMapping("/excel")
     public void asdf() throws Exception {
-        throw new Exception("报错了");
+        ExcelReader reader = ExcelUtil.getReader("C:\\Users\\13924\\Desktop\\成本.xlsx");
+        List<List<Object>> readAll = reader.read();
+        List<Object> headOne = null;
+        List<Object> headTwo = null;
+        for(int i = 0;i<readAll.size();i++){
+            List<Object> lists = readAll.get(i);
+            log.info(lists.toString());
+            if(i == 0){
+                headOne = lists;
+            }
+            if(i == 1){
+                headTwo = lists;
+            }
+        }
     }
 
     @RequestMapping("/plug")

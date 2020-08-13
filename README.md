@@ -22,6 +22,7 @@
 |  xxl-job   |    定时任务    |      https://www.xuxueli.com/xxl-job/      |
 |   WxJava   |  微信开发sdk   | https://gitee.com/binary/weixin-java-tools |
 |   lombok   | 没有项目会报错 |         https://projectlombok.org/         |
+|   Hutool   |小而全的Java工具类库|       https://www.hutool.cn/docs/#/         |
 
 # 项目结构
 

@@ -154,7 +154,14 @@ public class ProductController {
                                 @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(product);
+        pageQO.setOrderBy("create_time DESC, sort ASC");
         return productService.selectPage(pageQO);
+    }
+
+    @ApiOperation("商品表数据:添加商品")
+    @GetMapping("/get/{id}")
+    public PmsProductParam getProductById(@PathVariable("id") Long id) throws Exception {
+        return productService.getProductById(id);
     }
 
     @ApiOperation("商品表数据:添加商品")

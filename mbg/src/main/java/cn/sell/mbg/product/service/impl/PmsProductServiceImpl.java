@@ -50,7 +50,9 @@ public class PmsProductServiceImpl
 
     @Override
     public PmsProduct create(PmsProductParam productParam) {
-        PmsProduct pmsProduct = this.assemblePmaProduct(productParam);
+        PmsProduct pmsProduct = new PmsProduct();
+        //对象拷贝
+        BeanUtils.copyProperties(productParam, pmsProduct);
         int rowCount = pmsProductMapper.insert(pmsProduct);
 
         List<PmsProductLadder> productLadderList = productParam.getProductLadderList();
@@ -59,10 +61,10 @@ public class PmsProductServiceImpl
         List<PmsProductFullReduction> productFullReductionList = productParam.getProductFullReductionList();
         pmsPFullReductionMapper.insertList(productFullReductionList);
 
-        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeValueList();
+        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeParamsList();
         productAttributeParamsMapper.insertList(productAttributeValueList);
 
-        List<PmsUserPrice> memberPriceList = productParam.getMemberPriceList();
+        List<PmsUserPrice> memberPriceList = productParam.getUserPriceList();
         pmsUserPriceMapper.insertList(memberPriceList);
 
         List<PmsSkuStock> skuStockList = productParam.getSkuStockList();
@@ -74,54 +76,39 @@ public class PmsProductServiceImpl
         return null;
     }
 
-    public PmsProduct assemblePmaProduct(PmsProductParam productParam) {
-        PmsProduct pmsProduct = new PmsProduct();
-        //对象拷贝
-        BeanUtils.copyProperties(productParam, pmsProduct);
-        log.info(pmsProduct.toString());
-//        pmsProduct.setAlbumPics(productParam.getAlbumPics());
-//        pmsProduct.setBrandId(productParam.getBrandId());
-//        pmsProduct.setBrandName(productParam.getBrandName());
-//        pmsProduct.setDeleteStatus(productParam.getDeleteStatus());
-//        pmsProduct.setDescription(productParam.getDescription());
-//        pmsProduct.setDetailDesc(productParam.getDetailDesc());
-//        pmsProduct.setAlbumPics(productParam.getAlbumPics());
-//        pmsProduct.setDetailHtml(productParam.getDetailHtml());
-//        pmsProduct.setDetailTitle(productParam.getDetailTitle());
-//        pmsProduct.setDetailMobileHtml(productParam.getDetailMobileHtml());
-//        pmsProduct.setFeightTemplateId(productParam.getFeightTemplateId());
-//        pmsProduct.setGiftGrowth(productParam.getGiftGrowth());
-//        pmsProduct.setGiftPoint(productParam.getGiftPoint());
-//        pmsProduct.setId(productParam.getId());
-//        pmsProduct.setKeywords(productParam.getKeywords());
-//        pmsProduct.setVersion(productParam.getVersion());
-//        pmsProduct.setUpdateUser(productParam.getUpdateUser());
-//        pmsProduct.setUpdateTime(productParam.getUpdateTime());
-//        pmsProduct.setCreateUser(productParam.getCreateUser());
-//        pmsProduct.setWeight(productParam.getWeight());
-//        pmsProduct.setVerifyStatus(productParam.getVerifyStatus());
-//        pmsProduct.setUsePointLimit(productParam.getUsePointLimit());
-//        pmsProduct.setUnit(productParam.getUnit());
-//        pmsProduct.setSubTitle(productParam.getSubTitle());
-//        pmsProduct.setStock(productParam.getStock());
-//        pmsProduct.setSort(productParam.getSort());
-//        pmsProduct.setServiceIds(productParam.getServiceIds());
-//        pmsProduct.setRecommandStatus(productParam.getRecommandStatus());
-//        pmsProduct.setPublishStatus(productParam.getPublishStatus());
-//        pmsProduct.setPromotionType(productParam.getPromotionType());
-//        pmsProduct.setPromotionStartTime(productParam.getPromotionStartTime());
-//        pmsProduct.setPromotionPerLimit(productParam.getPromotionPerLimit());
-//        pmsProduct.setPromotionEndTime(productParam.getPromotionEndTime());
-//        pmsProduct.setProductSn(productParam.getProductSn());
-//        pmsProduct.setProductCategoryName(productParam.getProductCategoryName());
-//        pmsProduct.setProductCategoryId(productParam.getProductCategoryId());
-//        pmsProduct.setProductAttributeCategoryId(productParam.getProductAttributeCategoryId());
-//        pmsProduct.setPrice(productParam.getPrice());
-//        pmsProduct.setOriginalPrice(productParam.getOriginalPrice());
-//        pmsProduct.setPromotionPrice(productParam.getPromotionPrice());
-//        pmsProduct.setPreviewStatus(productParam.getPreviewStatus());
-//        pmsProduct.setPic(pmsProduct.getPic());
-        return pmsProduct;
-    }
+    @Override
+    public PmsProductParam getProductById(Long id) {
+        PmsProductParam pmsProductParam = new PmsProductParam();
 
+        PmsProduct pmsProduct = pmsProductMapper.selectByPrimaryKey(id);
+        //对象拷贝
+        BeanUtils.copyProperties(pmsProduct, pmsProductParam);
+
+        PmsProductLadder productLadder = new PmsProductLadder();
+        productLadder.setProductId(id);
+        List<PmsProductLadder> ladders = pmsProductLadderMapper.select(productLadder);
+        pmsProductParam.setProductLadderList(ladders);
+
+        PmsProductFullReduction pmsProductFullReduction = new PmsProductFullReduction();
+        pmsProductFullReduction.setProductId(id);
+        List<PmsProductFullReduction> pmsProductFullReductions = pmsPFullReductionMapper.select(pmsProductFullReduction);
+        pmsProductParam.setProductFullReductionList(pmsProductFullReductions);
+
+        ProductAttributeParams productAttributeParams = new ProductAttributeParams();
+        productAttributeParams.setProductId(id);
+        List<ProductAttributeParams> select = productAttributeParamsMapper.select(productAttributeParams);
+        pmsProductParam.setProductAttributeParamsList(select);
+
+        PmsUserPrice pmsUserPrice = new PmsUserPrice();
+        pmsUserPrice.setProductId(id);
+        List<PmsUserPrice> pmsUserPrices = pmsUserPriceMapper.select(pmsUserPrice);
+        pmsProductParam.setUserPriceList(pmsUserPrices);
+
+        PmsSkuStock pmsSkuStock = new PmsSkuStock();
+        pmsSkuStock.setProductId(id);
+        List<PmsSkuStock> pmsSkuStocks = pmsSkuStockMapper.select(pmsSkuStock);
+        pmsProductParam.setSkuStockList(pmsSkuStocks);
+
+        return pmsProductParam;
+    }
 }

@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
-@Component
 public class Sequence {
     private static final long ONE_STEP = 10;
     private static final Lock LOCK = new ReentrantLock();

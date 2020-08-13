@@ -2,6 +2,7 @@ package cn.sell.mbg.product;
 
 import cn.sell.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import javax.persistence.GeneratedValue;
@@ -261,6 +262,18 @@ public class PmsProduct extends BasePO<Long> {
     @ApiModelProperty(value = "删除状态：0->未删除；1->已删除")
     private Integer deleteStatus;
 
+    @ApiModelProperty(value = "创建时间")
+    private String createTime;
+
+    @Override
+    public String getCreateTime() {
+        return createTime;
+    }
+
+    @Override
+    public void setCreateTime(String createTime) {
+        this.createTime = createTime;
+    }
 
     public Long getId() {
         return id;
