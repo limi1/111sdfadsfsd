@@ -1,4 +1,4 @@
-package cn.sell.mbg.pFullReduction;
+package cn.sell.mbg.reduction;
 
 import cn.sell.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;

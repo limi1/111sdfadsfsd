@@ -17,5 +17,7 @@ public interface PmsProductService extends MyBaseService<PmsProduct, Long> {
      */
     PmsProduct create(PmsProductParam productParam);
 
-    PmsProductParam getProductById(Long id);
+    boolean updateProduct(PmsProductParam productParam);
+
+    boolean deleteProduct(Long id);
 }
