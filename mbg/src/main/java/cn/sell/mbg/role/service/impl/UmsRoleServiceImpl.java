@@ -11,6 +11,4 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class UmsRoleServiceImpl extends MySqlCrudServiceImpl<UmsRole ,Long>implements UmsRoleService {
-    @Autowired
-    private UmsRoleMapper umsRoleMapper;
 }
