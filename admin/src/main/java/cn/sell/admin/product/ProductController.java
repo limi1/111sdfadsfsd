@@ -155,7 +155,7 @@ public class ProductController {
         return productService.selectPage(pageQO);
     }
 
-    @ApiOperation("商品表数据:添加商品")
+    @ApiOperation("商品表数据:获取商品")
     @GetMapping("/get/{id}")
     public PmsProductParam getProductById(@PathVariable("id") Long id) throws Exception {
         return productService.getProductById(id);
@@ -225,12 +225,12 @@ public class ProductController {
      * @apiSuccessExample 响应结果示例
      * 8241
      */
-    @ApiOperation("商品表数据：新增")
-    @PostMapping("/add")
-    public Long add(@RequestBody PmsProduct product) throws Exception {
-        Assert.notNull(product.getName(), "name is not null [ 商品编码不能为空 ]");
-        return productService.insert(product);
-    }
+//    @ApiOperation("商品表数据：新增")
+//    @PostMapping("/add")
+//    public Long add(@RequestBody PmsProduct product) throws Exception {
+//        Assert.notNull(product.getName(), "name is not null [ 商品编码不能为空 ]");
+//        return productService.insert(product);
+//    }
 
 
 
@@ -293,22 +293,22 @@ public class ProductController {
      * 6617
      */
     @ApiOperation("商品表数据：修改")
-    @PostMapping("/update")
-    public boolean update(@RequestBody PmsProductParam pmsProductParam) throws Exception {
-        Assert.notNull(pmsProductParam.getId(), "id is not null [ 主键不能为空 ]");
+    @PostMapping("/update/{id}")
+    public boolean update(@PathVariable("id") Long id,@RequestBody PmsProductParam pmsProductParam) {
+        Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         return productService.updateProduct(pmsProductParam);
     }
 
     @ApiOperation("商品表数据：根据商品id删除商品")
     @PostMapping("/delete/{id}")
-    public boolean delete(@PathVariable("id") Long id) throws Exception {
+    public boolean delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         return productService.deleteProduct(id);
     }
 
     @ApiOperation("商品表数据：逻辑删除")
-    @PostMapping("/delete/{id}")
-    public int delete(@PathVariable("id") Long id,Integer deleteStatus) throws Exception {
+    @PostMapping("/deleteStatus")
+    public int deleteStatus(Long id,Integer deleteStatus)  {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         PmsProduct pmsProduct = new PmsProduct();
         pmsProduct.setId(id);
