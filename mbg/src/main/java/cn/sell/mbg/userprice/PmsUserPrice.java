@@ -1,4 +1,4 @@
-package cn.sell.mbg.userPrice;
+package cn.sell.mbg.userprice;
 
 import cn.sell.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
@@ -15,12 +15,12 @@ public class PmsUserPrice extends BasePO<Long> {
     private Long id;
 
     /**
-     * 产品编号
+     * 
      */
     private Long productId;
 
     /**
-     * 用户登录编号
+     * 
      */
     private Long userLevelId;
 

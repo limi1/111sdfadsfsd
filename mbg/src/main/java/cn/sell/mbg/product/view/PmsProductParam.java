@@ -9,12 +9,12 @@ package cn.sell.mbg.product.view;
  * @Version: 1.0
  **/
 
-import cn.sell.mbg.pFullReduction.PmsProductFullReduction;
+import cn.sell.mbg.reduction.PmsProductFullReduction;
 import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.ladder.PmsProductLadder;
 import cn.sell.mbg.product.PmsProduct;
 import cn.sell.mbg.sku.PmsSkuStock;
-import cn.sell.mbg.userPrice.PmsUserPrice;
+import cn.sell.mbg.userprice.PmsUserPrice;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 

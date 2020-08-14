@@ -14,12 +14,12 @@ import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 /**
-  *@Author: Limi
-  *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: TODO: 商品管理
-  *@Date: 2020/3/23 9:39
-  *@Version: 1.0
-  **/
+ * @Author: Limi
+ * @Contact : qq(2393839633),Email(13924223985@163.com)
+ * @Description: TODO: 商品管理
+ * @Date: 2020/3/23 9:39
+ * @Version: 1.0
+ **/
 
 @Log4j2
 @RestController
@@ -29,10 +29,6 @@ import org.springframework.web.bind.annotation.*;
 public class ProductController {
     @Autowired
     private PmsProductService productService;
-
-
-
-
 
     /**
      * @api {POST} /rest/product/list list
@@ -150,15 +146,16 @@ public class ProductController {
     @ApiOperation("查询商品表数据，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<PmsProduct> list(@RequestBody PmsProduct product,
-                                @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
-                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
+                                   @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                   @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
+        product.getDeleteStatus();
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(product);
         pageQO.setOrderBy("create_time DESC, sort ASC");
         return productService.selectPage(pageQO);
     }
 
-    @ApiOperation("商品表数据:添加商品")
+    @ApiOperation("商品表数据:获取商品")
     @GetMapping("/get/{id}")
     public PmsProductParam getProductById(@PathVariable("id") Long id) throws Exception {
         return productService.getProductById(id);
@@ -228,12 +225,14 @@ public class ProductController {
      * @apiSuccessExample 响应结果示例
      * 8241
      */
-    @ApiOperation("商品表数据：新增")
-    @PostMapping("/add")
-    public Long add(@RequestBody PmsProduct product) throws Exception {
-        Assert.notNull(product.getName(), "name is not null [ 商品编码不能为空 ]");
-        return productService.insert(product);
-    }
+//    @ApiOperation("商品表数据：新增")
+//    @PostMapping("/add")
+//    public Long add(@RequestBody PmsProduct product) throws Exception {
+//        Assert.notNull(product.getName(), "name is not null [ 商品编码不能为空 ]");
+//        return productService.insert(product);
+//    }
+
+
 
     /**
      * @api {POST} /rest/product/update 修改
@@ -294,9 +293,27 @@ public class ProductController {
      * 6617
      */
     @ApiOperation("商品表数据：修改")
-    @PostMapping("/update")
-    public int update(@RequestBody PmsProduct product) throws Exception {
-        Assert.notNull(product.getId(), "id is not null [ 主键不能为空 ]");
-        return productService.updateByPkSelective(product.getId(),product);
+    @PostMapping("/update/{id}")
+    public boolean update(@PathVariable("id") Long id,@RequestBody PmsProductParam pmsProductParam) {
+        Assert.notNull(id, "id is not null [ 主键不能为空 ]");
+        return productService.updateProduct(pmsProductParam);
     }
+
+    @ApiOperation("商品表数据：根据商品id删除商品")
+    @PostMapping("/delete/{id}")
+    public boolean delete(@PathVariable("id") Long id) {
+        Assert.notNull(id, "id is not null [ 主键不能为空 ]");
+        return productService.deleteProduct(id);
+    }
+
+    @ApiOperation("商品表数据：逻辑删除")
+    @PostMapping("/deleteStatus")
+    public int deleteStatus(Long id,Integer deleteStatus)  {
+        Assert.notNull(id, "id is not null [ 主键不能为空 ]");
+        PmsProduct pmsProduct = new PmsProduct();
+        pmsProduct.setId(id);
+        pmsProduct.setDeleteStatus(deleteStatus);
+        return productService.updateByPkSelective(id,pmsProduct);
+    }
+
 }

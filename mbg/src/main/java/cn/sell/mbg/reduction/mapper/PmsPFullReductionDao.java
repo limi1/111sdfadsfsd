@@ -1,4 +1,4 @@
-package cn.sell.mbg.pFullReduction.mapper;
+package cn.sell.mbg.reduction.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
 

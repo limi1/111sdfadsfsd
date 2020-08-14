@@ -17,4 +17,6 @@ public interface PmsProductLadderDao {
     int updateByPrimaryKeySelective(PmsProductLadder record);
 
     int updateByPrimaryKey(PmsProductLadder record);
+
+
 }
