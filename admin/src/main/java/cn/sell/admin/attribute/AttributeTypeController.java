@@ -106,7 +106,6 @@ public class AttributeTypeController {
     @PostMapping("/list/tree")
     public List<ProductAttributeType> listToTree() {
         List<ProductAttributeType> productAttributeCategories = attributeTypeServiceImpl.selectAll();
-        Stream<ProductAttributeType> stream = productAttributeCategories.stream();
         return productAttributeCategories;
     }
 

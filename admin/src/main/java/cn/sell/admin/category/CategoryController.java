@@ -102,6 +102,12 @@ public class CategoryController {
         return productCategoryServiceImpl.toTree();
     }
 
+    @ApiOperation("")
+    @GetMapping("/get/{categoryId}")
+    public PmsProductCategory getCategoryById(@PathVariable Long categoryId) throws Exception {
+        return productCategoryServiceImpl.selectByPk(categoryId);
+    }
+
     /**
      * @api {POST} /rest/category/add 新增
      * @apiVersion 1.0.0
@@ -134,7 +140,7 @@ public class CategoryController {
     @PostMapping("/add")
     public Long add(@RequestBody PmsProductCategory productCategory) throws Exception {
         Assert.notNull(productCategory.getName(), "name is not null [ 分类名称不能为空 ]");
-        return productCategoryServiceImpl.insert(productCategory);
+        return productCategoryServiceImpl.create(productCategory);
     }
 
     /**

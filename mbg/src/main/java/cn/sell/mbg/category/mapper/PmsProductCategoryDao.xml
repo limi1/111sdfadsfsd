@@ -14,11 +14,14 @@
         <result column="icon" property="icon" jdbcType="VARCHAR"/>
         <result column="keywords" property="keywords" jdbcType="VARCHAR"/>
     </resultMap>
-    <resultMap id="listWithChildrenMap" type="cn.sell.mbg.category.model.PmsProductCategoryWithChildrenItem"
+    <resultMap id="listWithChildrenMap"
+               type="cn.sell.mbg.category.model.PmsProductCategoryWithChildrenItem"
                extends="cn.sell.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap">
-        <collection property="children" resultMap="cn.sell.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap"
+        <collection property="children"
+                    resultMap="cn.sell.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap"
                     columnPrefix="child_"></collection>
     </resultMap>
+
     <select id="listWithChildren" resultMap="listWithChildrenMap">
         select
             c1.id,

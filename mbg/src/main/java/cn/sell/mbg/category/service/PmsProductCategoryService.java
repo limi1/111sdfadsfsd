@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface PmsProductCategoryService extends MyBaseService<PmsProductCategory,Long> {
     List<PmsProductCategory> toTree();
+
+    Long create(PmsProductCategory productCategory);
 }

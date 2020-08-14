@@ -5,5 +5,5 @@ import cn.sell.mbg.setting.OmsOrderSetting;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface OmsOrderSettingMapper  extends MyBaseMapper<OmsOrderSetting> {
+public interface OmsOrderSettingMapper extends MyBaseMapper<OmsOrderSetting> {
 }

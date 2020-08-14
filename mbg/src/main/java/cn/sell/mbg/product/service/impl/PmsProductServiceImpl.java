@@ -1,5 +1,6 @@
 package cn.sell.mbg.product.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.sell.comm.base.MySqlCrudServiceImpl;
 import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.attribute.mapper.ProductAttributeParamsMapper;
@@ -56,19 +57,29 @@ public class PmsProductServiceImpl
         int rowCount = pmsProductMapper.insert(pmsProduct);
 
         List<PmsProductLadder> productLadderList = productParam.getProductLadderList();
-        pmsProductLadderMapper.insertList(productLadderList);
+        if (!CollUtil.isEmpty(productLadderList)) {
+            pmsProductLadderMapper.insertList(productLadderList);
+        }
 
         List<PmsProductFullReduction> productFullReductionList = productParam.getProductFullReductionList();
-        pmsPFullReductionMapper.insertList(productFullReductionList);
+        if (!CollUtil.isEmpty(productFullReductionList)) {
+            pmsPFullReductionMapper.insertList(productFullReductionList);
+        }
 
         List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeParamsList();
-        productAttributeParamsMapper.insertList(productAttributeValueList);
+        if (!CollUtil.isEmpty(productAttributeValueList)) {
+            productAttributeParamsMapper.insertList(productAttributeValueList);
+        }
 
         List<PmsUserPrice> memberPriceList = productParam.getUserPriceList();
-        pmsUserPriceMapper.insertList(memberPriceList);
+        if (!CollUtil.isEmpty(memberPriceList)) {
+            pmsUserPriceMapper.insertList(memberPriceList);
+        }
 
         List<PmsSkuStock> skuStockList = productParam.getSkuStockList();
-        pmsSkuStockMapper.insertList(skuStockList);
+        if (!CollUtil.isEmpty(skuStockList)) {
+            pmsSkuStockMapper.insertList(skuStockList);
+        }
 
         if (rowCount > 0) {
             return pmsProduct;

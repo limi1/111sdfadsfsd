@@ -127,7 +127,7 @@ public class AttributeSpecController {
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeSpec attributeSpec) throws Exception {
         Assert.notNull(attributeSpec.getName(), "name is not null [ 名称不能为空 ]");
-        return attributeSpecServiceImpl.insert(attributeSpec);
+        return attributeSpecServiceImpl.create(attributeSpec);
     }
 
 

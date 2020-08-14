@@ -1,7 +1,5 @@
 package cn.sell.admin.setting;
 
-import cn.sell.comm.model.qo.PageQO;
-import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.setting.OmsOrderSetting;
 import cn.sell.mbg.setting.service.OmsOrderSettingService;
@@ -30,12 +28,14 @@ public class SettingController {
     private OmsOrderSettingService settingServiceImpl;
 
     @ApiOperation("等级管理：查询")
-    @PostMapping("/list")
-    public PageVO<OmsOrderSetting> list(@RequestBody OmsOrderSetting orderSetting,
-                                     @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
-                                     @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
-        PageQO pageQO = new PageQO(pageNum, pageSize);
-        pageQO.setCondition(orderSetting);
-        return settingServiceImpl.selectPage(pageQO);
+    @GetMapping("/get/{id}")
+    public OmsOrderSetting list(@PathVariable("id") Long Id) {
+        return settingServiceImpl.selectByPk(Id);
+    }
+
+    @ApiOperation("等级管理：查询")
+    @PostMapping("/update")
+    public int list(@RequestBody OmsOrderSetting orderSetting) {
+        return settingServiceImpl.updateByPkSelective(orderSetting.getId(),orderSetting);
     }
 }

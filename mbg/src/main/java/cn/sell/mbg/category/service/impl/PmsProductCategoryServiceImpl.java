@@ -32,4 +32,14 @@ public class PmsProductCategoryServiceImpl
         return pmsProductCategoryDao.listWithChildren();
     }
 
+    @Override
+    public Long create(PmsProductCategory productCategory) {
+        if (0 == productCategory.getParentId()) {
+            productCategory.setLevel(0);
+        } else {
+            productCategory.setLevel(1);
+        }
+        return super.insert(productCategory);
+    }
+
 }
