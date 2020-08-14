@@ -1,0 +1,55 @@
+package cn.sell.admin.role;
+
+import cn.sell.comm.model.qo.PageQO;
+import cn.sell.comm.model.vo.PageVO;
+import cn.sell.mbg.role.UmsRole;
+import cn.sell.mbg.role.service.UmsRoleService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.*;
+
+@Log4j2
+@RestController
+@RequestMapping("/rest/role")
+@Api(tags = "RoleController", description = "用户角色")
+public class RoleController {
+
+    @Autowired
+    private UmsRoleService umsRoleService;
+
+    @ApiOperation("查询角色信息，支持条件、分页查询，不支持模糊查询")
+    @RequestMapping("/list")
+    public PageVO<UmsRole> list(@RequestBody UmsRole umsRole,
+                                @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
+        PageQO pageQO = new PageQO(pageNum, pageSize);
+        pageQO.setCondition(umsRole);
+        return umsRoleService.selectPage(pageQO);
+    }
+
+    @ApiOperation("添加角色")
+    @RequestMapping("/create")
+    public Long create(@RequestBody UmsRole umsRole) throws Exception {
+        Assert.notNull(umsRole.getName(), "name is not null [ 角色名称不能为空 ]");
+        Assert.notNull(umsRole.getDescription(), "description is not null [ 角色描述不能为空 ]");
+        Assert.notNull(umsRole.getStatus(), "status is note null [ 角色状态不能为空 ]");
+        return umsRoleService.insert(umsRole);
+    }
+
+    @ApiOperation("删除角色")
+    @RequestMapping("/delete/{id}")
+    public int delete(@PathVariable("id") Long usmId) throws Exception {
+        Assert.notNull(usmId, "id is not null [ 角色id不能为空 ]");
+        return umsRoleService.deleteByPk(usmId);
+    }
+
+    @ApiOperation("修改角色")
+    @RequestMapping("/update/{id}")
+    public int update(@RequestBody UmsRole umsRole,@PathVariable("id") Long usmId) throws Exception {
+        Assert.notNull(usmId, "id is not null [ 角色id不能为空 ]");
+        return umsRoleService.updateByPkSelective(usmId,umsRole);
+    }
+}
