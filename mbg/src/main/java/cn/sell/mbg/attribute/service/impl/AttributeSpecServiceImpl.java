@@ -23,7 +23,6 @@ public class AttributeSpecServiceImpl extends MySqlCrudServiceImpl<ProductAttrib
         Long insert = super.insert(attributeSpec);
         ProductAttributeType productAttributeType = attributeTypeServiceImpl.selectByPk(attributeSpec.getProductAttributeCategoryId());
         if (null != productAttributeType) {
-//            属性的类型；0->规格；1->参数
             if (0 == attributeSpec.getType()) {
                 productAttributeType.setAttributeCount(productAttributeType.getAttributeCount() + 1);
             } else {

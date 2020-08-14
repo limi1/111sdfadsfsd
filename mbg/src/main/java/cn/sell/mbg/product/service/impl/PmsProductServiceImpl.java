@@ -6,16 +6,16 @@ import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.attribute.mapper.ProductAttributeParamsMapper;
 import cn.sell.mbg.ladder.PmsProductLadder;
 import cn.sell.mbg.ladder.mapper.PmsProductLadderMapper;
-import cn.sell.mbg.pFullReduction.PmsProductFullReduction;
-import cn.sell.mbg.pFullReduction.mapper.PmsPFullReductionMapper;
 import cn.sell.mbg.product.PmsProduct;
 import cn.sell.mbg.product.mapper.PmsProductMapper;
 import cn.sell.mbg.product.service.PmsProductService;
 import cn.sell.mbg.product.view.PmsProductParam;
+import cn.sell.mbg.reduction.PmsProductFullReduction;
+import cn.sell.mbg.reduction.mapper.PmsProductFullReductionMapper;
 import cn.sell.mbg.sku.PmsSkuStock;
 import cn.sell.mbg.sku.mapper.PmsSkuStockMapper;
-import cn.sell.mbg.userPrice.PmsUserPrice;
-import cn.sell.mbg.userPrice.mapper.PmsUserPriceMapper;
+import cn.sell.mbg.userprice.PmsUserPrice;
+import cn.sell.mbg.userprice.mapper.PmsUserPriceMapper;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +38,7 @@ public class PmsProductServiceImpl
     private PmsProductMapper pmsProductMapper;
 
     @Autowired
-    private PmsPFullReductionMapper pmsPFullReductionMapper;
+    private PmsProductFullReductionMapper pmsProductFullReductionMapper;
 
     @Autowired
     private ProductAttributeParamsMapper productAttributeParamsMapper;
@@ -63,7 +63,7 @@ public class PmsProductServiceImpl
 
         List<PmsProductFullReduction> productFullReductionList = productParam.getProductFullReductionList();
         if (!CollUtil.isEmpty(productFullReductionList)) {
-            pmsPFullReductionMapper.insertList(productFullReductionList);
+            pmsProductFullReductionMapper.insertList(productFullReductionList);
         }
 
         List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeParamsList();
@@ -71,9 +71,9 @@ public class PmsProductServiceImpl
             productAttributeParamsMapper.insertList(productAttributeValueList);
         }
 
-        List<PmsUserPrice> memberPriceList = productParam.getUserPriceList();
-        if (!CollUtil.isEmpty(memberPriceList)) {
-            pmsUserPriceMapper.insertList(memberPriceList);
+        List<PmsUserPrice> userPriceList = productParam.getUserPriceList();
+        if (!CollUtil.isEmpty(userPriceList)) {
+            pmsUserPriceMapper.insertList(userPriceList);
         }
 
         List<PmsSkuStock> skuStockList = productParam.getSkuStockList();
@@ -102,7 +102,7 @@ public class PmsProductServiceImpl
 
         PmsProductFullReduction pmsProductFullReduction = new PmsProductFullReduction();
         pmsProductFullReduction.setProductId(id);
-        List<PmsProductFullReduction> pmsProductFullReductions = pmsPFullReductionMapper.select(pmsProductFullReduction);
+        List<PmsProductFullReduction> pmsProductFullReductions = pmsProductFullReductionMapper.select(pmsProductFullReduction);
         pmsProductParam.setProductFullReductionList(pmsProductFullReductions);
 
         ProductAttributeParams productAttributeParams = new ProductAttributeParams();
@@ -121,5 +121,74 @@ public class PmsProductServiceImpl
         pmsProductParam.setSkuStockList(pmsSkuStocks);
 
         return pmsProductParam;
+    }
+
+    @Override
+    public boolean updateProduct(PmsProductParam productParam) {
+        PmsProduct pmsProduct = new PmsProduct();
+        //对象拷贝
+        BeanUtils.copyProperties(productParam, pmsProduct);
+        int rowCount = pmsProductMapper.updateByPrimaryKeySelective(pmsProduct);
+
+        List<PmsProductLadder> productLadderList = productParam.getProductLadderList();
+        for (PmsProductLadder pmsProductLadder : productLadderList) {
+            rowCount = rowCount + pmsProductLadderMapper.updateByPrimaryKeySelective(pmsProductLadder);
+        }
+
+        List<PmsProductFullReduction> productFullReductionList = productParam.getProductFullReductionList();
+        for (PmsProductFullReduction pmsProductFullReduction : productFullReductionList) {
+            rowCount = rowCount + pmsProductFullReductionMapper.updateByPrimaryKeySelective(pmsProductFullReduction);
+        }
+
+        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeParamsList();
+        for (ProductAttributeParams attributeParams : productAttributeValueList) {
+            rowCount = rowCount + productAttributeParamsMapper.updateByPrimaryKeySelective(attributeParams);
+        }
+
+        List<PmsUserPrice> memberPriceList = productParam.getUserPriceList();
+        for (PmsUserPrice pmsUserPrice : memberPriceList) {
+            rowCount = rowCount + pmsUserPriceMapper.updateByPrimaryKeySelective(pmsUserPrice);
+
+        }
+
+        List<PmsSkuStock> skuStockList = productParam.getSkuStockList();
+        for (PmsSkuStock pmsSkuStock : skuStockList) {
+            rowCount = rowCount + pmsSkuStockMapper.updateByPrimaryKeySelective(pmsSkuStock);
+
+        }
+
+        if (rowCount > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean deleteProduct(Long id) {
+
+        PmsProduct pmsProduct = pmsProductMapper.selectByPrimaryKey(id);
+        pmsProductMapper.deleteByPrimaryKey(pmsProduct.getId());
+
+        PmsProductLadder productLadder = new PmsProductLadder();
+        productLadder.setProductId(id);
+        pmsProductLadderMapper.delete(productLadder);
+
+        PmsProductFullReduction pmsProductFullReduction = new PmsProductFullReduction();
+        pmsProductFullReduction.setProductId(id);
+        pmsProductFullReductionMapper.delete(pmsProductFullReduction);
+
+        ProductAttributeParams productAttributeParams = new ProductAttributeParams();
+        productAttributeParams.setProductId(id);
+        productAttributeParamsMapper.delete(productAttributeParams);
+
+        PmsUserPrice pmsUserPrice = new PmsUserPrice();
+        pmsUserPrice.setProductId(id);
+        pmsUserPriceMapper.delete(pmsUserPrice);
+
+        PmsSkuStock pmsSkuStock = new PmsSkuStock();
+        pmsSkuStock.setProductId(id);
+        pmsSkuStockMapper.delete(pmsSkuStock);
+
+        return false;
     }
 }
