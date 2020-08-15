@@ -5,8 +5,6 @@ import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.apply.OrderReturnApply;
 import cn.sell.mbg.apply.service.OrderReturnApplyService;
-import cn.sell.mbg.dict.SysDict;
-import cn.sell.mbg.dict.service.SysDictService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
@@ -42,6 +40,12 @@ public class ApplyController {
         pageQO.setCondition(orderReturnApply);
         pageQO.setOrderBy("create_time desc");
         return returnApplyService.selectPage(pageQO);
+    }
+
+    @ApiOperation("字典表数据：修改")
+    @GetMapping("/get/{id}")
+    public OrderReturnApply add(@PathVariable("id") Long id) throws Exception {
+        return returnApplyService.selectByPk(id);
     }
 
     @ApiOperation("字典表数据：修改")

@@ -5,6 +5,7 @@ import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.order.OmsOrder;
 import cn.sell.mbg.order.service.OmsOrderService;
+import cn.sell.mbg.order.view.OmsOrderDetail;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.log4j.Log4j2;
@@ -36,5 +37,23 @@ public class OmsOrderController {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(order);
         return orderService.selectPage(pageQO);
+    }
+
+    @ApiOperation("订单管理：查询")
+    @GetMapping("/get/{id}")
+    public OmsOrderDetail getOrderById(@PathVariable("id") Long orderId) {
+        return orderService.getOrderById(orderId);
+    }
+
+    @ApiOperation("订单管理：查询")
+    @PostMapping("/update")
+    public int update(@RequestBody OmsOrder order) {
+        return orderService.updateByPkSelective(order.getId(),order);
+    }
+
+    @ApiOperation("订单管理：查询")
+    @PostMapping("/close")
+    public int close(@RequestBody OmsOrder order) {
+        return orderService.close(order);
     }
 }
