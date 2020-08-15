@@ -1,4 +1,4 @@
-package cn.sell.mbg.userprice;
+package cn.sell.mbg.userPrice;
 
 import cn.sell.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
