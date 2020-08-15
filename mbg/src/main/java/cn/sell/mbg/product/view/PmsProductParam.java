@@ -14,7 +14,7 @@ import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.ladder.PmsProductLadder;
 import cn.sell.mbg.product.PmsProduct;
 import cn.sell.mbg.sku.PmsSkuStock;
-import cn.sell.mbg.userprice.PmsUserPrice;
+import cn.sell.mbg.userPrice.PmsUserPrice;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
