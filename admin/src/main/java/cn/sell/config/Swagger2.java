@@ -8,6 +8,7 @@ package cn.sell.config;
  * @Date: 2020/8/10 16:29
  * @Version: 1.0
  **/
+
 import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
 import com.google.common.collect.Lists;
 import org.springframework.context.annotation.Bean;
@@ -33,79 +34,23 @@ import java.util.List;
 @EnableKnife4j
 public class Swagger2 {
     @Bean
-    public Docket appApi() {
-        ParameterBuilder ticketPar = new ParameterBuilder();
-        List<Parameter> pars = new ArrayList<Parameter>();
-        ticketPar.name("appId").description("家居给享系列分配一个应用ID")
-                .modelRef(new ModelRef("string")).parameterType("header")
-                .required(false).build(); //header中的ticket参数非必填，传空也可以
-        pars.add(ticketPar.build());    //根据每个方法名也知道当前方法在设置什么参数
-
-        return new Docket(DocumentationType.SWAGGER_2).groupName("sell-service-admin").genericModelSubstitutes(ResponseEntity.class)
-                .apiInfo(appApiInfo())
+    public Docket createRestApi() {
+        return new Docket(DocumentationType.SWAGGER_2)
+                .apiInfo(apiInfo())
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("cn.sell.admin.*.controller"))//扫描的包
-                //.apis(RequestHandlerSelectors.withMethodAnnotation(ApiOperation.class))
+                .apis(RequestHandlerSelectors.basePackage("cn.sell.admin"))
                 .paths(PathSelectors.any())
-//                .paths(or(regex("/user/.*")))//过滤
-                .build()
-                .globalOperationParameters(pars);
-    }
-
-    @Bean
-    public Docket prjAppApi() {
-        // 每个接口都共有的参数
-        ParameterBuilder param1 = new ParameterBuilder();
-        param1.name("sign").description("签名").modelRef(new ModelRef("string")).parameterType("query").required(false).build();
-        ParameterBuilder param2 = new ParameterBuilder();
-        param2.name("sessionId").description("sessionId").modelRef(new ModelRef("string")).parameterType("query").required(false).build();
-        ParameterBuilder param3 = new ParameterBuilder();
-        param3.name("userId").description("userId").modelRef(new ModelRef("integer")).parameterType("query").required(false).build();
-        ParameterBuilder param4 = new ParameterBuilder();//参数非必填，传空也可以
-        param4.name("appVersion").description("app版本").modelRef(new ModelRef("string")).parameterType("header").required(false).build();
-
-        List<Parameter> aParameters = Lists.newArrayList();
-        aParameters.add(param1.build());
-        aParameters.add(param2.build());
-        aParameters.add(param3.build());
-        aParameters.add(param4.build());
-
-        return new Docket(DocumentationType.SWAGGER_2).groupName("sell-service-app").genericModelSubstitutes(ResponseEntity.class)
-                .globalOperationParameters(aParameters)
-                .apiInfo(prjAppApiInfo())
-                .select()
-                .apis(RequestHandlerSelectors.basePackage("cn.sell.admin.*.controller"))//扫描的包
-//                .apis(RequestHandlerSelectors.any()) // 对所有api进行监控
-                //.apis(RequestHandlerSelectors.withMethodAnnotation(ApiOperation.class))
-                .paths(PathSelectors.any())
-//                .paths(or(regex("/user/.*")))//过滤
                 .build();
     }
 
-    private ApiInfo appApiInfo() {
+    private ApiInfo apiInfo() {
         return new ApiInfoBuilder()
-                .title("xxx接口文档-APP")
-                .description("该文档主要提供APP 端的接口 \r\n\n"
-                        + "请求服务:http//10.34.4.47:8777/cloud/  （测试服务器不支持https）\r\n\n"
-                        + "返回：  \r\n\n"
-                        + " {\"code\":\"标识码\",\"message\":\"描述\",data{ json字符串（对象）  } \r\n\n"
-                        + "")
-                .contact(new springfox.documentation.service.Contact("xxx业务后台开发组", null, null))
+                .title("sell-service-java  APIs")
+                .description("--------------------------------")
+//                .termsOfServiceUrl("https://blog.csdn.net/ityqing")
+                .contact("持年")
                 .version("1.0.0")
                 .build();
     }
 
-
-    private ApiInfo prjAppApiInfo() {
-        return new ApiInfoBuilder()
-                .title("xxx接口文档-工程版APP")
-                .description("该文档主要提供工程版APP端的接口 \r\n\n"
-                        + "请求服务:http//10.34.4.47:18777/  \r\n\n"
-                        + "返回：  \r\n\n"
-                        + "ReturnBody<T> {\"code\":\"标识码\",\"msg\":\"描述\",data{ json字符串（对象）  } \r\n\n"
-                        + "")
-                .contact(new springfox.documentation.service.Contact("xxxx业务后台开发组", null, null))
-                .version("1.0.0")
-                .build();
-    }
 }

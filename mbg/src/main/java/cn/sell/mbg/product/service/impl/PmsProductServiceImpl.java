@@ -32,22 +32,22 @@ public class PmsProductServiceImpl
         implements PmsProductService {
 
     @Autowired
-    private PmsProductLadderMapper pmsProductLadderMapper;
-
-    @Autowired
     private PmsProductMapper pmsProductMapper;
 
     @Autowired
-    private PmsProductFullReductionMapper pmsProductFullReductionMapper;
-
-    @Autowired
-    private ProductAttributeParamsMapper productAttributeParamsMapper;
+    private PmsSkuStockMapper pmsSkuStockMapper;
 
     @Autowired
     private PmsUserPriceMapper pmsUserPriceMapper;
 
     @Autowired
-    private PmsSkuStockMapper pmsSkuStockMapper;
+    private PmsProductLadderMapper pmsProductLadderMapper;
+
+    @Autowired
+    private ProductAttributeParamsMapper productAttributeParamsMapper;
+
+    @Autowired
+    private PmsProductFullReductionMapper pmsProductFullReductionMapper;
 
     @Override
     public PmsProduct create(PmsProductParam productParam) {

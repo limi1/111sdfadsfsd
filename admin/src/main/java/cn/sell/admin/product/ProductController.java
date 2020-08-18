@@ -224,6 +224,7 @@ public class ProductController {
      * @apiSuccess (响应结果) {Number} response
      * @apiSuccessExample 响应结果示例
      * 8241
+     * @return
      */
 //    @ApiOperation("商品表数据：新增")
 //    @PostMapping("/add")
@@ -232,6 +233,12 @@ public class ProductController {
 //        return productService.insert(product);
 //    }
 
+    @ApiOperation("商品表数据：修改")
+    @PostMapping("/update")
+    public int update(@RequestBody PmsProduct product) {
+        Assert.notNull(product.getId(), "id is not null [ 主键不能为空 ]");
+        return productService.updateByPkSelective(product.getId(),product);
+    }
 
 
     /**
