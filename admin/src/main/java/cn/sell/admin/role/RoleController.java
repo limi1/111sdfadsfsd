@@ -2,6 +2,7 @@ package cn.sell.admin.role;
 
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
+import cn.sell.mbg.relation.service.UmsRoleMenuRelationService;
 import cn.sell.mbg.role.UmsRole;
 import cn.sell.mbg.role.service.UmsRoleService;
 import io.swagger.annotations.Api;
@@ -19,6 +20,9 @@ public class RoleController {
 
     @Autowired
     private UmsRoleService umsRoleService;
+
+    @Autowired
+    private UmsRoleMenuRelationService umsRoleMenuRelationService;
 
     @ApiOperation("查询角色信息，支持条件、分页查询，不支持模糊查询")
     @RequestMapping("/list")
@@ -41,14 +45,15 @@ public class RoleController {
 
     @ApiOperation("删除角色")
     @RequestMapping("/delete/{id}")
-    public int delete(@PathVariable("id") Long usmId) throws Exception {
-        Assert.notNull(usmId, "id is not null [ 角色id不能为空 ]");
-        return umsRoleService.deleteByPk(usmId);
+    public int delete(@PathVariable("id") Long id)  {
+        Assert.notNull(id, "id is not null [ 角色id不能为空 ]");
+        umsRoleMenuRelationService.deleteByRoleId(id);
+        return umsRoleService.deleteByPk(id);
     }
 
     @ApiOperation("修改角色")
     @RequestMapping("/update/{id}")
-    public int update(@RequestBody UmsRole umsRole,@PathVariable("id") Long usmId) throws Exception {
+    public int update(@RequestBody UmsRole umsRole,@PathVariable("id") Long usmId) {
         Assert.notNull(usmId, "id is not null [ 角色id不能为空 ]");
         return umsRoleService.updateByPkSelective(usmId,umsRole);
     }
