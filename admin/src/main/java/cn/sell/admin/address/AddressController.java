@@ -1,5 +1,7 @@
 package cn.sell.admin.address;
 
+import cn.sell.comm.lock.annotation.EasyLock;
+import cn.sell.comm.lock.model.LockType;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
@@ -89,9 +91,16 @@ public class AddressController {
      */
     @ApiOperation("地址管理：支持条件、分页、排序查询，不支持模糊查询")
     @PostMapping("/list")
+    @EasyLock(name = "order", keys = "#id", lockType = LockType.Fair, waitTime = 120, leaseTime = 10)
     public PageVO<UmsUserAddress> list(@RequestBody UmsUserAddress userAddress,
+                                       @RequestParam(value = "orderId", defaultValue = "10") String orderId,
                                        @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
                                        @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(userAddress);
         return umsUserAddressServiceImpl.selectPage(pageQO);
@@ -126,10 +135,6 @@ public class AddressController {
      * 8729
      */
     @ApiOperation("地址管理：新增")
-    @ApiResponses({
-            @ApiResponse(code = 200, message = "请求正常"),
-            @ApiResponse(code = 4001, message = "系统异常")
-    })
     @PostMapping("/add")
     public Long add(@RequestBody UmsUserAddress userAddress) throws Exception {
         Assert.notNull(userAddress.getPhoneNumber(), "phoneNumber is not null [ 手机号不能为空 ]");
@@ -167,10 +172,6 @@ public class AddressController {
      * 4897
      */
     @ApiOperation("地址管理：修改")
-    @ApiResponses({
-            @ApiResponse(code = 200, message = "请求正常"),
-            @ApiResponse(code = 4001, message = "系统异常")
-    })
     @PostMapping("/update")
     public int update(@RequestBody UmsUserAddress userAddress) {
         Assert.notNull(userAddress.getId(), "id is not null [ 主键不能为空 ]");
@@ -195,10 +196,6 @@ public class AddressController {
      * 2764
      */
     @ApiOperation("地址管理：删除")
-    @ApiResponses({
-            @ApiResponse(code = 200, message = "请求正常"),
-            @ApiResponse(code = 4001, message = "系统异常")
-    })
     @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");

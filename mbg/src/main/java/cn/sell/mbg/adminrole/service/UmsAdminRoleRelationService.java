@@ -7,6 +7,7 @@ import cn.sell.mbg.adminrole.UmsAdminRoleRelation;
 import java.util.List;
 
 public interface UmsAdminRoleRelationService extends MyBaseService<UmsAdminRoleRelation, Long> {
+
     List<UmsAdmin> getCheckedRole(Long adminId);
 
     Long saveOrUpdateChecked(Long adminId, String roleIds);

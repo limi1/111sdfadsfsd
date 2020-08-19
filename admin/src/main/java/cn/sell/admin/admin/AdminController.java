@@ -7,6 +7,7 @@ import cn.sell.comm.result.exceptions.DataNotFoundException;
 import cn.sell.mbg.admin.UmsAdmin;
 import cn.sell.mbg.admin.service.UmsAdminService;
 import cn.sell.mbg.adminrole.service.UmsAdminRoleRelationService;
+import com.alibaba.fastjson.JSON;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.security.Principal;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -108,10 +110,10 @@ public class AdminController {
     }
 
 
-//    @ApiOperation(value = "获取当前登录用户信息")
-//    @RequestMapping(value = "/info", method = RequestMethod.GET)
-//    public Map<String, Object> getAdminInfo(
-//            Principal principal) {
+    @ApiOperation(value = "获取当前登录用户信息")
+    @RequestMapping(value = "/info", method = RequestMethod.GET)
+    public Map<String, Object> getAdminInfo(
+            Principal principal) {
 //        if (principal == null) {
 //            throw new RuntimeException("值不能为空");
 //        }
@@ -121,10 +123,10 @@ public class AdminController {
 //        Map<String, Object> data = new HashMap<>();
 //        data.put("username", umsAdmin.getUsername());
 //        data.put("roles", new String[]{"TEST"});
-//        data.put("menus", roleService.getMenuList(umsAdmin.getId()));
+//        data.put("menus", umsAdminRoleRelationService.getCheckedRole(umsAdmin.getId()));
 //        data.put("icon", umsAdmin.getIcon());
-//        return null;
-//    }
+        return null;
+    }
 
 
     @ApiOperation("新增后台管理员用户")
@@ -138,7 +140,6 @@ public class AdminController {
     }
 
     @ApiOperation("删除后台管理员用户")
-    
     @PostMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) throws Exception {
         Assert.notNull(id, "id is not null [ 管理员id不能为空 ]");
@@ -147,7 +148,6 @@ public class AdminController {
     }
 
     @ApiOperation("新增后台管理员用户")
-    
     @PostMapping("/update/{id}")
     public int update(@PathVariable("id") Long id, @RequestBody UmsAdmin umsAdmin) throws Exception {
         Assert.notNull(id, "id is not null [ 管理员id不能为空 ]");

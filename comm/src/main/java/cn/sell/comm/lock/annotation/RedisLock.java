@@ -1,6 +1,4 @@
-package cn.sell.comm.lock.annotation;/**
- * Created by Administrator on 2019/7/4.
- */
+package cn.sell.comm.lock.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

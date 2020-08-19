@@ -5,7 +5,6 @@ package cn.sell.mbg.sms.constants;
  */
 public class SmsConstants {
 
-
     /**
      * 短信redis的数据库 16库
      */
@@ -36,7 +35,6 @@ public class SmsConstants {
     public static final String ALI_SMS_SIGN_NAME = "**";
 
 
-
     /**
      * 短信redis存储～前缀
      */
@@ -50,6 +48,11 @@ public class SmsConstants {
      * 短信redis存储～过期时间
      */
     public static final int MB_SMS_CODE_TIME = 600;
+
+
+
+
+
     /**
      * 阿里短信-身份验证验证码
      */
