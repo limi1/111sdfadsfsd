@@ -1,6 +1,7 @@
 package cn.sell.mbg.attribute;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
@@ -13,6 +14,7 @@ import javax.persistence.Table;
   *@Date: 2020/3/23 17:07
   *@Version: 1.0
   **/
+@ApiModel("商品属性：属性分类表")
 @Table(name = "pms_product_attribute_category")
 public class ProductAttributeType extends BasePO<Long> {
     /**

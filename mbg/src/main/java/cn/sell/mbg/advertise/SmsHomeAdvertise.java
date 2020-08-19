@@ -1,11 +1,13 @@
 package cn.sell.mbg.advertise;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.util.Date;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
+@ApiModel("轮播图对象")
 public class SmsHomeAdvertise extends BasePO<Long> {
     /**
      * 

@@ -8,6 +8,8 @@ import cn.sell.mbg.product.service.PmsProductService;
 import cn.sell.mbg.product.view.PmsProductParam;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -25,7 +27,11 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/product")
-@Api(tags = "ProductController", description = "商品管理")
+@Api(tags = "ProductController - 商品管理")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class ProductController {
     @Autowired
     private PmsProductService productService;
@@ -233,7 +239,7 @@ public class ProductController {
 //        return productService.insert(product);
 //    }
 
-    @ApiOperation("商品表数据：修改")
+    @ApiOperation("商品表数据：只修改商品表数据")
     @PostMapping("/update")
     public int update(@RequestBody PmsProduct product) {
         Assert.notNull(product.getId(), "id is not null [ 主键不能为空 ]");
@@ -299,7 +305,7 @@ public class ProductController {
      * @apiSuccessExample 响应结果示例
      * 6617
      */
-    @ApiOperation("商品表数据：修改")
+    @ApiOperation("商品表数据：修改所有关联数据")
     @PostMapping("/update/{id}")
     public boolean update(@PathVariable("id") Long id,@RequestBody PmsProductParam pmsProductParam) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");

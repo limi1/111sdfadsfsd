@@ -7,6 +7,8 @@ import cn.sell.mbg.category.PmsProductCategory;
 import cn.sell.mbg.category.service.PmsProductCategoryService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -26,7 +28,11 @@ import java.util.List;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/product/category")
-@Api(tags = "CategoryController", description = "商品分类管理")
+@Api(tags = "CategoryController - 商品分类管理")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class CategoryController {
 
     @Autowired
@@ -96,13 +102,13 @@ public class CategoryController {
         return productCategoryServiceImpl.selectPage(pageQO);
     }
 
-    @ApiOperation("")
+    @ApiOperation("查询商品分类数据：返回tree")
     @PostMapping("/tree")
     public List<PmsProductCategory> toTree() throws Exception {
         return productCategoryServiceImpl.toTree();
     }
 
-    @ApiOperation("")
+    @ApiOperation("查询商品分类数据：根据id查询")
     @GetMapping("/get/{categoryId}")
     public PmsProductCategory getCategoryById(@PathVariable Long categoryId) throws Exception {
         return productCategoryServiceImpl.selectByPk(categoryId);

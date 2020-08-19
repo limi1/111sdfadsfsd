@@ -44,10 +44,6 @@ public class AccessLogFilter implements Filter {
         if (requestBodyReaderWrapper == null) {
             filterChain.doFilter(request, response);
         } else {
-            String accept = ((HttpServletRequest) request).getHeader("accept");
-            if(accept.endsWith("text/html")){
-                httpServletResponse.setHeader("Content-Type","text/html;charset=UTF-8");
-            }
             filterChain.doFilter(requestBodyReaderWrapper, responseBodyReaderWrapper);
         }
         String content = responseBodyReaderWrapper.getBody();

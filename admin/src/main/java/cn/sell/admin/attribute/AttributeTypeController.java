@@ -7,6 +7,8 @@ import cn.sell.mbg.attribute.ProductAttributeType;
 import cn.sell.mbg.attribute.service.AttributeTypeService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -28,7 +30,11 @@ import java.util.stream.Stream;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/attribute/type")
-@Api(tags = "AttributeController", description = "商品类型管理")
+@Api(tags = "AttributeController - 商品类型管理")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class AttributeTypeController {
 
     @Autowired
@@ -72,7 +78,7 @@ public class AttributeTypeController {
      * @apiSuccessExample 响应结果示例
      * {"total":6983,"pages":9135,"pageSize":8402,"list":[{"paramCount":8874,"createTime":"H1","name":"ekw9vzWXpM","attributeCount":7762,"updateUser":"bfF","createUser":"Gj8J","updateTime":"yZXHt","id":6167,"version":"dMo8rPh"}],"pageNum":5591}
      */
-    @ApiOperation("查询属性分类，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("类型管理，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<ProductAttributeType> list(@RequestBody ProductAttributeType attributeType,
                                            @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
@@ -102,7 +108,7 @@ public class AttributeTypeController {
      * @apiSuccessExample 响应结果示例
      * [{"paramCount":9491,"createTime":"ymF","name":"U6JV","attributeCount":6523,"updateUser":"rdTLy3e5","createUser":"BJ1AjV9","updateTime":"AbQcjO","id":6825,"version":"Pcl81"}]
      */
-    @ApiOperation("查询属性分类，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("类型管理：查询所有返回tree")
     @PostMapping("/list/tree")
     public List<ProductAttributeType> listToTree() {
         List<ProductAttributeType> productAttributeCategories = attributeTypeServiceImpl.selectAll();
@@ -130,7 +136,7 @@ public class AttributeTypeController {
      * @apiSuccessExample 响应结果示例
      * 6176
      */
-    @ApiOperation("属性分类：新增")
+    @ApiOperation("类型管理：新增")
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeType attributeCategory) throws Exception {
         Assert.notNull(attributeCategory.getName(), "name is not null [ 分类名称不能为空 ]");
@@ -158,7 +164,7 @@ public class AttributeTypeController {
      * @apiSuccessExample 响应结果示例
      * 4326
      */
-    @ApiOperation("属性分类：修改")
+    @ApiOperation("类型管理：修改")
     @PostMapping("/update")
     public int update(@RequestBody ProductAttributeType attributeCategory) {
         Assert.notNull(attributeCategory.getId(), "id is not null [ 主键不能为空 ]");
@@ -178,7 +184,7 @@ public class AttributeTypeController {
      * @apiSuccessExample 响应结果示例
      * 3407
      */
-    @ApiOperation("属性分类：删除")
+    @ApiOperation("类型管理：删除")
     @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");

@@ -7,6 +7,8 @@ import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.attribute.service.AttributeParamsService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -27,7 +29,11 @@ import java.util.List;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/attribute/params")
-@Api(tags = "AttributeController", description = "商品参数信息")
+@Api(tags = "AttributeController - 商品参数信息")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class AttributeParamsController {
 
     @Autowired
@@ -71,7 +77,8 @@ public class AttributeParamsController {
      * @apiSuccessExample 响应结果示例
      * {"total":9859,"pages":1478,"pageSize":3697,"list":[{"productId":6069,"createTime":"KfTFxuZfI","updateUser":"zxLa1mEC","createUser":"iTh","updateTime":"LSDRT","id":2220,"productAttributeId":7051,"value":"dsRYtM5rJo","version":"BL558r"}],"pageNum":5869}
      */
-    @ApiOperation("商品参数：查询。不支持模糊查询")
+    @ApiOperation("商品参数：支持条件、分页、排序查询，不支持模糊查询")
+    
     @PostMapping("/list")
     public PageVO<ProductAttributeParams> list(@RequestBody ProductAttributeParams attributeValue,
                                               @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
@@ -100,7 +107,8 @@ public class AttributeParamsController {
      * @apiSuccessExample 响应结果示例
      * [{"productId":9141,"createTime":"wXRUnSLkY5","updateUser":"C0fjw","createUser":"Zso40tHGg","updateTime":"uag","id":6651,"productAttributeId":8998,"value":"N9n0a5U","version":"YPhBffb"}]
      */
-    @ApiOperation("查询属性分类value，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("查询属性分类value，返回tree")
+    
     @PostMapping("/list/tree")
     public List<ProductAttributeParams> listToTree() {
         List<ProductAttributeParams> productAttributeCategories = attributeValueServiceImpl.selectAll();

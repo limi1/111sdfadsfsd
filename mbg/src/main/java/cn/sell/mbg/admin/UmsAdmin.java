@@ -1,12 +1,14 @@
 package cn.sell.mbg.admin;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
+@ApiModel("管理员信息")
 @Data
 public class UmsAdmin extends BasePO<Long> {
     /**

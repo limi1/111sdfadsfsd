@@ -13,6 +13,7 @@ import com.github.pagehelper.PageInfo;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -37,7 +38,7 @@ public class TestController {
     @Autowired
     private TestService testService;
 
-    @RequestMapping("/excel")
+    @GetMapping("/excel")
     public void asdf() throws Exception {
         ExcelReader reader = ExcelUtil.getReader("C:\\Users\\13924\\Desktop\\成本.xlsx");
         List<List<Object>> readAll = reader.read();
@@ -55,7 +56,7 @@ public class TestController {
         }
     }
 
-    @RequestMapping("/plug")
+    @GetMapping("/plug")
     public PageVO<Testa> pagePlug() throws Exception {
         Testa testa = new Testa();
         testa.setName("asdfad");
@@ -66,7 +67,7 @@ public class TestController {
         return page;
     }
 
-    @RequestMapping("/test")
+    @GetMapping("/test")
     public PageInfo<Object> page() throws Exception {
         Testa testa = new Testa();
         testa.setName("asdfad");
@@ -86,7 +87,7 @@ public class TestController {
         return objects.toPageInfo();
     }
 
-    @RequestMapping("/insert")
+    @GetMapping("/insert")
     public void insert() throws Exception {
         Testa testa = new Testa();
         testa.setName("asdfad");

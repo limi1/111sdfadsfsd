@@ -2,9 +2,7 @@ package cn.sell.admin.file;
 
 import cn.sell.comm.file.UploadFileUtil;
 import cn.sell.comm.result.annotation.ResponseResult;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -30,6 +28,10 @@ import java.io.File;
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/file")
 @Api(tags = "FileController", description = "文件上传")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class FileController extends UploadFileUtil{
 
     /**

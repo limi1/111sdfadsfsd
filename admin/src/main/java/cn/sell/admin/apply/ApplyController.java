@@ -7,6 +7,8 @@ import cn.sell.mbg.apply.OrderReturnApply;
 import cn.sell.mbg.apply.service.OrderReturnApplyService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -26,12 +28,16 @@ import java.util.List;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/apply")
-@Api(tags = "ApplyController", description = "退货申请")
+@Api(tags = "ApplyController - 退货申请")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class ApplyController {
     @Autowired
     private OrderReturnApplyService returnApplyService;
 
-    @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("退货申请：支持条件、分页、排序查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<OrderReturnApply> list(@RequestBody OrderReturnApply orderReturnApply,
                                          @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,

@@ -1,6 +1,7 @@
 package cn.sell.mbg.brand;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -8,6 +9,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
 @Data
+@ApiModel("品牌表")
 public class PmsBrand extends BasePO<Long> {
     /**
      *

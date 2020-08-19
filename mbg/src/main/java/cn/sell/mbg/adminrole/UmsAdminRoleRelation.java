@@ -1,10 +1,12 @@
 package cn.sell.mbg.adminrole;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
+@ApiModel("管理员与角色关系")
 public class UmsAdminRoleRelation extends BasePO<Long> {
     /**
      * 

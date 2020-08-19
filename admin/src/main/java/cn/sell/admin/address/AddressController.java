@@ -7,24 +7,30 @@ import cn.sell.mbg.address.UmsUserAddress;
 import cn.sell.mbg.address.service.UmsUserAddressService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 /**
-  *@Author: Limi
-  *@Contact : qq(2393839633),Email(13924223985@163.com)
-  *@Description: 地址信息控制台
-  *@Date: 2020/3/21 20:40
-  *@Version: 1.0
-  **/
+ * @Author: Limi
+ * @Contact : qq(2393839633),Email(13924223985@163.com)
+ * @Description: 地址信息控制台
+ * @Date: 2020/3/21 20:40
+ * @Version: 1.0
+ **/
 
 @Log4j2
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/address")
-@Api(tags = "AddressController", description = "地址管理")
+@Api(tags = "AddressController - 地址管理")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class AddressController {
 
     @Autowired
@@ -81,11 +87,11 @@ public class AddressController {
      * @apiSuccessExample 响应结果示例
      * {"total":4742,"pages":6217,"pageSize":7607,"list":[{"city":"aBIVY","updateUser":"F5jl24L1","updateTime":"C8tuNq","userId":5166,"version":"HS8vI","defaultStatus":8151,"phoneNumber":"dCU","province":"MK","createTime":"9uJYMqgH3v","name":"20hGCFkL","detailAddress":"uE8g","postCode":"iKCy","createUser":"fkRdQhtpg5","id":5248,"region":"V1u"}],"pageNum":2514}
      */
-    @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("地址管理：支持条件、分页、排序查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<UmsUserAddress> list(@RequestBody UmsUserAddress userAddress,
-                                @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
-                                @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
+                                       @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
+                                       @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(userAddress);
         return umsUserAddressServiceImpl.selectPage(pageQO);
@@ -120,6 +126,10 @@ public class AddressController {
      * 8729
      */
     @ApiOperation("地址管理：新增")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "请求正常"),
+            @ApiResponse(code = 4001, message = "系统异常")
+    })
     @PostMapping("/add")
     public Long add(@RequestBody UmsUserAddress userAddress) throws Exception {
         Assert.notNull(userAddress.getPhoneNumber(), "phoneNumber is not null [ 手机号不能为空 ]");
@@ -157,14 +167,18 @@ public class AddressController {
      * 4897
      */
     @ApiOperation("地址管理：修改")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "请求正常"),
+            @ApiResponse(code = 4001, message = "系统异常")
+    })
     @PostMapping("/update")
-    public int update(@RequestBody UmsUserAddress userAddress){
+    public int update(@RequestBody UmsUserAddress userAddress) {
         Assert.notNull(userAddress.getId(), "id is not null [ 主键不能为空 ]");
         Assert.notNull(userAddress.getPhoneNumber(), "phoneNumber is not null [ 手机号不能为空 ]");
         Assert.notNull(userAddress.getName(), "name is not null [ 收货人名称不能为空 ]");
         Assert.notNull(userAddress.getUserId(), "userId is not null [ 会员编号不能为空 ]");
         Assert.notNull(userAddress.getDetailAddress(), "detailAddress is not null [ 详细地址不能为空 ]");
-        return umsUserAddressServiceImpl.updateByPk(userAddress.getId(),userAddress);
+        return umsUserAddressServiceImpl.updateByPk(userAddress.getId(), userAddress);
     }
 
     /**
@@ -181,6 +195,10 @@ public class AddressController {
      * 2764
      */
     @ApiOperation("地址管理：删除")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "请求正常"),
+            @ApiResponse(code = 4001, message = "系统异常")
+    })
     @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");

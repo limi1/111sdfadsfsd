@@ -1,6 +1,7 @@
 package cn.sell.mbg.adminlog;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 import javax.persistence.Column;
@@ -10,6 +11,7 @@ import javax.persistence.Id;
 /**
  * 后台用户登录日志记录
  */
+@ApiModel("管理员登录记录")
 public class UmsAdminLoginLog extends BasePO<Long> {
     /**
      * 

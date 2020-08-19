@@ -7,6 +7,8 @@ import cn.sell.mbg.sku.PmsSkuStock;
 import cn.sell.mbg.sku.service.PmsSkuStockService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +27,11 @@ import java.util.List;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/sku")
-@Api(tags = "SkuStockController", description = "字典管理（后期不在需要）")
+@Api(tags = "SkuStockController - 商品规格参数")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class SkuStockController {
     @Autowired
     private PmsSkuStockService skuStockServiceImpl;
@@ -82,7 +88,7 @@ public class SkuStockController {
      * @apiSuccessExample 响应结果示例
      * {"total":8392,"pages":4060,"pageSize":7576,"list":[{"spData":"fE6","lockStock":732,"productId":283,"promotionPrice":3395.129594055911,"lowStock":1423,"updateUser":"hVceW","updateTime":"tXyBZNsb","pic":"CWNB","version":"F2G","sale":360,"createTime":"aLVCY","price":5070.752567943089,"createUser":"u6rmvu","id":3525,"stock":3661,"skuCode":"x"}],"pageNum":4216}
      */
-    @ApiOperation("查询字典表数据，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("商品规格参数，支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<PmsSkuStock> list(@RequestBody PmsSkuStock skuStock,
                                     @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
@@ -120,7 +126,7 @@ public class SkuStockController {
      * @apiSuccessExample 响应结果示例
      * 7236
      */
-    @ApiOperation("字典表数据：新增")
+    @ApiOperation("商品规格参数：新增")
     @PostMapping("/add")
     public Long add(@RequestBody PmsSkuStock skuStock) throws Exception {
 //        Assert.notNull(skuStock.get(), "code is not null [ 字典编码不能为空 ]");
@@ -155,7 +161,7 @@ public class SkuStockController {
      * @apiSuccessExample 响应结果示例
      * 2910
      */
-    @ApiOperation("字典表数据：修改")
+    @ApiOperation("商品规格参数：修改")
     @PostMapping("/update")
     public int update(@RequestBody PmsSkuStock skuStock) throws Exception {
 //        Assert.notNull(sysDict.getId(), "id is not null [ 主键不能为空 ]");

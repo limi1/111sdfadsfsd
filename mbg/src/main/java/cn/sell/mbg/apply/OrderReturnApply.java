@@ -1,6 +1,7 @@
 package cn.sell.mbg.apply;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 import javax.persistence.GeneratedValue;
@@ -9,6 +10,7 @@ import javax.persistence.Table;
 import java.math.BigDecimal;
 import java.util.Date;
 
+@ApiModel("订单退货申请")
 @Table(name = "oms_order_return_apply")
 public class OrderReturnApply extends BasePO<Long> {
     /**

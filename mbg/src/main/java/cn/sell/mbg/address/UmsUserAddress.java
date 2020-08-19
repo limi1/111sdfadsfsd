@@ -1,12 +1,14 @@
 package cn.sell.mbg.address;
 
 import cn.sell.comm.model.po.BasePO;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
+@ApiModel("用户地址")
 @Table(name = "ums_user_receive_address")
 public class UmsUserAddress extends BasePO<Long> {
 

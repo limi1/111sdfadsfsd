@@ -7,6 +7,8 @@ import cn.sell.mbg.attribute.ProductAttributeSpec;
 import cn.sell.mbg.attribute.service.AttributeSpecService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -25,7 +27,11 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/rest/attribute/spec")
-@Api(tags = "attributeController", description = "商品规格")
+@Api(tags = "attributeController - 商品规格")
+@ApiResponses({
+        @ApiResponse(code = 200, message = "请求正常"),
+        @ApiResponse(code = 4001, message = "系统异常")
+})
 public class AttributeSpecController {
 
     @Autowired
@@ -84,7 +90,7 @@ public class AttributeSpecController {
      * @apiSuccessExample 响应结果示例
      * {"total":9023,"pages":186,"pageSize":4614,"list":[{"relatedStatus":3344,"productAttributeCategoryId":1606,"searchType":9692,"updateUser":"t","updateTime":"msvaYAVFc","sort":2109,"type":1814,"version":"8IB4L","inputList":"byYQEv","handAddStatus":3567,"createTime":"0ghk","name":"6CrYV8","selectType":7811,"inputType":7647,"createUser":"U7y","id":8198,"filterType":4836}],"pageNum":7334}
      */
-    @ApiOperation("查询属性数据，支持条件、分页查询，不支持模糊查询")
+    @ApiOperation("查询商品规格：支持条件、分页查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<ProductAttributeSpec> list(@RequestBody ProductAttributeSpec attributeSpec,
                                              @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
@@ -123,7 +129,7 @@ public class AttributeSpecController {
      * @apiSuccessExample 响应结果示例
      * 3198
      */
-    @ApiOperation("属性数据：新增")
+    @ApiOperation("商品规格：新增")
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeSpec attributeSpec) throws Exception {
         Assert.notNull(attributeSpec.getName(), "name is not null [ 名称不能为空 ]");
@@ -132,7 +138,7 @@ public class AttributeSpecController {
 
 
 
-    @ApiOperation("属性数据：修改")
+    @ApiOperation("商品规格：修改")
     @PostMapping("/update")
     public int update(@RequestBody ProductAttributeSpec attributeSpec) {
         Assert.notNull(attributeSpec.getId(), "id is not null [ 主键不能为空 ]");
@@ -152,7 +158,7 @@ public class AttributeSpecController {
      * @apiSuccessExample 响应结果示例
      * 9779
      */
-    @ApiOperation("属性数据：删除")
+    @ApiOperation("商品规格：删除")
     @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
