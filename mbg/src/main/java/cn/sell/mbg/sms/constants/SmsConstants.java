@@ -6,44 +6,20 @@ package cn.sell.mbg.sms.constants;
 public class SmsConstants {
 
     /**
-     * 短信redis的数据库 16库
-     */
-    public static final Integer ASSETCENTER_BUSNESS_FLAG = 16;
-    /**
      * 手机号正则检验
      */
     public static final String PHONE_REGEX_MOBILE = "(134[0-8]\\d{7})" + "|(" + "((13([0-3]|[5-9]))" + "|149" + "|15([0-3]|[5-9])" + "|166" + "|17(3|[5-8])" + "|18[0-9]" + "|19[8-9]" + ")" + "\\d{8}" + ")";
-    /**
-     * 阿里-access_key_id
-     */
-    public static final String ALI_ACCESS_KEY_ID = "**********";
-    /**
-     * 阿里-access_key_secret
-     */
-    public static final String ALI_ACCESS_KEY_SECRET = "*********************";
-    /**
-     * 阿里短信-短信API产品名称
-     */
-    public static final String ALI_SMS_PROSUCT = "Dysmsapi";
-    /**
-     * 阿里短信-短信API产品域名
-     */
-    public static final String ALI_SMS_API_URL = "dysmsapi.aliyuncs.com";
-    /**
-     * 阿里短信-短信签名
-     */
-    public static final String ALI_SMS_SIGN_NAME = "微视听";
-
 
     /**
      * 短信redis存储～前缀
      */
-    public static final String MB_SMS_CODE_PHONE = "**_SMS_";
+    public static final String MB_SMS_CODE_PHONE = "REDIS_SMS_";
 
     /**
      * 批量短信redis存储～前缀
      */
-    public static final String MB_SMS_BATCH_CODE_PHONE = "**_SMS_BATCH_";
+    public static final String MB_SMS_BATCH_CODE_PHONE = "REDIS_SMS_BATCH_";
+
     /**
      * 短信redis存储～过期时间
      */
@@ -58,7 +34,7 @@ public class SmsConstants {
     /**
      * 阿里短信-登录确认验证码
      */
-    public static final String ALI_SMS_LOGIN_YES_CODE = "SMS_150*******";
+    public static final String ALI_SMS_LOGIN_YES_CODE = "SMS_199773173";
 
     /**
      * 阿里短信-登录异常验证码
@@ -89,7 +65,7 @@ public class SmsConstants {
     /**
      * 内部编码-阿里短信-登录确认验证码
      */
-    public static final String MB_SMS_LOGIN_YES_CODE = "1200**";
+    public static final String MB_SMS_LOGIN_YES_CODE = "20100199773173";
 
     /**
      * 内部编码-阿里短信-登录异常验证码

@@ -43,7 +43,6 @@ public class RedisController {
     @ApiOperation("redis设置值")
     @PostMapping("/get")
     public String set(String key) {
-        String s = redisStringServiceImpl.get(key);
         return redisStringServiceImpl.get(key);
     }
 }

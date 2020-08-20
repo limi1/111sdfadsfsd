@@ -33,6 +33,7 @@ import java.util.List;
         @ApiResponse(code = 4001, message = "系统异常")
 })
 public class SkuStockController {
+
     @Autowired
     private PmsSkuStockService skuStockServiceImpl;
 
@@ -172,6 +173,6 @@ public class SkuStockController {
     @PostMapping("/replaceList/{productId}")
     public int replaceList(@PathVariable("productId") Long id,
                            @RequestBody List<PmsSkuStock> lists) throws Exception {
-        return skuStockServiceImpl.replaceList(id,lists);
+        return skuStockServiceImpl.replaceList(id, lists);
     }
 }

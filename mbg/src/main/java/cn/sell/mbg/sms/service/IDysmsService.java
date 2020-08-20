@@ -5,6 +5,7 @@ public interface IDysmsService {
 
     /**
      * 短信发送API
+     *
      * @param phone
      * @param smsType
      * @return
@@ -13,6 +14,7 @@ public interface IDysmsService {
 
     /**
      * 验证短信验证码接口
+     *
      * @param phone
      * @param smsType
      * @param verifyCode
@@ -22,6 +24,7 @@ public interface IDysmsService {
 
     /**
      * 短信查询API
+     *
      * @param phone
      * @param smsBizId
      * @param sendDate
@@ -29,16 +32,17 @@ public interface IDysmsService {
      * @param rows
      * @return
      */
-    public Object sendDetails(String phone,String smsBizId,String sendDate,Integer pages,Integer rows);
+    public Object sendDetails(String phone, String smsBizId, String sendDate, Integer pages, Integer rows);
 
     /**
      * 短信批量发送API
+     *
      * @param phone
      * @param signName
      * @param smsType
      * @param smsUpExtendCode
      * @return
      */
-    public boolean sendBatchSms(String phone,String signName,String smsType,String smsUpExtendCode);
+    public boolean sendBatchSms(String phone, String signName, String smsType, String smsUpExtendCode);
 
 }

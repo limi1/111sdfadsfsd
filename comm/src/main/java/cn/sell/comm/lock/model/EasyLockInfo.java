@@ -25,12 +25,12 @@ public class EasyLockInfo {
     private String name;
 
     /**
-     * 等待时间
+     * 最多等待时间
      */
     private long waitTime;
 
     /**
-     * 超时时间
+     * 上锁后自动释放锁时间
      */
     private long leaseTime;
 
