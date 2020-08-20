@@ -16,31 +16,37 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @desc 锁工厂
- *
  * @author zhumaer
+ * @desc 锁工厂
  * @since 6/27/2018 11:29 PM
  */
-public class LockFactory  {
-    Logger logger= LoggerFactory.getLogger(getClass());
+public class LockFactory {
+    Logger logger = LoggerFactory.getLogger(getClass());
 
+    /**
+     * RedissonClient中提供了好多种锁，还有其它很多实用的方法
+     */
     @Autowired
     private RedissonClient redissonClient;
 
     @Autowired
     private LockInfoHelper lockInfoProvider;
 
-    private static final Map<LockType, Lock> lockMap= new HashMap<>();
+    private static final Map<LockType, Lock> lockMap = new HashMap<>();
 
+    /**
+     * @PostConstruct该注解被用来修饰一个非静态的void（）方法。 被@PostConstruct修饰的方法会在服务器加载Servlet的时候运行，
+     * 并且只会被服务器执行一次。PostConstruct在构造函数之后执行，init（）方法之前执行。
+     */
     @PostConstruct
-    public void init(){
+    public void init() {
         lockMap.put(LockType.Reentrant, new ReentrantLock(redissonClient));
         lockMap.put(LockType.Fair, new FairLock(redissonClient));
         lockMap.put(LockType.Read, new ReadLock(redissonClient));
         lockMap.put(LockType.Write, new WriteLock(redissonClient));
     }
 
-    public Lock getLock(ProceedingJoinPoint joinPoint, EasyLock easyLock){
+    public Lock getLock(ProceedingJoinPoint joinPoint, EasyLock easyLock) {
         EasyLockInfo easyLockInfo = lockInfoProvider.get(joinPoint, easyLock);
         return lockMap.get(easyLockInfo.getType()).setLockInfo(easyLockInfo);
     }

@@ -2,6 +2,7 @@ package cn.sell.mbg.sms.service.impl;
 
 
 import cn.hutool.core.date.DateUtil;
+import cn.sell.mbg.redis.service.RedisStringService;
 import cn.sell.mbg.sms.constants.SmsConstants;
 import cn.sell.mbg.sms.service.IDysmsService;
 import com.alibaba.fastjson.JSON;
@@ -14,6 +15,7 @@ import com.aliyuncs.http.MethodType;
 import com.aliyuncs.profile.DefaultProfile;
 import com.aliyuncs.profile.IClientProfile;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -25,8 +27,8 @@ import java.util.regex.Pattern;
 @Service
 public class IDysmsServiceImpl implements IDysmsService {
 
-//    @Autowired
-//    private RedisUtils redisUtils;
+    @Autowired
+    private RedisStringService redisStringServiceImpl;
 
     /**
      * 短信发送API
@@ -37,7 +39,8 @@ public class IDysmsServiceImpl implements IDysmsService {
     @Override
     public String sendSms(String phone, String smsType) throws Exception {
         String codeString = null;
-        if (Pattern.matches(SmsConstants.ALI_ACCESS_KEY_ID, "^[*]*") || Pattern.matches(SmsConstants.ALI_ACCESS_KEY_SECRET, "^[*]*")) {
+        if (Pattern.matches(SmsConstants.ALI_ACCESS_KEY_ID, "^[*]*")
+                || Pattern.matches(SmsConstants.ALI_ACCESS_KEY_SECRET, "^[*]*")) {
             throw new Exception("请设置短信基本配置 [SmsConstants.ALI_ACCESS_KEY_ID 或者 ALI_ACCESS_KEY_SECRET] ");
         }
         //初始化ascClient,暂时不支持多region（请勿修改）
@@ -50,7 +53,8 @@ public class IDysmsServiceImpl implements IDysmsService {
             SendSmsRequest request = new SendSmsRequest();
             //使用post提交
             request.setMethod(MethodType.POST);
-            //必填:待发送手机号。支持以逗号分隔的形式进行批量调用，批量上限为1000个手机号码,批量调用相对于单条调用及时性稍有延迟,验证码类型的短信推荐使用单条调用的方式；发送国际/港澳台消息时，接收号码格式为国际区号+号码，如“85200000000”
+            //必填:待发送手机号。支持以逗号分隔的形式进行批量调用，批量上限为1000个手机号码,批量调用相对于单条调用及时性稍有延迟,
+            // 验证码类型的短信推荐使用单条调用的方式；发送国际/港澳台消息时，接收号码格式为国际区号+号码，如“85200000000”
             request.setPhoneNumbers(phone);
             //必填:短信签名-可在短信控制台中找到
             request.setSignName(SmsConstants.ALI_SMS_SIGN_NAME);
@@ -62,12 +66,12 @@ public class IDysmsServiceImpl implements IDysmsService {
             request.setTemplateParam("{\"code\":\"" + codeString + "\"}");
             //发送短信请求
             SendSmsResponse sendSmsResponse = acsClient.getAcsResponse(request);
-            System.out.println("===sendSmsCode===" + sendSmsResponse.getCode() + "===sendSmsBizId===" + sendSmsResponse.getBizId());
+            log.info("===sendSmsCode===" + sendSmsResponse.getCode() + "===sendSmsBizId===" + sendSmsResponse.getBizId());
 
             if (sendSmsResponse.getCode() != null && sendSmsResponse.getCode().equals("OK")) {
                 //存储redis
                 String redisName = SmsConstants.MB_SMS_CODE_PHONE + smsType(smsType) + "_" + phone;
-//                redisUtils.setRedisTime(redisName, codeString, SmsConstants.ASSETCENTER_BUSNESS_FLAG);
+                redisStringServiceImpl.set(redisName, codeString);
             }
         } catch (ClientException e) {
             e.printStackTrace();
@@ -91,10 +95,10 @@ public class IDysmsServiceImpl implements IDysmsService {
 
         //查询redis
         String redisName = SmsConstants.MB_SMS_CODE_PHONE + smsType(smsType) + "_" + phone;
-//        String codeString = redisUtils.getRedis(redisName, SmsConstants.ASSETCENTER_BUSNESS_FLAG);
-//        if(codeString.equals(verifyCode)){
-//            result = true;
-//        }
+        String codeString = redisStringServiceImpl.get(redisName);
+        if (codeString.equals(verifyCode)) {
+            result = true;
+        }
 
         return result;
     }

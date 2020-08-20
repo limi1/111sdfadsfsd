@@ -8,15 +8,17 @@ import org.redisson.api.RedissonClient;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @desc 公平锁
- *
  * @author zhumaer
+ * @desc 公平锁
  * @since 6/27/2018 11:29 PM
  */
 public class FairLock implements Lock {
 
+    /**
+     * 阻塞的或者非阻塞锁
+     */
     private RLock rLock;
-    
+
     private EasyLockInfo easyLockInfo;
 
     private RedissonClient redissonClient;
@@ -28,7 +30,7 @@ public class FairLock implements Lock {
     @Override
     public boolean acquire() {
         try {
-            rLock=redissonClient.getFairLock(easyLockInfo.getName());
+            rLock = redissonClient.getFairLock(easyLockInfo.getName());
             return rLock.tryLock(easyLockInfo.getWaitTime(), easyLockInfo.getLeaseTime(), TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             return false;
@@ -37,7 +39,7 @@ public class FairLock implements Lock {
 
     @Override
     public void release() {
-        if(rLock.isHeldByCurrentThread()){
+        if (rLock.isHeldByCurrentThread()) {
             rLock.unlockAsync();
         }
     }

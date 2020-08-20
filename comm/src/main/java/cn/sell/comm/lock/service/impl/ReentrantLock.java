@@ -8,9 +8,8 @@ import org.redisson.api.RedissonClient;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @desc 可重入读锁
- *
  * @author zhumaer
+ * @desc 可重入读锁
  * @since 6/27/2018 11:29 PM
  */
 public class ReentrantLock implements Lock {
@@ -28,7 +27,7 @@ public class ReentrantLock implements Lock {
     @Override
     public boolean acquire() {
         try {
-            rLock=redissonClient.getLock(easyLockInfo.getName());
+            rLock = redissonClient.getLock(easyLockInfo.getName());
             return rLock.tryLock(easyLockInfo.getWaitTime(), easyLockInfo.getLeaseTime(), TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             return false;
@@ -37,7 +36,7 @@ public class ReentrantLock implements Lock {
 
     @Override
     public void release() {
-        if(rLock.isHeldByCurrentThread()){
+        if (rLock.isHeldByCurrentThread()) {
             rLock.unlockAsync();
         }
     }
