@@ -25,8 +25,8 @@ public class UmsRole extends BasePO<Long> {
     @ApiModelProperty(value = "创建时间")
     private String createTime;
 
-    @ApiModelProperty(value = "角色状态")
-    private String status;
+    @ApiModelProperty(value = "启用状态：0->禁用；1->启用")
+    private Integer status;
 
     @ApiModelProperty(value = "排序")
     private Integer sort;
@@ -71,11 +71,11 @@ public class UmsRole extends BasePO<Long> {
         this.createTime = createTime;
     }
 
-    public String getStatus() {
+    public Integer getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 

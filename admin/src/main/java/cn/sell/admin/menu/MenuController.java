@@ -2,9 +2,10 @@ package cn.sell.admin.menu;
 
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
+import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.menu.UmsMenu;
 import cn.sell.mbg.menu.service.UmsMenuService;
-import cn.sell.mbg.menu.view.UmsMenuList;
+import cn.sell.mbg.menu.view.UmsMenuWithChildrenItem;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -14,9 +15,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @Log4j2
 @RestController
+@ResponseResult
 @RequestMapping("/rest/menu")
 @Api(tags = "MenuController - 权限菜单管理")
 @ApiResponses({
@@ -24,6 +28,7 @@ import org.springframework.web.bind.annotation.*;
         @ApiResponse(code = 4001, message = "系统异常")
 })
 public class MenuController {
+
     @Autowired
     public UmsMenuService umsMenuService;
 
@@ -69,9 +74,9 @@ public class MenuController {
      *
      * @return
      */
-    @ApiOperation("显示所有菜单")
-    @PostMapping("/listAll")
-    public UmsMenuList listAll() {
+    @ApiOperation("返回所有菜单，tree")
+    @GetMapping("/tree")
+    public List<UmsMenuWithChildrenItem> tree() {
         return umsMenuService.getMenu();
     }
 

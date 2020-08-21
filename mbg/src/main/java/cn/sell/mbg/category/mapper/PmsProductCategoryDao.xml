@@ -15,7 +15,7 @@
         <result column="keywords" property="keywords" jdbcType="VARCHAR"/>
     </resultMap>
     <resultMap id="listWithChildrenMap"
-               type="cn.sell.mbg.category.model.PmsProductCategoryWithChildrenItem"
+               type="cn.sell.mbg.category.view.PmsProductCategoryWithChildrenItem"
                extends="cn.sell.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap">
         <collection property="children"
                     resultMap="cn.sell.mbg.category.mapper.PmsProductCategoryDao.BaseResultMap"

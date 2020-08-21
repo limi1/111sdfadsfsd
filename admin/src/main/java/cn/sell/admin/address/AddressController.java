@@ -1,7 +1,5 @@
 package cn.sell.admin.address;
 
-import cn.sell.comm.lock.annotation.EasyLock;
-import cn.sell.comm.lock.model.LockType;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
@@ -37,7 +35,6 @@ public class AddressController {
 
     @Autowired
     private UmsUserAddressService umsUserAddressServiceImpl;
-
 
     /**
      * @api {POST} /rest/address/list list
@@ -91,9 +88,7 @@ public class AddressController {
      */
     @ApiOperation("地址管理：支持条件、分页、排序查询，不支持模糊查询")
     @PostMapping("/list")
-    @EasyLock(name = "order", keys = "#id", lockType = LockType.Fair, waitTime = 120, leaseTime = 10)
     public PageVO<UmsUserAddress> list(@RequestBody UmsUserAddress userAddress,
-                                       @RequestParam(value = "orderId", defaultValue = "10") String orderId,
                                        @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
                                        @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
         try {
@@ -105,7 +100,6 @@ public class AddressController {
         pageQO.setCondition(userAddress);
         return umsUserAddressServiceImpl.selectPage(pageQO);
     }
-
 
     /**
      * @api {POST} /rest/address/add add

@@ -101,7 +101,6 @@ public class AdminController {
         return umsAdminServiceImpl.selectPage(pageQO);
     }
 
-
     @ApiOperation("后台用户登录")
     
     @PostMapping("/login")
@@ -130,7 +129,6 @@ public class AdminController {
 
 
     @ApiOperation("新增后台管理员用户")
-    
     @PostMapping("/create")
     public Long create(@RequestBody UmsAdmin umsAdmin) throws Exception {
         Assert.notNull(umsAdmin.getPassword(), "Password is not null [ 密码不能为空 ]");
@@ -140,7 +138,7 @@ public class AdminController {
     }
 
     @ApiOperation("删除后台管理员用户")
-    @PostMapping("/delete/{id}")
+    @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) throws Exception {
         Assert.notNull(id, "id is not null [ 管理员id不能为空 ]");
         umsAdminRoleRelationService.deleteByAdminId(id);
@@ -148,10 +146,10 @@ public class AdminController {
     }
 
     @ApiOperation("新增后台管理员用户")
-    @PostMapping("/update/{id}")
-    public int update(@PathVariable("id") Long id, @RequestBody UmsAdmin umsAdmin) throws Exception {
-        Assert.notNull(id, "id is not null [ 管理员id不能为空 ]");
-        return umsAdminServiceImpl.updateByPkSelective(id, umsAdmin);
+    @PostMapping("/update")
+    public int update(@RequestBody UmsAdmin umsAdmin) throws Exception {
+        Assert.notNull(umsAdmin.getId(), "id is not null [ 管理员id不能为空 ]");
+        return umsAdminServiceImpl.updateByPkSelective(umsAdmin.getId(), umsAdmin);
     }
 
 }

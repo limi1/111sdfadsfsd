@@ -1,4 +1,4 @@
-package cn.sell.mbg.category.model;
+package cn.sell.mbg.category.view;
 
 import cn.sell.mbg.category.PmsProductCategory;
 import lombok.Data;
@@ -11,5 +11,4 @@ import java.util.List;
 @Data
 public class PmsProductCategoryWithChildrenItem extends PmsProductCategory {
     private List<PmsProductCategory> children;
-
 }

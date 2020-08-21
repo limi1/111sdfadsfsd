@@ -32,7 +32,6 @@ public class AdvertiseController {
     @Autowired
     private SmsHomeAdvertiseService smsHomeAdvertiseServiceImpl;
 
-
     /**
      * @api {POST} /rest/advertise/list list
      * @apiVersion 1.0.0
@@ -166,7 +165,6 @@ public class AdvertiseController {
     @PostMapping("/update")
     public int update(@RequestBody SmsHomeAdvertise homeAdvertise) {
         Assert.notNull(homeAdvertise.getId(), "id is not null [ 主键不能为空 ]");
-        Assert.notNull(homeAdvertise.getName(), "name is not null [ 收货人名称不能为空 ]");
         return smsHomeAdvertiseServiceImpl.updateByPk(homeAdvertise.getId(), homeAdvertise);
     }
 

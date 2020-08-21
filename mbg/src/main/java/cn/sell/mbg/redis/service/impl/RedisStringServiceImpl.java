@@ -92,6 +92,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @return
      */
     public String get(String key) {
+        String s = stringRedisTemplate.opsForValue().get(key);
         return stringRedisTemplate.opsForValue().get(key);
     }
 
