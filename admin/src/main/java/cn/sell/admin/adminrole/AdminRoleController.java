@@ -3,6 +3,7 @@ package cn.sell.admin.adminrole;
 import cn.sell.comm.result.annotation.ResponseResult;
 import cn.sell.mbg.admin.UmsAdmin;
 import cn.sell.mbg.adminrole.service.UmsAdminRoleRelationService;
+import cn.sell.mbg.role.UmsRole;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -31,7 +32,7 @@ public class AdminRoleController {
 
     @ApiOperation("获取管理员角色")
     @GetMapping("/list/{adminId}")
-    public List<UmsAdmin> list(@PathVariable("adminId") Long adminId) {
+    public List<UmsRole> list(@PathVariable("adminId") Long adminId) {
         Assert.notNull(adminId, "adminId is not null [ 管理员id不能为空 ]");
         return umsAdminRoleRelationService.getCheckedRole(adminId);
     }

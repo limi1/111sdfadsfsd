@@ -6,7 +6,10 @@ import cn.sell.mbg.admin.mapper.UmsAdminMapper;
 import cn.sell.mbg.adminrole.UmsAdminRoleRelation;
 import cn.sell.mbg.adminrole.mapper.UmsAdminRoleMapper;
 import cn.sell.mbg.adminrole.service.UmsAdminRoleRelationService;
+import cn.sell.mbg.role.UmsRole;
+import cn.sell.mbg.role.mapper.UmsRoleMapper;
 import lombok.extern.log4j.Log4j2;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,8 +25,9 @@ public class UmsAdminRoleRelationServiceImpl extends MySqlCrudServiceImpl<UmsAdm
     @Autowired
     private UmsAdminRoleMapper umsAdminRoleMapper;
 
+
     @Autowired
-    private UmsAdminMapper adminMapper;
+    private UmsRoleMapper roleMapper;
 
     /**
      * 获取管理员角色
@@ -31,20 +35,21 @@ public class UmsAdminRoleRelationServiceImpl extends MySqlCrudServiceImpl<UmsAdm
      * @param adminId
      * @return
      */
-    public List<UmsAdmin> getCheckedRole(Long adminId) {
-        List<UmsAdmin> umsAdminList = new ArrayList<UmsAdmin>();
+    public List<UmsRole> getCheckedRole(Long adminId) {
+        List<UmsRole> umsRoleList = new ArrayList<UmsRole>();
         UmsAdminRoleRelation adminRoleRelation = new UmsAdminRoleRelation();
         adminRoleRelation.setAdminId(adminId);
         List<UmsAdminRoleRelation> adminRoleRelationList = umsAdminRoleMapper.select(adminRoleRelation);
         for (UmsAdminRoleRelation umsAdminRoleRelation : adminRoleRelationList) {
-            UmsAdmin umsAdmin = adminMapper.selectByPrimaryKey(umsAdminRoleRelation.getAdminId());
-            umsAdminList.add(umsAdmin);
+            UmsRole umsRole = roleMapper.selectByPrimaryKey(umsAdminRoleRelation.getRoleId());
+            umsRoleList.add(umsRole);
         }
-        return umsAdminList;
+        return umsRoleList;
     }
 
     /**
      * 新增或修改管理员角色
+     *
      * @param adminId
      * @param roleIds
      * @return
@@ -58,17 +63,23 @@ public class UmsAdminRoleRelationServiceImpl extends MySqlCrudServiceImpl<UmsAdm
 
         String[] splits = roleIds.split(",");
         for (String s : splits) {
-            long roleId = Long.valueOf(s).longValue();
-            UmsAdminRoleRelation umsadminRoleRelation = new UmsAdminRoleRelation();
-            umsadminRoleRelation.setAdminId(adminId);
-            umsadminRoleRelation.setRoleId(roleId);
-            count = count + umsAdminRoleMapper.insert(umsadminRoleRelation);
+            if (StringUtils.isNotEmpty(s)) {
+                long roleId = Long.valueOf(s).longValue();
+                UmsAdminRoleRelation umsadminRoleRelation = new UmsAdminRoleRelation();
+                umsadminRoleRelation.setAdminId(adminId);
+                umsadminRoleRelation.setRoleId(roleId);
+                count = count + umsAdminRoleMapper.insert(umsadminRoleRelation);
+            }
         }
-        return count;
+        if (count > 0) {
+            return count;
+        }
+        return null;
     }
 
     /**
      * 删除管理员所有角色
+     *
      * @param adminId
      * @return
      */
