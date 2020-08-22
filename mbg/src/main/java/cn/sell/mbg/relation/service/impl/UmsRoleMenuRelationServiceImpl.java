@@ -1,5 +1,6 @@
 package cn.sell.mbg.relation.service.impl;
 
+import cn.hutool.core.util.StrUtil;
 import cn.sell.comm.base.MySqlCrudServiceImpl;
 import cn.sell.mbg.menu.UmsMenu;
 import cn.sell.mbg.menu.mapper.UmsMenuMapper;
@@ -52,11 +53,13 @@ public class UmsRoleMenuRelationServiceImpl
 
         String[] splits = menuIds.split(",");
         for (String s : splits) {
-            long menuId = Long.valueOf(s).longValue();
-            UmsRoleMenuRelation roleMenuRelation = new UmsRoleMenuRelation();
-            roleMenuRelation.setMenuId(menuId);
-            roleMenuRelation.setRoleId(roleId);
-            count = count + umsRoleMenuRelationMapper.insert(roleMenuRelation);
+            if (StrUtil.isNotEmpty(s)) {
+                long menuId = Long.valueOf(s).longValue();
+                UmsRoleMenuRelation roleMenuRelation = new UmsRoleMenuRelation();
+                roleMenuRelation.setMenuId(menuId);
+                roleMenuRelation.setRoleId(roleId);
+                count = count + umsRoleMenuRelationMapper.insert(roleMenuRelation);
+            }
         }
         return count;
     }

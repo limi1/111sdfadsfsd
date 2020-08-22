@@ -18,7 +18,7 @@ import java.util.List;
 @ResponseResult
 @RestController
 @RequestMapping("/rest/relation")
-@Api(tags = "RelationController - 商品管理")
+@Api(tags = "RelationController - 角色菜单关系")
 @ApiResponses({
         @ApiResponse(code = 200, message = "请求正常"),
         @ApiResponse(code = 4001, message = "系统异常")

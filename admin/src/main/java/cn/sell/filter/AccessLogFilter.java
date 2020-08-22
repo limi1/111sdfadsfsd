@@ -21,7 +21,6 @@ import java.io.PrintWriter;
  **/
 @Log4j2
 @Order(1)
-@Configuration
 @WebFilter(urlPatterns = "/admin/rest/*")
 public class AccessLogFilter implements Filter {
 
