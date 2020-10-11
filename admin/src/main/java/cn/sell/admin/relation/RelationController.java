@@ -1,8 +1,8 @@
 package cn.sell.admin.relation;
 
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.menu.UmsMenu;
-import cn.sell.mbg.relation.service.UmsRoleMenuRelationService;
+import cn.sell.mbg.sys.menu.UmsMenu;
+import cn.sell.mbg.sys.relation.service.UmsRoleMenuRelationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;

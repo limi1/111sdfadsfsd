@@ -1,10 +1,9 @@
 package cn.sell.app;
 
 import cn.sell.comm.model.vo.PageVO;
-import cn.sell.mbg.address.UmsUserAddress;
+import cn.sell.mbg.crm.address.UmsUserAddress;
 import feign.Headers;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;

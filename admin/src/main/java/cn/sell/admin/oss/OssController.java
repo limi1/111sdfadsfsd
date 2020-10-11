@@ -1,10 +1,9 @@
 package cn.sell.admin.oss;
 
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.oss.dto.OssCallbackDTO;
-import cn.sell.mbg.oss.dto.OssCallbackResult;
-import cn.sell.mbg.oss.service.OssService;
-import cn.sell.mbg.oss.vo.OssPolicyVO;
+import cn.sell.mbg.sys.oss.dto.OssCallbackResult;
+import cn.sell.mbg.sys.oss.service.OssService;
+import cn.sell.mbg.sys.oss.vo.OssPolicyVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;

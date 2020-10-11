@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.sell.mbg.sys.menu.mapper.UmsMenuDao">
+    <resultMap id="BaseResultMap" type="cn.sell.mbg.sys.menu.UmsMenu">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="parent_id" jdbcType="BIGINT" property="parentId"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="level" jdbcType="INTEGER" property="level"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="icon" jdbcType="VARCHAR" property="icon"/>
+        <result column="hidden" jdbcType="INTEGER" property="hidden"/>
+    </resultMap>
+    <resultMap id="listWithChildrenMap"
+               type="cn.sell.mbg.sys.menu.view.UmsMenuWithChildrenItem"
+               extends="cn.sell.mbg.sys.menu.mapper.UmsMenuDao.BaseResultMap">
+        <collection property="children"
+                    resultMap="cn.sell.mbg.sys.menu.mapper.UmsMenuDao.BaseResultMap"
+                    columnPrefix="child_"></collection>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, parent_id, create_time, title, level, sort, name, icon, hidden
+  </sql>
+
+    <select id="listWithChildren" resultMap="listWithChildrenMap">
+        SELECT
+            c1.id,
+            c1.`NAME`,
+            c1.title,
+            c1.`level`,
+            c1.`sort`,
+            c1.`icon`,
+            c1.`hidden`,
+            c2.id	as	child_id,
+            c2.`NAME` as	child_NAME,
+            c2.title as	child_title,
+            c2.`level` as	child_level,
+            c2.sort as	child_sort,
+            c2.icon as	child_icon,
+            c2.hidden as	child_hidden
+        FROM
+            ums_menu c1
+        LEFT JOIN ums_menu c2 ON c1.id = c2.parent_id
+        WHERE
+            c1.parent_id = 0
+    </select>
+</mapper>

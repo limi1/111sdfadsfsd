@@ -1,9 +1,8 @@
 package cn.sell.admin.adminrole;
 
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.admin.UmsAdmin;
-import cn.sell.mbg.adminrole.service.UmsAdminRoleRelationService;
-import cn.sell.mbg.role.UmsRole;
+import cn.sell.mbg.sys.adminrole.service.UmsAdminRoleRelationService;
+import cn.sell.mbg.sys.role.UmsRole;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;

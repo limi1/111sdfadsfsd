@@ -37,7 +37,7 @@
         也可以使用“MAVEN”来自动生成，这样生成的代码会在target/generatord-source目录下
         -->
         <!--<javaModelGenerator targetPackage="com.joey.mybaties.test.pojo" targetProject="MAVEN">-->
-        <javaModelGenerator targetPackage="cn.sell.mbg.adminrole"
+        <javaModelGenerator targetPackage="cn.sell.mbg.sys.adminrole"
                             targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <!-- 从数据库返回的值被清理前后的空格  -->
@@ -46,14 +46,14 @@
         </javaModelGenerator>
 
         <!--对应的mapper.xml文件  -->
-        <sqlMapGenerator targetPackage="cn.sell.mbg.adminrole.mapper"
+        <sqlMapGenerator targetPackage="cn.sell.mbg.sys.adminrole.mapper"
                          targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
         </sqlMapGenerator>
 
         <!-- 对应的Mapper接口类文件 -->
         <javaClientGenerator type="XMLMAPPER"
-                             targetPackage="cn.sell.mbg.adminrole.mapper"
+                             targetPackage="cn.sell.mbg.sys.adminrole.mapper"
                              targetProject="mbg/src/main/java">
             <property name="enableSubPackages" value="true"/>
             <property name="rootClass" value="${root.mapper}"/>

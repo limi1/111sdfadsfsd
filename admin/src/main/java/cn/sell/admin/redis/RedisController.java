@@ -1,7 +1,7 @@
 package cn.sell.admin.redis;
 
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.redis.service.RedisStringService;
+import cn.sell.mbg.sys.redis.service.RedisStringService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;

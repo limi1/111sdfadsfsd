@@ -1,8 +1,8 @@
 package cn.sell.admin.setting;
 
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.setting.OmsOrderSetting;
-import cn.sell.mbg.setting.service.OmsOrderSettingService;
+import cn.sell.mbg.oms.setting.OmsOrderSetting;
+import cn.sell.mbg.oms.setting.service.OmsOrderSettingService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;

@@ -1,14 +1,9 @@
 package cn.sell.admin.sms;
 
-import cn.sell.comm.lock.annotation.EasyLock;
-import cn.sell.comm.lock.model.LockType;
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.sms.service.IDysmsService;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**

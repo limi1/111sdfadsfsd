@@ -3,11 +3,9 @@ package cn.sell.admin.admin;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.comm.result.exceptions.DataNotFoundException;
-import cn.sell.mbg.admin.UmsAdmin;
-import cn.sell.mbg.admin.service.UmsAdminService;
-import cn.sell.mbg.adminrole.service.UmsAdminRoleRelationService;
-import com.alibaba.fastjson.JSON;
+import cn.sell.mbg.sys.admin.UmsAdmin;
+import cn.sell.mbg.sys.admin.service.UmsAdminService;
+import cn.sell.mbg.sys.adminrole.service.UmsAdminRoleRelationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -19,8 +17,6 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.security.Principal;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**

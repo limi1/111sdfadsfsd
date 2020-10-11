@@ -37,20 +37,28 @@ sell-service-java
 ├───┼── listener -- 监听器
 ├───┼── task -- 定时任务执行器
 ├── app -- app服务
-├── comm
+├───┼── app -- 控制层
+├───┼── config -- 配置类信息
+├───┼── filter -- 过滤器
+├───┼── interceptor -- 拦截器
+├───┼── listener -- 监听器
+├───┼── task -- 定时任务执行器
+├── comm -- 公共模块
 ├───┼── result -- 统一返回报文格式封装
-├───┼── base
-├───┼── MySqlCrudServiceImpl -- 通用服务基类封装，
+├───┼── base -- 通用服务
+├───┼───┼── MySqlCrudServiceImpl -- 通用服务基类封装，
 ├───┼───┼── mapper -- tk.mybatis接口
 ├───┼───┴── service -- 通用服务接口
 ├── mbg -- service层
+├───┼── crm -- 客户相关
+├───┼── dms -- 营销相关
 ├───┼── oms -- 订单相关
 ├───┼── pms -- 订单相关
-├───┼── crm -- 客户相关
-├───┼── dms -- 分销相关
+├───┼── sys -- 系统相关
 ├───┼── erp -- 财务相关
 ├───┼── dms -- 文档相关
 ├───┼── bpm -- 流程相关
+├───┼── hrm -- 人力相关
 ├───┼───┼── mapper -- *dao mybatis
 ├───┼───┼── mapper -- *mapper tk.mybatis
 ├───┼───┴── service -- 业务层

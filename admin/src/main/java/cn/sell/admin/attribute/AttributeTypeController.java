@@ -3,8 +3,8 @@ package cn.sell.admin.attribute;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.attribute.ProductAttributeType;
-import cn.sell.mbg.attribute.service.AttributeTypeService;
+import cn.sell.mbg.pms.attribute.ProductAttributeType;
+import cn.sell.mbg.pms.attribute.service.AttributeTypeService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -15,7 +15,6 @@ import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 /**
  * @ClassName:AttributeCategory
