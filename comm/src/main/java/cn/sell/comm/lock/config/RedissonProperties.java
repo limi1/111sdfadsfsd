@@ -3,9 +3,8 @@ package cn.sell.comm.lock.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * @desc Redisson配置
- *
  * @author zhumaer
+ * @desc Redisson配置
  * @since 6/27/2018 11:29 PM
  */
 @ConfigurationProperties(prefix = "easy.lock.redisson")
@@ -15,7 +14,7 @@ public class RedissonProperties {
 
     private String password;
 
-    private int database=15;
+    private int database = 15;
 
     private ClusterServer clusterServer;
 
@@ -81,7 +80,7 @@ public class RedissonProperties {
         this.clusterServer = clusterServer;
     }
 
-    public static class ClusterServer{
+    public static class ClusterServer {
 
         private String[] nodeAddresses;
 

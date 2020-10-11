@@ -13,18 +13,18 @@ public class OmsOrder extends BasePO<Long> {
     /**
      * 订单id
      */
-    @ApiModelProperty(value = "订单id")
     @Id
+    @ApiModelProperty(value = "订单id")
     @GeneratedValue(generator = "JDBC")
     private Long id;
 
     /**
-     *
+     * 用户编号
      */
     private Long userId;
 
     /**
-     *
+     * 优惠卷id
      */
     private Long couponId;
 

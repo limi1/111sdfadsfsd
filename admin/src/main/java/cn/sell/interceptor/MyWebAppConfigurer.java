@@ -24,6 +24,10 @@ public class MyWebAppConfigurer extends WebMvcConfigurationSupport {
     public void addCorsMappings(CorsRegistry registry) {
         log.info("MyTdWebAppConfigurer.addCorsMappings");
         super.addCorsMappings(registry);
+        registry.addMapping("/rest/**")
+                .allowedHeaders("*")
+                .allowedMethods("POST","GET")
+                .allowedOrigins("*");
     }
 
     /**

@@ -7,6 +7,7 @@ import cn.sell.mbg.attribute.mapper.ProductAttributeParamsMapper;
 import cn.sell.mbg.ladder.PmsProductLadder;
 import cn.sell.mbg.ladder.mapper.PmsProductLadderMapper;
 import cn.sell.mbg.product.PmsProduct;
+import cn.sell.mbg.product.mapper.PmsProductDao;
 import cn.sell.mbg.product.mapper.PmsProductMapper;
 import cn.sell.mbg.product.service.PmsProductService;
 import cn.sell.mbg.product.view.PmsProductParam;
@@ -14,8 +15,8 @@ import cn.sell.mbg.reduction.PmsProductFullReduction;
 import cn.sell.mbg.reduction.mapper.PmsProductFullReductionMapper;
 import cn.sell.mbg.sku.PmsSkuStock;
 import cn.sell.mbg.sku.mapper.PmsSkuStockMapper;
-import cn.sell.mbg.userPrice.PmsUserPrice;
-import cn.sell.mbg.userPrice.mapper.PmsUserPriceMapper;
+import cn.sell.mbg.price.PmsUserPrice;
+import cn.sell.mbg.price.mapper.PmsUserPriceMapper;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ import java.util.List;
 public class PmsProductServiceImpl
         extends MySqlCrudServiceImpl<PmsProduct, Long>
         implements PmsProductService {
+
+    @Autowired
+    private PmsProductDao pmsProductDao;
 
     @Autowired
     private PmsProductMapper pmsProductMapper;
@@ -66,7 +70,7 @@ public class PmsProductServiceImpl
             pmsProductFullReductionMapper.insertList(productFullReductionList);
         }
 
-        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeParamsList();
+        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeValueList();
         if (!CollUtil.isEmpty(productAttributeValueList)) {
             productAttributeParamsMapper.insertList(productAttributeValueList);
         }
@@ -108,7 +112,7 @@ public class PmsProductServiceImpl
         ProductAttributeParams productAttributeParams = new ProductAttributeParams();
         productAttributeParams.setProductId(id);
         List<ProductAttributeParams> select = productAttributeParamsMapper.select(productAttributeParams);
-        pmsProductParam.setProductAttributeParamsList(select);
+        pmsProductParam.setProductAttributeValueList(select);
 
         PmsUserPrice pmsUserPrice = new PmsUserPrice();
         pmsUserPrice.setProductId(id);
@@ -121,6 +125,10 @@ public class PmsProductServiceImpl
         pmsProductParam.setSkuStockList(pmsSkuStocks);
 
         return pmsProductParam;
+    }
+
+    public PmsProductParam getProductDetailByIdResultByApp(int id) {
+        return pmsProductDao.getProductDetailByIdResultByApp(id);
     }
 
     @Override
@@ -140,7 +148,7 @@ public class PmsProductServiceImpl
             rowCount = rowCount + pmsProductFullReductionMapper.updateByPrimaryKeySelective(pmsProductFullReduction);
         }
 
-        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeParamsList();
+        List<ProductAttributeParams> productAttributeValueList = productParam.getProductAttributeValueList();
         for (ProductAttributeParams attributeParams : productAttributeValueList) {
             rowCount = rowCount + productAttributeParamsMapper.updateByPrimaryKeySelective(attributeParams);
         }
@@ -154,7 +162,6 @@ public class PmsProductServiceImpl
         List<PmsSkuStock> skuStockList = productParam.getSkuStockList();
         for (PmsSkuStock pmsSkuStock : skuStockList) {
             rowCount = rowCount + pmsSkuStockMapper.updateByPrimaryKeySelective(pmsSkuStock);
-
         }
 
         if (rowCount > 0) {
@@ -165,7 +172,7 @@ public class PmsProductServiceImpl
 
     @Override
     public boolean deleteProduct(Long id) {
-
+        // TODO: 商品如果有正在进行中的订单怎么处理。
         PmsProduct pmsProduct = pmsProductMapper.selectByPrimaryKey(id);
         pmsProductMapper.deleteByPrimaryKey(pmsProduct.getId());
 

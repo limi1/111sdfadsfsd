@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
  */
 
 @Headers("Content-Type:application/json")
-@FeignClient(value = "github-client", url = "http://127.0.0.1:20100/admin/rest/address")
+@FeignClient(name = "github-client", url = "http://127.0.0.1:20100/admin/rest/address")
 public interface TestService {
 
     @PostMapping("/list")

@@ -21,7 +21,6 @@ import java.util.Map;
  * @since 6/27/2018 11:29 PM
  */
 public class LockFactory {
-    Logger logger = LoggerFactory.getLogger(getClass());
 
     /**
      * RedissonClient中提供了好多种锁，还有其它很多实用的方法

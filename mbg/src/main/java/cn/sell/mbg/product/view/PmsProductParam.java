@@ -14,7 +14,7 @@ import cn.sell.mbg.attribute.ProductAttributeParams;
 import cn.sell.mbg.ladder.PmsProductLadder;
 import cn.sell.mbg.product.PmsProduct;
 import cn.sell.mbg.sku.PmsSkuStock;
-import cn.sell.mbg.userPrice.PmsUserPrice;
+import cn.sell.mbg.price.PmsUserPrice;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -23,9 +23,13 @@ import java.util.List;
 /**
  * 创建和修改商品时使用的参数
  * Created by macro on 2018/4/26.
+ *
  */
 @Data
 public class PmsProductParam extends PmsProduct {
+
+    //商品所选分类的父id
+    private Long cateParentId;
 
     @ApiModelProperty("商品阶梯价格设置")
     private List<PmsProductLadder> productLadderList;
@@ -40,7 +44,7 @@ public class PmsProductParam extends PmsProduct {
     private List<PmsSkuStock> skuStockList;
 
     @ApiModelProperty("商品参数及自定义规格属性")
-    private List<ProductAttributeParams> productAttributeParamsList;
+    private List<ProductAttributeParams> productAttributeValueList;
 
 //    @ApiModelProperty("专题和商品关系")
 //    private List<CmsSubjectProductRelation> subjectProductRelationList;

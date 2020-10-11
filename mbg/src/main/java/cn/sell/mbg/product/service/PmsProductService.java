@@ -3,6 +3,9 @@ package cn.sell.mbg.product.service;
 import cn.sell.comm.base.service.MyBaseService;
 import cn.sell.mbg.product.PmsProduct;
 import cn.sell.mbg.product.view.PmsProductParam;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 public interface PmsProductService extends MyBaseService<PmsProduct, Long> {
 
@@ -29,6 +32,14 @@ public interface PmsProductService extends MyBaseService<PmsProduct, Long> {
      * @return
      */
     PmsProductParam getProductById(Long id);
+
+    /**
+     * app
+     * 获取商品信息
+     *
+     * @return
+     */
+    public PmsProductParam getProductDetailByIdResultByApp(int id);
 
     /**
      * 级联删除商品信息

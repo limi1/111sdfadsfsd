@@ -9,7 +9,7 @@
 - 移动端：[www.baidu.com](www.baidu.com)
 - web端：[www.baidu.com](www.baidu.com)
 - 服务端：[https://gitee.com/limihome/sell-service-java](https://gitee.com/limihome/sell-service-java)
-- 后台管理：[https://gitee.com/limihome/sell-admin-web(https://gitee.com/limihome/sell-admin-web)
+- 后台管理：[https://gitee.com/limihome/sell-admin-web](https://gitee.com/limihome/sell-admin-web)
 
 # 技术选型
 
@@ -21,34 +21,40 @@
 |   apidoc   |    接口文档    |           https://apidocjs.com/            |
 |  xxl-job   |    定时任务    |      https://www.xuxueli.com/xxl-job/      |
 |   WxJava   |  微信开发sdk   | https://gitee.com/binary/weixin-java-tools |
-|   lombok   | 没有项目会报错 |         https://projectlombok.org/         |
+|   lombok   | 没有。项目会报错 |         https://projectlombok.org/         |
 |   Hutool   |小而全的Java工具类库|       https://www.hutool.cn/docs/#/         |
+|   redis   |内存中的数据结构存储系统(key-value存储系统)|       http://www.redis.cn/         |
 
 # 项目结构
 
 ```lua
 sell-service-java
 ├── admin -- 后台系统服务
-	├── admin -- 控制层
-	├── config -- 配置类信息
-	├── filter -- 过滤器
-	├── interceptor -- 拦截器
-	├── listener -- 监听器
-	├── task -- 定时任务执行器
-
+├───┼── admin -- 控制层
+├───┼── config -- 配置类信息
+├───┼── filter -- 过滤器
+├───┼── interceptor -- 拦截器
+├───┼── listener -- 监听器
+├───┼── task -- 定时任务执行器
 ├── app -- app服务
 ├── comm
-	├── result -- 统一返回报文格式封装
-	├── base 
-		MySqlCrudServiceImpl -- 通用服务基类封装，
-		├── mapper -- tk.mybatis接口
-		├── service -- 通用服务接口
-
-├── mbg
-	├── mapper -- *dao mybatis
-	├── mapper -- *mapper tk.mybatis
-	├── service -- 业务层
-
+├───┼── result -- 统一返回报文格式封装
+├───┼── base
+├───┼── MySqlCrudServiceImpl -- 通用服务基类封装，
+├───┼───┼── mapper -- tk.mybatis接口
+├───┼───┴── service -- 通用服务接口
+├── mbg -- service层
+├───┼── oms 订单相关
+├───┼── pms 订单相关
+├───┼── CRM 客户相关
+├───┼── DMS 分销相关
+├───┼── PDM 产品相关
+├───┼── ERP 财务相关
+├───┼── DMS 文档相关
+├───┼── BPM 流程相关
+├───┼───┼── mapper -- *dao mybatis
+├───┼───┼── mapper -- *mapper tk.mybatis
+├───┼───┴── service -- 业务层
 ├── dataSource -- 数据库
-├── xxl-job-admin -- 定时任务 可直接启动
+└── xxl-job-admin -- 定时任务 可直接启动
 ```

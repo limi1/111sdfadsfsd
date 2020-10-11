@@ -1,7 +1,7 @@
-package cn.sell.mbg.userPrice.mapper;
+package cn.sell.mbg.price.mapper;
 
 import cn.sell.comm.base.mapper.MyBaseMapper;
-import cn.sell.mbg.userPrice.PmsUserPrice;
+import cn.sell.mbg.price.PmsUserPrice;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper

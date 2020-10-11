@@ -96,7 +96,6 @@ public class CategoryController {
     public PageVO<PmsProductCategory> list(@RequestBody PmsProductCategory productCategory,
                                 @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
                                 @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
-
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(productCategory);
         return productCategoryServiceImpl.selectPage(pageQO);

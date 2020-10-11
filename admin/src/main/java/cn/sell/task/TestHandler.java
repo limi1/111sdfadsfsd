@@ -24,7 +24,7 @@ public class TestHandler {
      */
     @XxlJob("demoJobHandler")
     public ReturnT<String> demoJobHandler(String param) throws Exception {
-        XxlJobLogger.log("XXL-JOB, Hello World. {}", param);
+        XxlJobLogger.log("XXL-JOB, Hello World. {}", param); // 输出在调度器的日志中
         log.info("XXL-JOB, Hello World. {}", param);
         for (int i = 0; i < 5; i++) {
             XxlJobLogger.log("beat at:" + i);
