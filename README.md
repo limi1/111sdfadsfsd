@@ -1,15 +1,15 @@
 # Sell
 
 单体商户类的电商系统
-
-包含：web、h5、Android、Ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统
+该项目为前后端分离项目的后台部分。
+整体项目包含：Web、H5、Android、Ios、微信小程序、抖音小程序、支付宝小程序、后台管理系统、后台
 
 # 项目地址
 
 - 移动端：[www.baidu.com](www.baidu.com)
 - web端：[www.baidu.com](www.baidu.com)
-- 服务端：[https://gitee.com/limihome/sell-service-java](www.baidu.com)
-- 后台管理：[https://gitee.com/limihome/sell-admin-web](www.baidu.com)
+- 服务端：[https://gitee.com/limihome/](www.baidu.com)
+- 后台管理：[https://gitee.com/limihome/](www.baidu.com)
 
 # 技术选型
 
@@ -44,11 +44,11 @@ sell-service-java
 ├───┼── listener -- 监听器
 ├───┼── task -- 定时任务执行器
 ├── comm -- 公共模块
-├───┼── result -- 统一返回报文格式封装
 ├───┼── base -- 通用服务
 ├───┼───┼── MySqlCrudServiceImpl -- 通用服务基类封装，
 ├───┼───┼── mapper -- tk.mybatis接口
-├───┼───┴── service -- 通用服务接口
+├───┼───┼── service -- 通用服务接口
+├───┼── result -- 统一返回报文格式封装
 ├── mbg -- service层
 ├───┼── crm -- 客户相关
 ├───┼── dms -- 营销相关
@@ -59,6 +59,7 @@ sell-service-java
 ├───┼── dms -- 文档相关
 ├───┼── bpm -- 流程相关
 ├───┼── hrm -- 人力相关
+├───┼── Generator -- 反向生成dao
 ├───┼───┼── mapper -- *dao mybatis
 ├───┼───┼── mapper -- *mapper tk.mybatis
 ├───┼───┴── service -- 业务层
