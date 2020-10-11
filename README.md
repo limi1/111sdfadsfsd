@@ -8,8 +8,8 @@
 
 - 移动端：[www.baidu.com](www.baidu.com)
 - web端：[www.baidu.com](www.baidu.com)
-- 服务端：[https://gitee.com/limihome/sell-service-java](https://gitee.com/limihome/sell-service-java)
-- 后台管理：[https://gitee.com/limihome/sell-admin-web](https://gitee.com/limihome/sell-admin-web)
+- 服务端：[https://gitee.com/limihome/sell-service-java](www.baidu.com)
+- 后台管理：[https://gitee.com/limihome/sell-admin-web](www.baidu.com)
 
 # 技术选型
 
@@ -44,14 +44,13 @@ sell-service-java
 ├───┼───┼── mapper -- tk.mybatis接口
 ├───┼───┴── service -- 通用服务接口
 ├── mbg -- service层
-├───┼── oms 订单相关
-├───┼── pms 订单相关
-├───┼── CRM 客户相关
-├───┼── DMS 分销相关
-├───┼── PDM 产品相关
-├───┼── ERP 财务相关
-├───┼── DMS 文档相关
-├───┼── BPM 流程相关
+├───┼── oms -- 订单相关
+├───┼── pms -- 订单相关
+├───┼── crm -- 客户相关
+├───┼── dms -- 分销相关
+├───┼── erp -- 财务相关
+├───┼── dms -- 文档相关
+├───┼── bpm -- 流程相关
 ├───┼───┼── mapper -- *dao mybatis
 ├───┼───┼── mapper -- *mapper tk.mybatis
 ├───┼───┴── service -- 业务层
