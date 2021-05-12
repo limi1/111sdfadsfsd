@@ -1,7 +1,7 @@
 package cn.sell.mbg.sys.sms.service;
 
 
-public interface IDysmsService {
+public interface IDySmsService {
 
     /**
      * 短信发送API

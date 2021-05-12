@@ -4,24 +4,25 @@ import cn.sell.comm.model.po.BasePO;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.util.Date;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import java.util.Date;
 
 @Data
 public class UmsUser extends BasePO<Long> {
-
     /**
-     * id
+     *
      */
     @Id
     @GeneratedValue(generator = "JDBC")
+    @ApiModelProperty(value = "用户编号")
     private Long id;
 
     /**
      *
      */
-    private Long memberLevelId;
+    @ApiModelProperty(value = "用户等级编号")
+    private Long userLevelId;
 
     /**
      * 用户名
@@ -48,10 +49,16 @@ public class UmsUser extends BasePO<Long> {
     private String phone;
 
     /**
-     * 帐号启用状态:0->启用；1->禁用
+     * 帐号启用状态:0->禁用；1->启用
      */
-    @ApiModelProperty(value = "帐号启用状态:0->启用；1->禁用")
+    @ApiModelProperty(value = "帐号启用状态:0->禁用；1->启用")
     private Integer status;
+
+    /**
+     * 注册时间
+     */
+    @ApiModelProperty(value = "注册时间")
+    private String createTime;
 
     /**
      * 头像
@@ -120,17 +127,18 @@ public class UmsUser extends BasePO<Long> {
     private Integer historyIntegration;
 
     /**
-     * websockt在线状态，0：离线，1：在线
+     * 是否在线
      */
-    @ApiModelProperty(value = "websockt在线状态，0：离线，1：在线")
+    @ApiModelProperty(value = "是否在线")
     private Integer onLineStatus;
 
-    /**
-     * 收货地址
-     */
-    @ApiModelProperty(value = "收货地址")
-    private String receiverDetailAddress;
+    @Override
+    public Long getId() {
+        return id;
+    }
 
-
-    private static final long serialVersionUID = 1L;
+    @Override
+    public void setId(Long id) {
+        this.id = id;
+    }
 }

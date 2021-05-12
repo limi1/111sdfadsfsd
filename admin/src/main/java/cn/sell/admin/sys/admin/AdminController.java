@@ -45,48 +45,6 @@ public class AdminController {
     @Autowired
     private UmsAdminRoleRelationService umsAdminRoleRelationService;
 
-    /**
-     * @api {POST} /rest/admin/list list
-     * @apiVersion 1.0.0
-     * @apiGroup 后台用户管理
-     * @apiName list
-     * @apiParam (请求参数) {Number} pageSize
-     * @apiParam (请求参数) {Number} pageNum
-     * @apiParamExample 请求参数示例
-     * pageSize=3710&pageNum=6436
-     * @apiParam (请求体) {Number} id
-     * @apiParam (请求体) {String} username
-     * @apiParam (请求体) {String} password
-     * @apiParam (请求体) {String} icon 头像
-     * @apiParam (请求体) {String} email 邮箱
-     * @apiParam (请求体) {String} nickName 昵称
-     * @apiParam (请求体) {String} note 备注信息
-     * @apiParam (请求体) {Number} loginTime 最后登录时间
-     * @apiParam (请求体) {Number} status 帐号启用状态：0->禁用；1->启用
-     * @apiParamExample 请求体示例
-     * {"note":"t","nickName":"Lwxk","icon":"A","updateUser":"2xn2dU","updateTime":"Hih","version":"t4WjLV","password":"wUP","loginTime":1409491560959,"createTime":"lmyJqe","createUser":"dMOhDg","id":6753,"email":"FL","username":"ygu","status":8871}
-     * @apiSuccess (响应结果) {Number} pageNum
-     * @apiSuccess (响应结果) {Number} pageSize
-     * @apiSuccess (响应结果) {Number} total
-     * @apiSuccess (响应结果) {Number} pages
-     * @apiSuccess (响应结果) {Array} list
-     * @apiSuccess (响应结果) {Number} list.id
-     * @apiSuccess (响应结果) {String} list.username
-     * @apiSuccess (响应结果) {String} list.password
-     * @apiSuccess (响应结果) {String} list.icon 头像
-     * @apiSuccess (响应结果) {String} list.email 邮箱
-     * @apiSuccess (响应结果) {String} list.nickName 昵称
-     * @apiSuccess (响应结果) {String} list.note 备注信息
-     * @apiSuccess (响应结果) {Number} list.loginTime 最后登录时间
-     * @apiSuccess (响应结果) {Number} list.status 帐号启用状态：0->禁用；1->启用
-     * @apiSuccess (响应结果) {String} list.version 版本号
-     * @apiSuccess (响应结果) {String} list.createUser 创建人
-     * @apiSuccess (响应结果) {String} list.createTime 创建时间
-     * @apiSuccess (响应结果) {String} list.updateUser 修改人
-     * @apiSuccess (响应结果) {String} list.updateTime 修改时间
-     * @apiSuccessExample 响应结果示例
-     * {"total":1585,"pages":8595,"pageSize":2973,"list":[{"note":"1CQ0zZ27","nickName":"F","icon":"PTAkp0RcZA","updateUser":"3BB5EKsTp","updateTime":"io","version":"vg","password":"dQrNFQ","loginTime":803950336212,"createTime":"83fh4tb","createUser":"yi0m","id":487,"email":"vvmaYklp","username":"Nd0","status":2443}],"pageNum":452}
-     */
     @ApiOperation("管理员管理：支持条件、分页、排序查询，不支持模糊查询")
     @PostMapping("/list")
     public PageVO<UmsAdmin> list(@RequestBody UmsAdmin umsAdmin,

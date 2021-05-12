@@ -1,10 +1,10 @@
-package cn.sell.app.sys.dysms;
+package cn.sell.app.sys.idysms;
 
 
 import cn.sell.comm.lock.annotation.EasyLock;
 import cn.sell.comm.lock.model.LockType;
 import cn.sell.mbg.sys.sms.constants.SmsConstants;
-import cn.sell.mbg.sys.sms.service.IDysmsService;
+import cn.sell.mbg.sys.sms.service.IDySmsService;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import io.swagger.annotations.Api;
@@ -25,6 +25,8 @@ import java.util.regex.Pattern;
 
 /**
  * 短信业务
+ *
+ * parameter
  */
 @Log4j2
 @RestController
@@ -34,10 +36,10 @@ import java.util.regex.Pattern;
         @ApiResponse(code = 4001, message = "系统异常")
 })
 @RequestMapping(value = "/rest/sms", method = {RequestMethod.GET, RequestMethod.POST})
-public class IDysmsController {
+public class IDySmsController {
 
     @Autowired
-    private IDysmsService idysmsService;
+    private IDySmsService idysmsService;
 
     /**
      * 短信发送

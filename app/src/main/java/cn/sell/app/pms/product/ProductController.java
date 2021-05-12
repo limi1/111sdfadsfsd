@@ -36,122 +36,8 @@ public class ProductController {
     @Autowired
     private PmsProductService productService;
 
-    /**
-     * @return
-     * @api {POST} /rest/product/list list
-     * @apiVersion 1.0.0
-     * @apiGroup 商品管理
-     * @apiName 查询
-     * @apiParam (请求参数) {Number} pageSize
-     * @apiParam (请求参数) {Number} pageNum
-     * @apiParamExample 请求参数示例
-     * pageSize=9294&pageNum=718
-     * @apiParam (请求体) {Number} id id
-     * @apiParam (请求体) {Number} brandId 品牌id
-     * @apiParam (请求体) {Number} productCategoryId 品牌分类id
-     * @apiParam (请求体) {Number} feightTemplateId 运费模版id
-     * @apiParam (请求体) {Number} productAttributeCategoryId 品牌属性分类id
-     * @apiParam (请求体) {String} name 商品名称
-     * @apiParam (请求体) {String} pic 图片
-     * @apiParam (请求体) {String} productSn 货号
-     * @apiParam (请求体) {Number} publishStatus 上架状态：0->下架；1->上架
-     * @apiParam (请求体) {Number} newStatus 新品状态:0->不是新品；1->新品
-     * @apiParam (请求体) {Number} recommandStatus 推荐状态；0->不推荐；1->推荐
-     * @apiParam (请求体) {Number} verifyStatus 审核状态：0->未审核；1->审核通过
-     * @apiParam (请求体) {Number} sort 排序
-     * @apiParam (请求体) {Number} sale 销量
-     * @apiParam (请求体) {Number} price 价格
-     * @apiParam (请求体) {Number} promotionPrice 促销价格
-     * @apiParam (请求体) {Number} giftGrowth 赠送的成长值
-     * @apiParam (请求体) {Number} giftPoint 赠送的积分
-     * @apiParam (请求体) {Number} usePointLimit 限制使用的积分数
-     * @apiParam (请求体) {String} subTitle 副标题
-     * @apiParam (请求体) {String} description 商品描述
-     * @apiParam (请求体) {Number} originalPrice 市场价
-     * @apiParam (请求体) {Number} stock 库存
-     * @apiParam (请求体) {Number} lowStock 库存预警值
-     * @apiParam (请求体) {String} unit 单位
-     * @apiParam (请求体) {Number} weight 商品重量，默认为克
-     * @apiParam (请求体) {Number} previewStatus 是否为预告商品：0->不是；1->是
-     * @apiParam (请求体) {String} serviceIds 以逗号分割的产品服务：1->无忧退货；2->快速退款；3->免费包邮
-     * @apiParam (请求体) {String} keywords 关键字
-     * @apiParam (请求体) {String} note 备注
-     * @apiParam (请求体) {String} albumPics 画册图片，连产品图片限制为5张，以逗号分割
-     * @apiParam (请求体) {String} detailTitle 详情标题
-     * @apiParam (请求体) {String} detailDesc 详情描述
-     * @apiParam (请求体) {String} detailHtml 产品详情网页内容
-     * @apiParam (请求体) {String} detailMobileHtml 移动端网页详情
-     * @apiParam (请求体) {Number} promotionStartTime 促销开始时间
-     * @apiParam (请求体) {Number} promotionEndTime 促销结束时间
-     * @apiParam (请求体) {Number} promotionPerLimit 活动限购数量
-     * @apiParam (请求体) {Number} promotionType 促销类型：0->没有促销使用原价;1->使用促销价；2->使用会员价；3->使用阶梯价格；4->使用满减价格；5->限时购
-     * @apiParam (请求体) {String} productCategoryName 产品分类名称
-     * @apiParam (请求体) {String} brandName 品牌名称
-     * @apiParam (请求体) {Number} deleteStatus 删除状态：0->未删除；1->已删除
-     * @apiParam (请求体) {String} version 版本号
-     * @apiParam (请求体) {String} createUser 创建人
-     * @apiParam (请求体) {String} createTime 创建时间
-     * @apiParam (请求体) {String} updateUser 修改人
-     * @apiParam (请求体) {String} updateTime 修改时间
-     * @apiParamExample 请求体示例
-     * {"note":"q2xG1","newStatus":8766,"originalPrice":4833.404713585017,"keywords":"p3Ssa","promotionPrice":2753.7586842531705,"productCategoryName":"OocBT0j","feightTemplateId":5019,"description":"o2dc2","lowStock":8652,"pic":"BqloQipbM6","productCategoryId":1982,"recommandStatus":1269,"verifyStatus":9323,"subTitle":"e9pAP","price":1510.6463901445532,"usePointLimit":1582,"deleteStatus":3733,"id":6390,"giftGrowth":9855,"stock":7210,"publishStatus":2420,"promotionType":3841,"brandName":"BNLmim","productSn":"FBVW","albumPics":"DQlu","productAttributeCategoryId":2168,"promotionStartTime":1679274141000,"weight":5001.000711894837,"detailTitle":"yWgurFG","updateUser":"pjh","detailHtml":"O47RwHGfl","updateTime":"fPHOwcdtc","sort":7398,"giftPoint":2075,"version":"K0D","promotionPerLimit":9502,"detailDesc":"Ky","sale":6968,"unit":"rqK2","serviceIds":"r3Mcn","detailMobileHtml":"IH","createTime":"QiVFsiDCb","brandId":1774,"name":"aUr6zE8pag","previewStatus":8388,"createUser":"TpiRG2Ww","promotionEndTime":226164435400}
-     * @apiSuccess (响应结果) {Number} pageNum
-     * @apiSuccess (响应结果) {Number} pageSize
-     * @apiSuccess (响应结果) {Number} total
-     * @apiSuccess (响应结果) {Number} pages
-     * @apiSuccess (响应结果) {Array} list
-     * @apiSuccess (响应结果) {Number} list.id id
-     * @apiSuccess (响应结果) {Number} list.brandId 品牌id
-     * @apiSuccess (响应结果) {Number} list.productCategoryId 品牌分类id
-     * @apiSuccess (响应结果) {Number} list.feightTemplateId 运费模版id
-     * @apiSuccess (响应结果) {Number} list.productAttributeCategoryId 品牌属性分类id
-     * @apiSuccess (响应结果) {String} list.name 商品名称
-     * @apiSuccess (响应结果) {String} list.pic 图片
-     * @apiSuccess (响应结果) {String} list.productSn 货号
-     * @apiSuccess (响应结果) {Number} list.publishStatus 上架状态：0->下架；1->上架
-     * @apiSuccess (响应结果) {Number} list.newStatus 新品状态:0->不是新品；1->新品
-     * @apiSuccess (响应结果) {Number} list.recommandStatus 推荐状态；0->不推荐；1->推荐
-     * @apiSuccess (响应结果) {Number} list.verifyStatus 审核状态：0->未审核；1->审核通过
-     * @apiSuccess (响应结果) {Number} list.sort 排序
-     * @apiSuccess (响应结果) {Number} list.sale 销量
-     * @apiSuccess (响应结果) {Number} list.price 价格
-     * @apiSuccess (响应结果) {Number} list.promotionPrice 促销价格
-     * @apiSuccess (响应结果) {Number} list.giftGrowth 赠送的成长值
-     * @apiSuccess (响应结果) {Number} list.giftPoint 赠送的积分
-     * @apiSuccess (响应结果) {Number} list.usePointLimit 限制使用的积分数
-     * @apiSuccess (响应结果) {String} list.subTitle 副标题
-     * @apiSuccess (响应结果) {String} list.description 商品描述
-     * @apiSuccess (响应结果) {Number} list.originalPrice 市场价
-     * @apiSuccess (响应结果) {Number} list.stock 库存
-     * @apiSuccess (响应结果) {Number} list.lowStock 库存预警值
-     * @apiSuccess (响应结果) {String} list.unit 单位
-     * @apiSuccess (响应结果) {Number} list.weight 商品重量，默认为克
-     * @apiSuccess (响应结果) {Number} list.previewStatus 是否为预告商品：0->不是；1->是
-     * @apiSuccess (响应结果) {String} list.serviceIds 以逗号分割的产品服务：1->无忧退货；2->快速退款；3->免费包邮
-     * @apiSuccess (响应结果) {String} list.keywords 关键字
-     * @apiSuccess (响应结果) {String} list.note 备注
-     * @apiSuccess (响应结果) {String} list.albumPics 画册图片，连产品图片限制为5张，以逗号分割
-     * @apiSuccess (响应结果) {String} list.detailTitle 详情标题
-     * @apiSuccess (响应结果) {String} list.detailDesc 详情描述
-     * @apiSuccess (响应结果) {String} list.detailHtml 产品详情网页内容
-     * @apiSuccess (响应结果) {String} list.detailMobileHtml 移动端网页详情
-     * @apiSuccess (响应结果) {Number} list.promotionStartTime 促销开始时间
-     * @apiSuccess (响应结果) {Number} list.promotionEndTime 促销结束时间
-     * @apiSuccess (响应结果) {Number} list.promotionPerLimit 活动限购数量
-     * @apiSuccess (响应结果) {Number} list.promotionType 促销类型：0->没有促销使用原价;1->使用促销价；2->使用会员价；3->使用阶梯价格；4->使用满减价格；5->限时购
-     * @apiSuccess (响应结果) {String} list.productCategoryName 产品分类名称
-     * @apiSuccess (响应结果) {String} list.brandName 品牌名称
-     * @apiSuccess (响应结果) {Number} list.deleteStatus 删除状态：0->未删除；1->已删除
-     * @apiSuccess (响应结果) {String} list.version 版本号
-     * @apiSuccess (响应结果) {String} list.createUser 创建人
-     * @apiSuccess (响应结果) {String} list.createTime 创建时间
-     * @apiSuccess (响应结果) {String} list.updateUser 修改人
-     * @apiSuccess (响应结果) {String} list.updateTime 修改时间
-     * @apiSuccessExample 响应结果示例
-     * {"total":6675,"pages":2562,"pageSize":57,"list":[{"note":"8StDvbPQuS","newStatus":2691,"originalPrice":1125.314375336548,"keywords":"VI62Hq","promotionPrice":8208.9435249092,"productCategoryName":"OOp","feightTemplateId":7979,"description":"pAW420qzj","lowStock":9693,"pic":"vm","productCategoryId":8076,"recommandStatus":5276,"verifyStatus":2720,"subTitle":"xnhfEKZx","price":5871.142428200869,"usePointLimit":798,"deleteStatus":9402,"id":3361,"giftGrowth":1419,"stock":8683,"publishStatus":3423,"promotionType":7142,"brandName":"yT","productSn":"L4PdAI","albumPics":"pgMLlofY","productAttributeCategoryId":548,"promotionStartTime":713433669960,"weight":4750.01873044824,"detailTitle":"BgEiP","updateUser":"Lu8Qa","detailHtml":"5a","updateTime":"ZNLOlBf","sort":2313,"giftPoint":3120,"version":"IjF4IaWr0","promotionPerLimit":9145,"detailDesc":"61Uv2sR","sale":2922,"unit":"S","serviceIds":"ih0","detailMobileHtml":"K","createTime":"UP","brandId":2338,"name":"1AFJQ4","previewStatus":7924,"createUser":"ZLp","promotionEndTime":620145863815}],"pageNum":1417}
-     */
     @ApiOperation("查询商品表数据，支持条件、分页查询，不支持模糊查询")
-    @PostMapping("/info")
+    @GetMapping("/list")
     public PageVO<PmsProduct> list(
             @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
             @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
@@ -165,5 +51,11 @@ public class ProductController {
     public PmsProductParam getProductDetailByIdResultByApp(@PathVariable("id") Integer id) throws Exception {
         return productService.getProductDetailByIdResultByApp(id);
     }
+
+//    @ApiOperation("商品信息：商品详情")
+//    @GetMapping("/detail/{id}") await
+//    public PmsProductParam getProductById(@PathVariable("id") Long id) throws Exception {
+//        return productService.getProductById(id);
+//    }
 
 }

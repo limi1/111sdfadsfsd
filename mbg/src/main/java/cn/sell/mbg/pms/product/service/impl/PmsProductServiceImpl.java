@@ -127,6 +127,7 @@ public class PmsProductServiceImpl
         return pmsProductParam;
     }
 
+    @Override
     public PmsProductParam getProductDetailByIdResultByApp(int id) {
         return pmsProductDao.getProductDetailByIdResultByApp(id);
     }

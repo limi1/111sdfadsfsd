@@ -5,7 +5,7 @@ import cn.sell.comm.lock.annotation.EasyLock;
 import cn.sell.comm.lock.model.LockType;
 import cn.sell.comm.util.DateUtil;
 import cn.sell.mbg.sys.sms.constants.SmsConstants;
-import cn.sell.mbg.sys.sms.service.IDysmsService;
+import cn.sell.mbg.sys.sms.service.IDySmsService;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import io.swagger.annotations.Api;
@@ -40,7 +40,7 @@ import java.util.regex.Pattern;
 public class IDysmsController {
 
     @Autowired
-    private IDysmsService idysmsService;
+    private IDySmsService idysmsService;
 
     /**
      * 短信发送
