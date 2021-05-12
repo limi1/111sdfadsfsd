@@ -57,27 +57,6 @@ public class AttributeTypeController {
         return productAttributeCategories;
     }
 
-    /**
-     * @api {POST} /rest/attribute/category/add add
-     * @apiVersion 1.0.0
-     * @apiGroup 属性分类
-     * @apiName add
-     * @apiDescription 属性分类：新增
-     * @apiParam (请求体) {Number} id id
-     * @apiParam (请求体) {String} name 名称
-     * @apiParam (请求体) {Number} attributeCount 属性数量
-     * @apiParam (请求体) {Number} paramCount 参数数量
-     * @apiParam (请求体) {String} version 版本号
-     * @apiParam (请求体) {String} createUser 创建人
-     * @apiParam (请求体) {String} createTime 创建时间
-     * @apiParam (请求体) {String} updateUser 修改人
-     * @apiParam (请求体) {String} updateTime 修改时间
-     * @apiParamExample 请求体示例
-     * {"paramCount":9046,"createTime":"aJfM","name":"4WYgk","attributeCount":8739,"updateUser":"ZkJg","createUser":"rB7I1cmUW","updateTime":"A6G0","id":484,"version":"Yn5L6ic"}
-     * @apiSuccess (响应结果) {Number} response
-     * @apiSuccessExample 响应结果示例
-     * 6176
-     */
     @ApiOperation("类型管理：新增")
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeType attributeCategory) throws Exception {
@@ -85,27 +64,6 @@ public class AttributeTypeController {
         return attributeTypeServiceImpl.insert(attributeCategory);
     }
 
-    /**
-     * @api {POST} /rest/attribute/category/update update
-     * @apiVersion 1.0.0
-     * @apiGroup 属性分类
-     * @apiName update
-     * @apiDescription 属性分类：修改
-     * @apiParam (请求体) {Number} id id
-     * @apiParam (请求体) {String} name 名称
-     * @apiParam (请求体) {Number} attributeCount 属性数量
-     * @apiParam (请求体) {Number} paramCount 参数数量
-     * @apiParam (请求体) {String} version 版本号
-     * @apiParam (请求体) {String} createUser 创建人
-     * @apiParam (请求体) {String} createTime 创建时间
-     * @apiParam (请求体) {String} updateUser 修改人
-     * @apiParam (请求体) {String} updateTime 修改时间
-     * @apiParamExample 请求体示例
-     * {"paramCount":178,"createTime":"6","name":"5pgfTw","attributeCount":9334,"updateUser":"r3V","createUser":"64","updateTime":"SPXUggxQZ7","id":1487,"version":"81jLkIc5vG"}
-     * @apiSuccess (响应结果) {Number} response
-     * @apiSuccessExample 响应结果示例
-     * 4326
-     */
     @ApiOperation("类型管理：修改")
     @PostMapping("/update")
     public int update(@RequestBody ProductAttributeType attributeCategory) {
@@ -113,19 +71,6 @@ public class AttributeTypeController {
         return attributeTypeServiceImpl.updateByPkSelective(attributeCategory.getId(),attributeCategory);
     }
 
-    /**
-     * @api {POST} /rest/attribute/category/delete/{id} delete
-     * @apiVersion 1.0.0
-     * @apiGroup 属性分类
-     * @apiName delete
-     * @apiDescription 属性分类：删除
-     * @apiParam (请求参数) {Number} id
-     * @apiParamExample 请求参数示例
-     * id=5110
-     * @apiSuccess (响应结果) {Number} response
-     * @apiSuccessExample 响应结果示例
-     * 3407
-     */
     @ApiOperation("类型管理：删除")
     @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {

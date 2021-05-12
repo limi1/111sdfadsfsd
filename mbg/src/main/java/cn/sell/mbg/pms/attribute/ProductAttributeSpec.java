@@ -76,7 +76,7 @@ public class ProductAttributeSpec extends BasePO<Long> {
      * 相同属性产品是否关联；0->不关联；1->关联
      */
     @ApiModelProperty(value = "相同属性产品是否关联；0->不关联；1->关联")
-    private Integer relatedStatus;
+        private Integer relatedStatus;
 
     /**
      * 是否支持手动新增；0->不支持；1->支持

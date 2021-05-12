@@ -71,7 +71,8 @@ public class ProductController {
 
     @ApiOperation("商品表数据：修改所有关联数据")
     @PostMapping("/update/{id}")
-    public boolean update(@PathVariable("id") Long id,@RequestBody PmsProductParam pmsProductParam) {
+    public boolean update(@PathVariable("id") Long id,
+                          @RequestBody PmsProductParam pmsProductParam) {
         Assert.notNull(id, "id is not null [ 主键不能为空 ]");
         return productService.updateProduct(pmsProductParam);
     }

@@ -56,7 +56,6 @@ public class AttributeSpecController {
     }
 
 
-
     @ApiOperation("商品规格：修改")
     @PostMapping("/update")
     public int update(@RequestBody ProductAttributeSpec attributeSpec) {
@@ -64,19 +63,6 @@ public class AttributeSpecController {
         return attributeSpecServiceImpl.updateByPkSelective(attributeSpec.getId(),attributeSpec);
     }
 
-    /**
-     * @api {POST} /rest/attribute/delete/{id} delete
-     * @apiVersion 1.0.0
-     * @apiGroup 商品属性管理
-     * @apiName delete
-     * @apiDescription 商品属性管理：删除
-     * @apiParam (请求参数) {Number} id
-     * @apiParamExample 请求参数示例
-     * id=9101
-     * @apiSuccess (响应结果) {Number} response
-     * @apiSuccessExample 响应结果示例
-     * 9779
-     */
     @ApiOperation("商品规格：删除")
     @GetMapping("/delete/{id}")
     public int delete(@PathVariable("id") Long id) {
