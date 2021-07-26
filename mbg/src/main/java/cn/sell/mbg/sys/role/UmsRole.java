@@ -63,10 +63,12 @@ public class UmsRole extends BasePO<Long> {
         this.adminCount = adminCount;
     }
 
+    @Override
     public String getCreateTime() {
         return createTime;
     }
 
+    @Override
     public void setCreateTime(String createTime) {
         this.createTime = createTime;
     }

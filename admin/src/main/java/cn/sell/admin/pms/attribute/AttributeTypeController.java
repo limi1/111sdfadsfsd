@@ -57,6 +57,7 @@ public class AttributeTypeController {
         return productAttributeCategories;
     }
 
+
     @ApiOperation("类型管理：新增")
     @PostMapping("/add")
     public Long add(@RequestBody ProductAttributeType attributeCategory) throws Exception {

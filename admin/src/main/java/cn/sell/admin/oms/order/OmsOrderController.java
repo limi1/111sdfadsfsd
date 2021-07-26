@@ -42,6 +42,7 @@ public class OmsOrderController {
                                  @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) {
         PageQO pageQO = new PageQO(pageNum, pageSize);
         pageQO.setCondition(order);
+        pageQO.setOrderBy("create_time DESC");
         return orderService.selectPage(pageQO);
     }
 

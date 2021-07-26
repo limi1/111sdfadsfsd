@@ -4,6 +4,7 @@ import cn.hutool.poi.excel.ExcelReader;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
+import cn.sell.mbg.sys.sequence.service.MysqlSequence;
 import cn.sell.mbg.test.po.Testa;
 import cn.sell.mbg.test.service.TestService;
 import cn.sell.comm.result.annotation.ResponseResult;
@@ -37,62 +38,26 @@ public class TestController {
 
 
     @Autowired
-    private TestService testService;
+    private MysqlSequence mysqlSequence;
 
     @GetMapping("/excel")
     public void asdf() throws Exception {
-        ExcelReader reader = ExcelUtil.getReader("C:\\Users\\13924\\Desktop\\成本.xlsx");
-        List<List<Object>> readAll = reader.read();
-        List<Object> headOne = null;
-        List<Object> headTwo = null;
-        for(int i = 0;i<readAll.size();i++){
-            List<Object> lists = readAll.get(i);
-            log.info(lists.toString());
-            if(i == 0){
-                headOne = lists;
-            }
-            if(i == 1){
-                headTwo = lists;
-            }
+        for(int i =0;i<10;i++){
+            log.info(mysqlSequence.nextVal("test"));
         }
     }
 
     @GetMapping("/plug")
     public PageVO<Testa> pagePlug() throws Exception {
-        Testa testa = new Testa();
-        testa.setName("asdfad");
-        testa.setId("1232");
-        PageQO pageQO = new PageQO(1, 3);
-        pageQO.setCondition(testa);
-        PageVO<Testa> page = testService.selectPage(pageQO);
-        return page;
+        return null;
     }
 
     @GetMapping("/test")
     public PageInfo<Object> page() throws Exception {
-        Testa testa = new Testa();
-        testa.setName("asdfad");
-        testa.setId("1232");
-        Page<Object> objects = PageHelper.startPage(1, 5);
-//        testService.selectByCondition(testa);
-        testService.selectAll();
-        log.info("objects.toString():{}",objects.toString());
-        log.info("objects.toPageInfo():{}",objects.toPageInfo());
-        log.info("objects.getResult():{}",objects.getResult());
-        log.info("objects.getTotal():{}",objects.getTotal());
-        log.info("objects.getPages():{}",objects.getPages());
-        log.info("objects.getCountColumn():{}",objects.getCountColumn());
-        log.info("objects.getPageSizeZero():{}",objects.getPageSizeZero());
-        log.info("objects.getEndRow():{}",objects.getEndRow());
-        log.info("objects.getReasonable():{}",objects.getReasonable());
-        return objects.toPageInfo();
+        return null;
     }
 
     @GetMapping("/insert")
     public void insert() throws Exception {
-        Testa testa = new Testa();
-        testa.setName("asdfad");
-        String insert = testService.insert(testa);
-        log.info("insert:id:{}",insert);
     }
 }

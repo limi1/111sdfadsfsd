@@ -6,6 +6,8 @@ import cn.sell.mbg.pms.attribute.ProductAttributeParams;
 import cn.sell.mbg.pms.attribute.mapper.ProductAttributeParamsMapper;
 import cn.sell.mbg.dms.ladder.PmsProductLadder;
 import cn.sell.mbg.dms.ladder.mapper.PmsProductLadderMapper;
+import cn.sell.mbg.pms.category.PmsProductCategory;
+import cn.sell.mbg.pms.category.service.PmsProductCategoryService;
 import cn.sell.mbg.pms.product.PmsProduct;
 import cn.sell.mbg.pms.product.mapper.PmsProductDao;
 import cn.sell.mbg.pms.product.mapper.PmsProductMapper;
@@ -46,6 +48,9 @@ public class PmsProductServiceImpl
 
     @Autowired
     private PmsProductLadderMapper pmsProductLadderMapper;
+
+    @Autowired
+    private PmsProductCategoryService pmsProductCategoryService;
 
     @Autowired
     private ProductAttributeParamsMapper productAttributeParamsMapper;
@@ -98,6 +103,10 @@ public class PmsProductServiceImpl
         PmsProduct pmsProduct = pmsProductMapper.selectByPrimaryKey(id);
         //对象拷贝
         BeanUtils.copyProperties(pmsProduct, pmsProductParam);
+
+        Long productCategoryId = pmsProduct.getProductCategoryId();
+        PmsProductCategory pmsProductCategory = pmsProductCategoryService.selectByPk(productCategoryId);
+        pmsProductParam.setCateParentId(pmsProductCategory.getParentId());
 
         PmsProductLadder productLadder = new PmsProductLadder();
         productLadder.setProductId(id);

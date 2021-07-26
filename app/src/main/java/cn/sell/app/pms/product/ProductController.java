@@ -48,8 +48,8 @@ public class ProductController {
 
     @ApiOperation("商品表数据:获取商品")
     @GetMapping("/detail/{id}")
-    public PmsProductParam getProductDetailByIdResultByApp(@PathVariable("id") Integer id) throws Exception {
-        return productService.getProductDetailByIdResultByApp(id);
+    public PmsProductParam getProductDetailByIdResultByApp(@PathVariable("id") Long id) throws Exception {
+        return productService.getProductById(id);
     }
 
 //    @ApiOperation("商品信息：商品详情")
