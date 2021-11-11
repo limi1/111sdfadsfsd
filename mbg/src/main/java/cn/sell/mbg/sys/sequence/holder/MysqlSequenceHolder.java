@@ -105,20 +105,20 @@ public class MysqlSequenceHolder {
      * @Title getNextVal
      * @author coderzl
      */
-    public long getNextVal() {
+    public String getNextVal() {
         if (isInitialize == false) {
             throw new SequenceException("[" + seqName + "] the MysqlSequenceHolder not inited");
         }
         if (sequenceRange == null) {
             throw new SequenceException("[" + seqName + "] the sequenceRange is null");
         }
-        long curValue = sequenceRange.getAndIncrement();
+        String curValue = sequenceRange.getAndIncrement();
 
-        if (curValue == -1) {
+        if ("-1" == curValue) {
             try {
                 lock.lock();
                 curValue = sequenceRange.getAndIncrement();
-                if (curValue != -1) {
+                if ("-1" != curValue) {
                     return curValue;
                 }
                 sequenceRange = retryRange();

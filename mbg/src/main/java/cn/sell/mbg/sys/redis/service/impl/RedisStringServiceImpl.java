@@ -35,6 +35,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param key   键
      * @param value 值
      */
+    @Override
     public void set(String key, String value) {
 //        this.set(key, value, 0, TimeUnit.SECONDS);
         // 存入永久数据
@@ -49,6 +50,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param timeout 超时时间
      * @param unit    计数单位
      */
+    @Override
     public void set(String key, String value, long timeout, TimeUnit unit) {
         // 也可以向redis里存入数据和设置缓存时间
         stringRedisTemplate.opsForValue().set(key, value, timeout, unit);
@@ -61,6 +63,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param value 值
      * @return true为插入成功, false失败
      */
+    @Override
     public Boolean setIfAbsent(String key, String value) {
         return stringRedisTemplate.opsForValue().setIfAbsent(key, value);
     }
@@ -70,6 +73,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      *
      * @param map
      */
+    @Override
     public void multiSet(Map<String, String> map) {
         stringRedisTemplate.opsForValue().multiSet(map);
     }
@@ -80,6 +84,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param map
      * @return
      */
+    @Override
     public Boolean multiSetIfAbsent(Map<String, String> map) {
         return stringRedisTemplate.opsForValue().multiSetIfAbsent(map);
     }
@@ -91,6 +96,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param key
      * @return
      */
+    @Override
     public String get(String key) {
         String s = stringRedisTemplate.opsForValue().get(key);
         return stringRedisTemplate.opsForValue().get(key);
@@ -104,6 +110,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param value
      * @return
      */
+    @Override
     public Integer append(String key, String value) {
         return stringRedisTemplate.opsForValue().append(key, value);
     }
@@ -117,6 +124,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      * @param value
      * @return
      */
+    @Override
     public String getAndSet(String key, String value) {
         return stringRedisTemplate.opsForValue().getAndSet(key, value);
     }
@@ -128,6 +136,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      *
      * @return
      */
+    @Override
     public Long decrement(String key) {
         return stringRedisTemplate.opsForValue().decrement(key);
     }
@@ -139,6 +148,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      *
      * @return
      */
+    @Override
     public Long increment(String key) {
         return stringRedisTemplate.opsForValue().increment(key);
     }
@@ -150,6 +160,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      *
      * @return
      */
+    @Override
     public Boolean delete(String key) {
         return stringRedisTemplate.opsForValue().getOperations().delete(key);
     }
@@ -161,6 +172,7 @@ public class RedisStringServiceImpl implements RedisStringService {
      *
      * @return
      */
+    @Override
     public Long deleteMulti(List<String> keys) {
         return stringRedisTemplate.opsForValue().getOperations().delete(keys);
     }

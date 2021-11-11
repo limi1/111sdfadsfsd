@@ -20,8 +20,7 @@ import java.util.Map;
  **/
 @Log4j2
 @Order(-99)
-@Configuration
-@WebFilter(urlPatterns = "/*")
+@WebFilter(urlPatterns = "/admin/rest/*")
 public class AuthorizeFilter implements Filter {
 
     @Override

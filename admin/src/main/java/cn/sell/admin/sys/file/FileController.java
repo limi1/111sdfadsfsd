@@ -1,18 +1,18 @@
 package cn.sell.admin.sys.file;
 
-import cn.sell.comm.file.UploadFileUtil;
-import cn.sell.comm.result.annotation.ResponseResult;
+import cn.sell.mbg.sys.file.SysFile;
+import cn.sell.mbg.sys.file.service.SysFileService;
 import io.swagger.annotations.*;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import javax.servlet.http.HttpServletRequest;
-import java.io.File;
+import java.util.List;
 
 /**
  * @ClassName:FileController
@@ -25,14 +25,20 @@ import java.io.File;
 
 @Log4j2
 @RestController
-@ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
+//@ResponseResult // 正常情况下统一返回格式需要增加这个注解，错误情况架构会自动捕捉异常
 @RequestMapping("/file")
 @Api(tags = "FileController", description = "文件上传")
 @ApiResponses({
         @ApiResponse(code = 200, message = "请求正常"),
         @ApiResponse(code = 4001, message = "系统异常")
 })
-public class FileController extends UploadFileUtil{
+public class FileController{
+
+    @Value("${file.base.path}")
+    String filePath;
+
+    @Autowired
+    private SysFileService sysFileServiceImpl;
 
     /**
      * @api {POST} /file/uploads 上传文件
@@ -46,22 +52,21 @@ public class FileController extends UploadFileUtil{
      * @apiSuccess (响应结果) {Object} response
      * @apiSuccessExample 响应结果示例
      * null
+     * @return
      */
     @ApiOperation("商品图片批量上传")
     @RequestMapping(value = "/uploads", method = RequestMethod.POST)
     @ApiImplicitParam(name = "type", value = "待定", required = false, paramType = "query", dataType = "String")
-    private void uploadFile(HttpServletRequest request,
-//                            HttpServletResponse response,
-                            @RequestParam(value = "type", required = false) String type) throws Exception {
-        MultipartHttpServletRequest multiRequest = (MultipartHttpServletRequest) request;
-        multiRequest.getFileMap();
-        MultipartFile file = multiRequest.getFile("file");
-        log.info(file.getSize());
-        super.uploadFile(multiRequest,"E:");
+    public List<SysFile> uploadFile(HttpServletRequest request,
+                                    @RequestParam(value = "type", required = false) String type) throws Exception {
+        String filePath = "E:";
+        return sysFileServiceImpl.uploadFile(request,filePath);
     }
 
-    @Override
-    public Object saveMassage(File file) {
-        return null;
+    @ApiOperation("商品图片批量上传")
+    @RequestMapping(value = "/markdown", method = RequestMethod.POST)
+    public List<SysFile> markdownUploadFile(HttpServletRequest request) throws Exception {
+        return sysFileServiceImpl.uploadFile(request,filePath);
     }
+
 }

@@ -3,8 +3,8 @@ package cn.sell.admin.sys.admin;
 import cn.sell.comm.model.qo.PageQO;
 import cn.sell.comm.model.vo.PageVO;
 import cn.sell.comm.result.annotation.ResponseResult;
-import cn.sell.mbg.sys.admin.UmsAdmin;
-import cn.sell.mbg.sys.admin.service.UmsAdminService;
+import cn.sell.mbg.sys.admin.SysAdmin;
+import cn.sell.mbg.sys.admin.service.SysAdminService;
 import cn.sell.mbg.sys.adminrole.service.UmsAdminRoleRelationService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -40,26 +40,26 @@ import java.util.Map;
 public class AdminController {
 
     @Autowired
-    private UmsAdminService umsAdminServiceImpl;
+    private SysAdminService sysAdminServiceImpl;
 
     @Autowired
     private UmsAdminRoleRelationService umsAdminRoleRelationService;
 
     @ApiOperation("管理员管理：支持条件、分页、排序查询，不支持模糊查询")
     @PostMapping("/list")
-    public PageVO<UmsAdmin> list(@RequestBody UmsAdmin umsAdmin,
+    public PageVO<SysAdmin> list(@RequestBody SysAdmin sysAdmin,
                                  @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize,
                                  @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum) throws Exception {
         PageQO pageQO = new PageQO(pageNum, pageSize);
-        pageQO.setCondition(umsAdmin);
-        return umsAdminServiceImpl.selectPage(pageQO);
+        pageQO.setCondition(sysAdmin);
+        return sysAdminServiceImpl.selectPage(pageQO);
     }
 
     @ApiOperation("后台用户登录")
     
     @PostMapping("/login")
-    public UmsAdmin login(@RequestBody UmsAdmin umsAdmin, HttpServletRequest request) throws Exception {
-        return umsAdminServiceImpl.login(umsAdmin, request);
+    public SysAdmin login(@RequestBody SysAdmin sysAdmin, HttpServletRequest request) throws Exception {
+        return sysAdminServiceImpl.login(sysAdmin, request);
     }
 
 
@@ -84,11 +84,11 @@ public class AdminController {
 
     @ApiOperation("新增后台管理员用户")
     @PostMapping("/create")
-    public Long create(@RequestBody UmsAdmin umsAdmin) throws Exception {
-        Assert.notNull(umsAdmin.getPassword(), "Password is not null [ 密码不能为空 ]");
-        Assert.notNull(umsAdmin.getNickName(), "nickName is not null [ 昵称不能为空 ]");
-        Assert.notNull(umsAdmin.getUsername(), "userName is not null [ 用户名称不能为空 ]");
-        return umsAdminServiceImpl.insert(umsAdmin);
+    public Long create(@RequestBody SysAdmin sysAdmin) throws Exception {
+        Assert.notNull(sysAdmin.getPassword(), "Password is not null [ 密码不能为空 ]");
+        Assert.notNull(sysAdmin.getNickName(), "nickName is not null [ 昵称不能为空 ]");
+        Assert.notNull(sysAdmin.getUsername(), "userName is not null [ 用户名称不能为空 ]");
+        return sysAdminServiceImpl.insert(sysAdmin);
     }
 
     @ApiOperation("删除后台管理员用户")
@@ -96,14 +96,14 @@ public class AdminController {
     public int delete(@PathVariable("id") Long id) throws Exception {
         Assert.notNull(id, "id is not null [ 管理员id不能为空 ]");
         umsAdminRoleRelationService.deleteByAdminId(id);
-        return umsAdminServiceImpl.deleteByPk(id);
+        return sysAdminServiceImpl.deleteByPk(id);
     }
 
     @ApiOperation("新增后台管理员用户")
     @PostMapping("/update")
-    public int update(@RequestBody UmsAdmin umsAdmin) throws Exception {
-        Assert.notNull(umsAdmin.getId(), "id is not null [ 管理员id不能为空 ]");
-        return umsAdminServiceImpl.updateByPkSelective(umsAdmin.getId(), umsAdmin);
+    public int update(@RequestBody SysAdmin sysAdmin) throws Exception {
+        Assert.notNull(sysAdmin.getId(), "id is not null [ 管理员id不能为空 ]");
+        return sysAdminServiceImpl.updateByPkSelective(sysAdmin.getId(), sysAdmin);
     }
 
 }

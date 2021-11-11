@@ -28,13 +28,17 @@ public class SysSequence {
      * 最大值
      */
     private Long max;
-//    /**
-//     * 前缀
-//     */
-//    private String prefix;
+    /**
+     * 前缀
+     */
+    private String prefix;
+    /**
+     * 生成流水号的长度
+     */
+    private Long size;
 
     /**
-     * 每次取值的数量(默认为1)
+     * 每次取值的数量(默认为100)
      */
     private Long step;
     /**

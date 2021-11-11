@@ -77,7 +77,7 @@ public class MysqlSequenceFactory {
      * @return long
      * @author coderzl
      */
-    public long getNextVal(String seqName) {
+    public String getNextVal(String seqName) {
         MysqlSequenceHolder holder = holderMap.get(seqName);
         if (holder == null) {
             try {
@@ -88,8 +88,8 @@ public class MysqlSequenceFactory {
                 }
                 SysSequence sysSequence = new SysSequence();
                 sysSequence.setName(seqName);
-                SysSequence bo = sequenceMapper.selectOne(sysSequence);
-                holder = new MysqlSequenceHolder(sequenceMapper, bo, initRetryNum, getRetryNum);
+                sysSequence = sequenceMapper.selectOne(sysSequence);
+                holder = new MysqlSequenceHolder(sequenceMapper, sysSequence, initRetryNum, getRetryNum);
                 holder.init();
                 holderMap.put(seqName, holder);
             } finally {

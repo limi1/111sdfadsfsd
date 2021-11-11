@@ -31,9 +31,7 @@ public class SFTPUpload {
 
     // 获取接口
     public static SFTPUpload getInstance(String host, int port, String username, String password) {
-        if (instance == null) {
-            instance = new SFTPUpload();
-        }
+        instance = new SFTPUpload();
         sftp = instance.connect(host, port, username, password);   //获取连接
         return instance;
     }

@@ -17,6 +17,7 @@ public class SequenceRange {
     private final long min;
     private final long max;
     private SysSequence sysSequence;
+
     /**
      *
      */
@@ -44,14 +45,29 @@ public class SequenceRange {
      *
      * @return
      */
-    public long getAndIncrement() {
+    public String getAndIncrement() {
         long currentValue = value.getAndIncrement();
         if (currentValue > max) {
             over = true;
-            return -1;
+            return "-1";
         }
+        long num = sysSequence.getSize();
+        if(sysSequence.getPrefix()!=null){
+            num =  sysSequence.getSize() - sysSequence.getPrefix().length();
+        }
+        StringBuffer stringBuffer = new StringBuffer();
+        stringBuffer.append(sysSequence.getPrefix());
+        stringBuffer.append(String.format("%0" + num + "d", currentValue));
+        return stringBuffer.toString();
+    }
 
-        return currentValue;
+    public static void main(String[] args) {
+        String result = "";
+        String code = "1122";
+        String num = "20";
+        result = String.format("%0" + num + "d", Integer.parseInt(code) + 1);
+        System.out.println(result);
+        System.out.println(result.length());
     }
 
 }
